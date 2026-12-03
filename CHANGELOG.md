@@ -1,8 +1,20 @@
 # Changelog
 
-All notable changes are documented here, following Keep a Changelog and Semantic Versioning. The app/package version is v2.1.6; no GitHub tagged release has been published. Deployment tracks `main`.
+All notable changes are documented here, following Keep a Changelog and Semantic Versioning. The app/package version is v2.1.8; no GitHub tagged release has been published. Deployment tracks `main`.
 
 ## [Unreleased]
+
+## [2.1.8] — 2026-12-03
+
+### Added
+- Colored station-code badges and names in planner route lists, with explicit service-change notes in travel order.
+
+
+## [2.1.7] — 2026-12-03
+
+### Fixed
+- Keep every line badge colored at stations on the selected journey, including NS24 at Dhoby Ghaut. Track segments still highlight only the actual services used. Added a whole-network badge audit.
+
 
 ## [2.1.6] — 2026-12-03
 

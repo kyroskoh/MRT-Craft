@@ -1,6 +1,6 @@
-import {feedback,initials} from './puzzle.js?v=2.1.6';
-import {stations,lines,idOf,edges,family} from './network.js?v=2.1.6';
-import {ltaMap} from './lta-map-data.js?v=2.1.6';
+import {feedback,initials} from './puzzle.js?v=2.1.8';
+import {stations,lines,idOf,edges,family} from './network.js?v=2.1.8';
+import {ltaMap} from './lta-map-data.js?v=2.1.8';
 export const coords=ltaMap.coords;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const stationIds=Object.keys(stations);
@@ -51,7 +51,7 @@ export function gameMap({game,solution=null,connected=null,planner=false,selecte
  if(selected===id)html+=`<rect class="station-focus" x="${badgeBox[0]-2*unit}" y="${badgeBox[1]-2*unit}" width="${badgeBox[2]+4*unit}" height="${badgeBox[3]+4*unit}" rx="${3*unit}" fill="none" stroke="#cfb778" stroke-width="${unit}"/>`;
  if(compact){html+=`<circle class="compact-station" cx="${x}" cy="${y}" r="${2.3*unit}" fill="${muted?'#bfc4c2':hintOnly?'#dba53d':railColours[[...(highlight?.services.get(id)??[])][0]??s.lines[0]]}" stroke="#fff" stroke-width="${unit}"/>`;}
  else if(hintOnly){html+=`<rect x="${x-barWidth/2}" y="${y-badgeHeight/2}" width="${barWidth}" height="${badgeHeight}" rx="${3*unit}" fill="#e9ba59"/><text class="map-code" x="${x}" y="${y+3*unit}" text-anchor="middle" fill="#34270c" font-size="${9*unit}">?</text>`;}
- else{let bx=x-barWidth/2;for(let i=0;i<s.codes.length;i++){const c=s.codes[i],prefix=c.match(/^[A-Z]+/)[0],badgeActive=!highlight||[...(highlight.services.get(id)??[])].some(line=>prefix==='STC'?['SE','SW'].includes(line):prefix==='PTC'?['PE','PW'].includes(line):(line==='CG'?'EW':family(line))===family(prefix)),colour=badgeActive?(railColours[prefix]??'#718472'):'#bfc4c2';html+=`<rect data-code="${c}" data-journey="${highlight?(badgeActive?'active':'muted'):'none'}" class="station-code-block" x="${bx}" y="${y-badgeHeight/2}" width="${codeWidths[i]+.2*unit}" height="${badgeHeight}" rx="${2.4*unit}" fill="${colour}"/><text class="map-code" x="${bx+codeWidths[i]/2}" y="${y+3*unit}" text-anchor="middle" font-size="${8.7*unit}" fill="${!badgeActive?'#f8f9f8':prefix==='CC'||prefix==='CE'?'#272212':'#fff'}">${esc(c)}</text>`;bx+=codeWidths[i];}}
+ else{let bx=x-barWidth/2;for(let i=0;i<s.codes.length;i++){const c=s.codes[i],prefix=c.match(/^[A-Z]+/)[0],badgeActive=!highlight||highlight.ids.has(id),colour=badgeActive?(railColours[prefix]??'#718472'):'#bfc4c2';html+=`<rect data-code="${c}" data-journey="${highlight?(badgeActive?'active':'muted'):'none'}" class="station-code-block" x="${bx}" y="${y-badgeHeight/2}" width="${codeWidths[i]+.2*unit}" height="${badgeHeight}" rx="${2.4*unit}" fill="${colour}"/><text class="map-code" x="${bx+codeWidths[i]/2}" y="${y+3*unit}" text-anchor="middle" font-size="${8.7*unit}" fill="${!badgeActive?'#f8f9f8':prefix==='CC'||prefix==='CE'?'#272212':'#fff'}">${esc(c)}</text>`;bx+=codeWidths[i];}}
  if(nameBox){const lx=side==='left'?nameBox[0]+nameBox[2]:nameBox[0],ly=nameBox[1]+font*.83;html+=`<text class="station-label" data-label-id="${id}" x="${lx}" y="${ly}" text-anchor="${side==='left'?'end':'start'}" font-size="${font}" fill="${muted?'#929a96':'#242521'}">${textLines.map((line,i)=>`<tspan x="${lx}" dy="${i?font*1.12:0}">${esc(line)}</tspan>`).join('')}</text>`;}
  if(r.endpointBox)html+=`<text class="endpoint-label" x="${x}" y="${r.endpointBox[1]+7*unit}" font-size="${8*unit}" text-anchor="middle" fill="${endpoint==='START'?'#ce5684':'#10877e'}">${endpoint}</text>`;
  html+='</g>';
