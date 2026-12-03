@@ -1,7 +1,7 @@
-import {validateDailyData,dailyForDate,calendarCells,singaporeDate,untilSingaporeMidnight,currentDailyDate} from './daily.js?v=2.1.3';
-import {stations,lines,edges,search,solve,version,idOf,stationLines} from './network.js?v=2.1.3';
-import {engine,feedback,initials} from './puzzle.js?v=2.1.3';
-import {PuzzleMap} from './leaflet-map.js?v=2.1.3';
+import {validateDailyData,dailyForDate,calendarCells,singaporeDate,untilSingaporeMidnight,currentDailyDate} from './daily.js?v=2.1.4';
+import {stations,lines,edges,search,solve,version,idOf,stationLines} from './network.js?v=2.1.4';
+import {engine,feedback,initials} from './puzzle.js?v=2.1.4';
+import {PuzzleMap} from './leaflet-map.js?v=2.1.4';
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const names={stops:'Shortest stations',transfers:'Least transfers',time:'Fastest journey'};

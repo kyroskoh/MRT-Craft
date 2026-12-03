@@ -1,8 +1,32 @@
 # MRT Craft
 
+[![Version](https://img.shields.io/github/package-json/v/kyroskoh/MRT-Craft)](CHANGELOG.md)
+[![CI](https://github.com/kyroskoh/MRT-Craft/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/kyroskoh/MRT-Craft/actions/workflows/ci.yml)
+[![Deploy Pages](https://github.com/kyroskoh/MRT-Craft/actions/workflows/deploy.yml/badge.svg?branch=main)](https://github.com/kyroskoh/MRT-Craft/actions/workflows/deploy.yml)
+[![Daily puzzles](https://github.com/kyroskoh/MRT-Craft/actions/workflows/daily-puzzle.yml/badge.svg?branch=main)](https://github.com/kyroskoh/MRT-Craft/actions/workflows/daily-puzzle.yml)
+[![Play MRT Craft](https://img.shields.io/badge/Play-MRT_Craft-98c379)](https://kyroskoh.github.io/MRT-Craft/)
+[![Code license: MIT](https://img.shields.io/badge/Code_license-MIT-blue)](LICENSE)
+
+**Status:** Playable · **Release:** v2.1.4 · **Author:** [Kyros Koh](https://github.com/kyroskoh) · **Repository:** [kyroskoh/MRT-Craft](https://github.com/kyroskoh/MRT-Craft) · **Changelog:** [CHANGELOG.md](CHANGELOG.md)
+
 Find the missing connections. A search-based Singapore MRT/LRT map guessing game by Kyros Koh.
 
 **Play:** https://kyroskoh.github.io/MRT-Craft/
+
+| Area | Status |
+| --- | --- |
+| Unordered station search and progressive map reveal | ✅ |
+| Shortest stations, least transfers and fastest model journey | ✅ |
+| Official vector and WGS84 geographic views | ✅ |
+| Leaflet pinch/pan and label decluttering | ✅ |
+| Daily calendar, saved progress and midnight SGT rollover | ✅ |
+| Advance daily generation with matching solutions | ✅ |
+| Official-opening station maintenance scripts | ✅ |
+| CI and GitHub Pages deployment | ✅ |
+
+## Features
+
+Daily, Unlimited, Custom and Journey Planner share the active Singapore MRT/LRT network. Search by station name or code; result badges show line names such as NSL, TEL and CCL. Puzzle guesses can be made in any order, while hints and results progressively reveal the network. Progress stays in this browser/device.
 
 ## How to play
 
@@ -37,11 +61,21 @@ Daily puzzles use Singapore dates and a fixed graph version, with saved per-date
 
 Fewest stops and fastest model time accept any route tied on their primary objective. Least transfers breaks ties by model time to avoid treating unbounded same-line detours as valid puzzle solutions. Timing remains a transparent model rather than live service information.
 
-## Develop
+## Quick start
+
+```bash
+git clone https://github.com/kyroskoh/MRT-Craft.git
+cd MRT-Craft
+python3 -m http.server 8000 --directory dist
+```
+
+Open http://localhost:8000. Static paths also work under the GitHub Pages project subpath.
+
+## Verification
 
 No dependencies or build step. Serve `dist` over HTTP, e.g. `python3 -m http.server 8080 --directory dist`. Run `npm test` with Node 22+. GitHub Actions runs tests and can deploy `dist` through Pages.
 
-The 36 automated tests cover routing, non-adjacent guesses, reverse-order completion, alternative optimal routes, no automatic filling, duplicate/endpoint handling, attempt exhaustion, winning on the last guess, hint sequencing, saved-state replay and hidden-name map rendering. Desktop and 390px iframe layout/search were checked in a browser.
+The 40 automated tests cover routing, non-adjacent guesses, reverse-order completion, alternative optimal routes, no automatic filling, duplicate/endpoint handling, attempt exhaustion, winning on the last guess, hint sequencing, saved-state replay and hidden-name map rendering. Desktop and 390px iframe layout/search were checked in a browser.
 
 ## Accuracy and limits
 
@@ -51,7 +85,6 @@ Local progress and scores only; no server-verified leaderboard. Archived puzzles
 
 Inspired by MRTle, inspected through its public gameplay. Original application code; official map artwork is attributed separately in THIRD_PARTY_NOTICES.md. Independent of LTA, SMRT and SBS Transit. Future international branding may use TransitCraft.
 
-Made with ❤️ by Kyros Koh.
 
 ## Daily generation and station updates
 
@@ -60,3 +93,43 @@ The calendar reads `dist/data/daily-puzzles.json`. Existing dates remain unchang
 See [station maintenance](docs/STATION_MAINTENANCE.md) for official source checks, confirmed-opening activation and vector/WGS84 refresh scripts. The static browser does not write to repository files; shared daily records are written by the script/workflow. Sites deployments must be republished to receive newly generated repository dates.
 
 Daily availability is gated in the browser by 00:00:00 Asia/Singapore, independent of workflow execution. Puzzles are prepared/deployed ahead of time; the open app switches at the boundary and rechecks after device resume. Archive attempts remain accessible. Browser execution may be suspended while a device sleeps, and date selection depends on its clock.
+
+## App releases
+
+The release version in `package.json` is displayed in the app footer and repository version badge. After changing it, run `npm run release:sync` to update the app label and all cached asset URLs together. Record changes in `CHANGELOG.md`. Third-party map/data licensing is described in `THIRD_PARTY_NOTICES.md`.
+
+## Repository layout
+
+| Path | Purpose |
+| --- | --- |
+| `dist/` | Static app, routing/game modules, map assets and daily manifest |
+| `data/` | Reviewable active network and official station-opening catalog |
+| `scripts/` | Daily generation, source imports, station updates and release synchronization |
+| `tests/` | Routing, guessing, generation, midnight and data checks |
+| `.github/workflows/` | CI, Pages deployment and advance daily publication |
+| `docs/` | Maintenance guide, reference mechanics and original project brief |
+
+## Documentation
+
+- [CHANGELOG.md](CHANGELOG.md): notable changes and releases
+- [CONTRIBUTING.md](CONTRIBUTING.md): development and verification
+- [SECURITY.md](SECURITY.md): reporting, privacy and deployment model
+- [LICENSE.md](LICENSE.md): original code/documentation license
+- [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md): map, data and library rights
+- [ARCHITECTURE.md](ARCHITECTURE.md): app structure
+- [ALGORITHMS.md](ALGORITHMS.md): routing, guessing and scoring
+- [DATA_SOURCES.md](DATA_SOURCES.md): official sources and timing assumptions
+- [Station maintenance](docs/STATION_MAINTENANCE.md): opening verification and data refreshes
+
+## Artwork and credits
+
+Official vector base © 2026 Land Transport Authority, adapted for progressive reveal. Geographic station points derive from official URA/LTA datasets; tiles are © OpenStreetMap contributors. Leaflet retains its BSD notice. This independent game is not affiliated with or endorsed by LTA, SMRT, SBS Transit or MRTle. The software license does not grant rights to third-party artwork or trademarks.
+
+## Support
+
+- 🐛 Issues: [GitHub Issues](https://github.com/kyroskoh/MRT-Craft/issues)
+- 🔒 Security: see [SECURITY.md](SECURITY.md)
+
+---
+
+Made with ❤️ by [Kyros Koh](https://github.com/kyroskoh)

@@ -1,5 +1,21 @@
 # Changelog
 
+All notable changes are documented here, following Keep a Changelog and Semantic Versioning. The app/package version is v2.1.4; no GitHub tagged release has been published. Deployment tracks `main`.
+
+## [Unreleased]
+
+
+## [2.1.4] — 2026-12-03
+
+### Added
+- README status/version badges and visible app version.
+- Documentation adapted from kyroskoh/Finding-Chiikawa: status, quick start, verification, layout, support, contribution and security sections.
+- License scope and third-party rights notices.
+
+### Changed
+
+Added repository workflow/version badges, a visible app release number, and a release synchronization script. Includes line-only search badges, cache update fixes and midnight SGT puzzle rollover with advance generation. All 40 tests pass.
+
 ## 2.1.0 — 2026-12-03
 
 Added official LTA vector geometry, Leaflet pinch/pan, a WGS84 geographic view, screen-scale label decluttering, daily calendar JSON, append-only full-pool daily generation with automatic solutions and scheduled Pages deployment, and official-opening-gated station maintenance scripts. All 36 tests pass.
