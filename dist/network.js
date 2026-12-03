@@ -28,3 +28,6 @@ export function evaluate(path,objective='stops'){
  for(let i=1;i<path.length;i++){const next=[];for(const e of edges[path[i-1]]??[])if(e.to===path[i])for(const s of states){let change=!!s.line&&family(s.line)!==family(e.line);next.push({line:e.line,stops:s.stops+1,transfers:s.transfers+Number(change),time:s.time+e.minutes+(change?7:!s.line?3:0),services:[...s.services,e.line]});}if(!next.length)return null;const best=new Map();for(const s of next){let v=objective==='transfers'?s.transfers*100000+s.time:objective==='time'?s.time:s.stops*100000+s.transfers*1000+s.time;if(!best.has(s.line)||v<best.get(s.line).v)best.set(s.line,{...s,v});}states=[...best.values()];}
  return states.sort((a,b)=>objective==='transfers'?a.transfers-b.transfers||a.time-b.time:objective==='time'?a.time-b.time:a.stops-b.stops||a.transfers-b.transfers||a.time-b.time)[0];
 }
+
+// Search badges identify lines without disclosing station sequence numbers.
+export function stationLines(id){const labels={NS:"NSL",EW:"EWL",CG:"EWL",NE:"NEL",CC:"CCL",CE:"CCL",DT:"DTL",TE:"TEL",BP:"BPLRT",SE:"SKLRT",SW:"SKLRT",PE:"PGLRT",PW:"PGLRT"};return [...new Map(stations[id].lines.map(key=>[labels[key],{key,label:labels[key]}])).values()];}
