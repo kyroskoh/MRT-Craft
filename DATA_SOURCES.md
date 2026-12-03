@@ -1,0 +1,34 @@
+# Network data and assumptions
+
+Snapshot: SG-2026-12-03. Source verification date: 3 December 2026.
+
+The station order and graph are independently hand-curated; no proprietary map image or MRTle source code is included. Facts and operational changes were checked against LTA references below. This is not an exhaustive audit of every service pattern.
+
+- LTA Rail Network: https://www.lta.gov.sg/content/ltagov/en/getting_around/public_transport/rail_network.html
+- LTA Circle Line: https://www.lta.gov.sg/content/ltagov/en/getting_around/public_transport/rail_network/circle_line.html
+- LTA CCL6: https://www.lta.gov.sg/content/ltagov/en/upcoming_projects/rail_expansion/circle_line_6.html — passenger opening 12 July 2026.
+- LTA Teck Lee opening: https://www.lta.gov.sg/content/ltagov/en/newsroom/2024/7/news-releases/Teck_Lee_LRT_station_to_start_operations.html — opened 15 August 2024.
+- SMRT: https://www.smrt.com.sg/
+- SBS Transit: https://www.sbstransit.com.sg/
+
+## Model timing
+
+Line-average station intervals, including dwell, are assumptions rather than measured official segment timings:
+
+| Service | Minutes per movement |
+| --- | ---: |
+| NS | 2.6 |
+| EW | 2.5 |
+| Airport shuttle | 4 |
+| NE | 2.4 |
+| CC / branch | 2.1 |
+| DT | 2.2 |
+| TE | 2.5 |
+| BP | 1.8 |
+| Sengkang/Punggol LRT | 1.6 |
+
+Initial waiting: 3 min. Each service change: 4 min walking + 3 min waiting. No separately added dwell (already included). No scheduled/live feeds, traffic profile, first/last train checks, service-direction restrictions, weekend closures, out-of-station walks or accessibility graph. Both directions of loops are represented; operating windows are not.
+
+## Maintenance
+
+Before a network update, check operator/LTA opening and closure notices, update explicit line orders/codes, audit transfer families, run all tests and increment the graph version and service-worker cache. New stations must not enter the active graph before their verified opening. Historical archives currently use the fixed release snapshot and are labelled accordingly in documentation.
