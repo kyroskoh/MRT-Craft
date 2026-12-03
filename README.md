@@ -21,7 +21,7 @@ Win automatically when the guessed stations contain a complete best route. Corre
 
 ## Map and hints
 
-An original SVG schematic has a pale sea, hand-drawn coastline, subtle grid, line colours, interchange connections and labels. Initially only endpoints appear. Individual guesses reveal their station, and edges appear only between revealed neighbours. Fragments can exist at either end until gaps are guessed.
+The official LTA vector schematic supplies station anchors, rail curves and the coastal base, with progressive puzzle labels. Leaflet provides pinch zoom and drag pan. The schematic uses CRS.Simple; Geographic view uses verified WGS84 representative station points. Initially only endpoints appear. Individual guesses reveal their station, and edges appear only between revealed neighbours. Fragments can exist at either end until gaps are guessed.
 
 Three hints unlock in sequence:
 
@@ -41,7 +41,7 @@ Fewest stops and fastest model time accept any route tied on their primary objec
 
 No dependencies or build step. Serve `dist` over HTTP, e.g. `python3 -m http.server 8080 --directory dist`. Run `npm test` with Node 22+. GitHub Actions runs tests and can deploy `dist` through Pages.
 
-The 31 automated tests cover routing, non-adjacent guesses, reverse-order completion, alternative optimal routes, no automatic filling, duplicate/endpoint handling, attempt exhaustion, winning on the last guess, hint sequencing, saved-state replay and hidden-name map rendering. Desktop and 390px iframe layout/search were checked in a browser.
+The 36 automated tests cover routing, non-adjacent guesses, reverse-order completion, alternative optimal routes, no automatic filling, duplicate/endpoint handling, attempt exhaustion, winning on the last guess, hint sequencing, saved-state replay and hidden-name map rendering. Desktop and 390px iframe layout/search were checked in a browser.
 
 ## Accuracy and limits
 
@@ -49,6 +49,12 @@ Snapshot SG-2026-12-03, 184 canonical physical stations. See DATA_SOURCES.md for
 
 Local progress and scores only; no server-verified leaderboard. Archived puzzles use this release's fixed graph. The earlier sequential crafting implementation is superseded: no adjacency-only input, same-line automatic expansion, drag-based route construction, undoing guesses or suggested next-station buttons remain in puzzle modes.
 
-Inspired by MRTle, inspected through its public gameplay. Original code and map artwork. Independent of LTA, SMRT and SBS Transit. Future international branding may use TransitCraft.
+Inspired by MRTle, inspected through its public gameplay. Original application code; official map artwork is attributed separately in THIRD_PARTY_NOTICES.md. Independent of LTA, SMRT and SBS Transit. Future international branding may use TransitCraft.
 
 Made with ❤️ by Kyros Koh.
+
+## Daily generation and station updates
+
+The calendar reads `dist/data/daily-puzzles.json`. Existing dates remain unchanged. For a missing date, `node scripts/generate-daily-puzzles.mjs --date 2028-01-01 --solutions daily-solutions.json` selects nontrivial connected station pairs from the entire active station pool, validates the solver and saves the new date to JSON. Omit `--date` for today in Singapore. The daily GitHub workflow runs at 00:05 SGT, preserves published dates, saves missing dates and deploys Pages. GitHub schedules can be delayed. Its solution artifact includes station names, service changes and estimated costs for all three objectives. The current archive already has dates through 2027; fresh dates use the full pool.
+
+See [station maintenance](docs/STATION_MAINTENANCE.md) for official source checks, confirmed-opening activation and vector/WGS84 refresh scripts. The static browser does not write to repository files; shared daily records are written by the script/workflow. Sites deployments must be republished to receive newly generated repository dates.

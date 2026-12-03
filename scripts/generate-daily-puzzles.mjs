@@ -1,0 +1,14 @@
+import fs from 'node:fs';
+import {generateDaily,solveDaily} from '../dist/daily-generator.js';
+import {validateDailyData} from '../dist/daily.js';
+import {stations,version} from '../dist/network.js';
+const args=process.argv.slice(2),value=key=>args.includes(key)?args[args.indexOf(key)+1]:null;
+const date=value('--date')??new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Singapore',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
+const file=value('--file')??new URL('../dist/data/daily-puzzles.json',import.meta.url);
+const data=fs.existsSync(file)?JSON.parse(fs.readFileSync(file,'utf8')):{schemaVersion:1,networkVersion:version,timeZone:'Asia/Singapore',puzzles:[]};
+validateDailyData(data,stations);
+let puzzle=data.puzzles.find(p=>p.date===date);
+if(!puzzle){puzzle=generateDaily(date);data.puzzles.push(puzzle);data.puzzles.sort((a,b)=>a.date.localeCompare(b.date));fs.writeFileSync(file,JSON.stringify(data,null,2)+'\n');console.log('Added daily puzzle '+date);}else console.log('Preserved existing daily puzzle '+date);
+const answers=solveDaily(puzzle),output=value('--solutions');
+if(output)fs.writeFileSync(output,JSON.stringify({date,networkVersion:version,timeModel:'Estimated fixed line running times + 3-minute initial wait + 7-minute transfers; not live timetables',solutions:answers},null,2)+'\n');
+console.log(JSON.stringify({date,solutions:Object.fromEntries(Object.entries(answers).map(([k,a])=>[k,{stops:a.stops,transfers:a.transfers,estimatedMinutes:a.estimatedMinutes}]))},null,2));

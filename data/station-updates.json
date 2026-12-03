@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "announcements": [
+    {
+      "id": "tel5-dtl3e",
+      "status": "announced",
+      "openingDate": "2026-12-26",
+      "announcementUrl": "https://www.lta.gov.sg/content/ltagov/en/newsroom/2026/11/news-releases/tel5-dtl3e-passenger-service-26-dec-2026.html",
+      "confirmationUrl": null,
+      "confirmationExcerpt": null,
+      "stations": [
+        {"name": "Bedok South", "line": "TE", "code": 30, "after": "Bayshore"},
+        {"name": "Sungei Bedok", "line": "TE", "code": 31, "after": "Bedok South"},
+        {"name": "Xilin", "line": "DT", "code": 36, "after": "Expo"},
+        {"name": "Sungei Bedok", "line": "DT", "code": 37, "after": "Xilin"}
+      ]
+    }
+  ],
+  "geodata": {
+    "footprints": "d_9a6bdc9d93bd041eb0cfbb6a8cb3248f",
+    "exits": "d_b39d3a0871985372d7e1637193335da5"
+  },
+  "officialMapUrl": "https://www.lta.gov.sg/content/dam/ltagov/getting_around/public_transport/rail_network/pdf/SM_EN_(Ver210726)_CCL6.pdf"
+}

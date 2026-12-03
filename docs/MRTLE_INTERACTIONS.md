@@ -17,7 +17,7 @@ The one-north–Shenton Way puzzle had a 7-intermediate-station solution and 11 
 
 ## MRT Craft implementation
 
-Search-driven unordered guesses, permanent history, no automatic segment filling, graph-based connected/green feedback, unique-guess allowance, free endpoints, automatic completion, staged hints and progressive map now follow this concept. The map's coastline, schematic geometry, styling and code are original. It is not the official/MRTle map asset.
+Search-driven unordered guesses, permanent history, no automatic segment filling, graph-based connected/green feedback, unique-guess allowance, free endpoints, automatic completion, staged hints and progressive map now follow this concept. The map now uses official LTA vector geometry with original progressive puzzle labels and Leaflet controls. It does not use MRTle map assets.
 
 MRT Craft also supports three objectives, alternate tied routes, custom puzzles and a separate planner. Its orange/red rule (up to four extra stops vs larger detours) is an explicitly documented original threshold. We have not exhaustively verified MRTle's exact detour formula, all tie cases, duplicate handling or every historical ruleset; no exact clone/parity claim is made.
 

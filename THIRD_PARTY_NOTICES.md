@@ -1,0 +1,20 @@
+# Third-party materials
+
+## Official LTA vector map
+
+The map base and extracted schematic line geometry are adapted from LTA's official Singapore system map **SM-26-01-EN**, English CCL6 edition (21 July 2026):
+https://www.lta.gov.sg/content/dam/ltagov/getting_around/public_transport/rail_network/pdf/SM_EN_(Ver210726)_CCL6.pdf
+
+© 2026 Land Transport Authority, Singapore. The source map and derived vector artwork are not covered by this repository's MIT software licence. The game removes unrevealed text, crops the title/legend, and adds interactive gameplay labels; it is an adaptation, not an unmodified official travel map. No LTA endorsement is claimed. Source terms: https://www.lta.gov.sg/content/ltagov/en/terms-of-use.html
+
+## Official station location data
+
+URA Amendment to Master Plan 2019 Rail Station layer (2025), dataset `d_9a6bdc9d93bd041eb0cfbb6a8cb3248f`, and LTA MRT Station Exit (GEOJSON), dataset `d_b39d3a0871985372d7e1637193335da5`, retrieved from data.gov.sg on 3 December 2026. Representative geographic points are derived from polygons/exits. Data is available under the Singapore Open Data Licence: https://data.gov.sg/open-data-licence
+
+## Leaflet
+
+Leaflet 1.9.4 © 2010–2023 Vladimir Agafonkin and contributors. BSD 2-Clause licence in `dist/vendor/leaflet/LICENSE`. Vendored JavaScript/CSS are unchanged. https://leafletjs.com
+
+## Geographic tiles
+
+Geographic view requests standard OpenStreetMap tiles. © OpenStreetMap contributors, https://www.openstreetmap.org/copyright . Geographic tiles require an internet connection; the official schematic assets are local.

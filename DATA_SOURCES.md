@@ -2,7 +2,7 @@
 
 Snapshot: SG-2026-12-03. Source verification date: 3 December 2026.
 
-The station order and graph are independently hand-curated; no proprietary map image or MRTle source code is included. Facts and operational changes were checked against LTA references below. This is not an exhaustive audit of every service pattern.
+The station order and graph are independently hand-curated; no MRTle source code is included; official LTA vector map derivatives are attributed in THIRD_PARTY_NOTICES.md. Facts and operational changes were checked against LTA references below. This is not an exhaustive audit of every service pattern.
 
 - LTA Rail Network: https://www.lta.gov.sg/content/ltagov/en/getting_around/public_transport/rail_network.html
 - LTA Circle Line: https://www.lta.gov.sg/content/ltagov/en/getting_around/public_transport/rail_network/circle_line.html
@@ -32,3 +32,7 @@ Initial waiting: 3 min. Each service change: 4 min walking + 3 min waiting. No s
 ## Maintenance
 
 Before a network update, check operator/LTA opening and closure notices, update explicit line orders/codes, audit transfer families, run all tests and increment the graph version and service-worker cache. New stations must not enter the active graph before their verified opening. Historical archives currently use the fixed release snapshot and are labelled accordingly in documentation.
+
+## Vector and geographic data
+
+Official vector source: https://www.lta.gov.sg/content/dam/ltagov/getting_around/public_transport/rail_network/pdf/SM_EN_(Ver210726)_CCL6.pdf (SM-26-01-EN). Schematic anchors and source curves use CRS.Simple. Geographic points derive from URA footprint dataset d_9a6bdc9d93bd041eb0cfbb6a8cb3248f and LTA exits d_b39d3a0871985372d7e1637193335da5 on data.gov.sg. Footprint centroids / exit means represent stations, not surveyed platforms or track geometry. See docs/STATION_MAINTENANCE.md for reproduction.
