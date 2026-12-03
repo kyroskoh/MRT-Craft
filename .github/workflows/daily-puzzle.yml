@@ -4,6 +4,7 @@ on:
     - cron: '30 15 * * *' # 23:30 Singapore; prepare a 32-day buffer before midnight
   workflow_dispatch:
 permissions:
+  actions: read
   contents: write
   pages: write
   id-token: write
