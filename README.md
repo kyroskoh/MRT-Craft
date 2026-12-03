@@ -83,7 +83,7 @@ Snapshot SG-2026-12-03, 184 canonical physical stations. See DATA_SOURCES.md for
 
 Local progress and scores only; no server-verified leaderboard. Archived puzzles use this release's fixed graph. The earlier sequential crafting implementation is superseded: no adjacency-only input, same-line automatic expansion, drag-based route construction, undoing guesses or suggested next-station buttons remain in puzzle modes.
 
-Inspired by MRTle, inspected through its public gameplay. Original application code; official map artwork is attributed separately in THIRD_PARTY_NOTICES.md. Independent of LTA, SMRT and SBS Transit. Future international branding may use TransitCraft.
+Inspired by [MRTle](https://mrtle.lol/), inspected through its public gameplay. Original application code; official map artwork is attributed separately in THIRD_PARTY_NOTICES.md. Independent of LTA, SMRT and SBS Transit. Future international branding may use TransitCraft.
 
 
 ## Daily generation and station updates
@@ -122,6 +122,8 @@ The release version in `package.json` is displayed in the app footer and reposit
 - [Station maintenance](docs/STATION_MAINTENANCE.md): opening verification and data refreshes
 
 ## Artwork and credits
+
+**Gameplay inspiration:** [MRTle — mrtle.lol](https://mrtle.lol/). Credit to MRTle’s creators for the station-search guessing concept and progressively revealed MRT map that inspired MRT Craft.
 
 Official vector base © 2026 Land Transport Authority, adapted for progressive reveal. Geographic station points derive from official URA/LTA datasets; tiles are © OpenStreetMap contributors. Leaflet retains its BSD notice. This independent game is not affiliated with or endorsed by LTA, SMRT, SBS Transit or MRTle. The software license does not grant rights to third-party artwork or trademarks.
 
