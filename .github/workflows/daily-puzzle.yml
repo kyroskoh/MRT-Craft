@@ -1,7 +1,7 @@
 name: Publish daily puzzle
 on:
   schedule:
-    - cron: '5 16 * * *' # 00:05 Singapore
+    - cron: '30 15 * * *' # 23:30 Singapore; prepare a 32-day buffer before midnight
   workflow_dispatch:
 permissions:
   contents: write
@@ -18,7 +18,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: node scripts/generate-daily-puzzles.mjs --solutions daily-solutions.json
+      - run: node scripts/generate-daily-puzzles.mjs --days 33 --solutions daily-solutions.json
       - run: npm test
       - name: Save new puzzle without changing published dates
         run: |

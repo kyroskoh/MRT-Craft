@@ -32,10 +32,12 @@ A station only activates if the actual opening date has arrived **and** the expl
 
 ## Daily puzzle data
 
-`dist/data/daily-puzzles.json` stores explicit dates and three station pairs per date (not solution routes). The calendar reads this file and disables unpublished/future dates. `scripts/generate-daily-puzzles.mjs` preserves existing dates and generates only missing dates from the full active station pool. Use `--date YYYY-MM-DD` or omit it for today in Singapore; `--solutions answers.json` writes optimal station/service paths and model costs for all objectives. Edit individual future entries for curated puzzles. The scheduled GitHub workflow runs at 00:05 SGT, commits newly generated JSON as kyroskoh, uploads solutions as an artifact and deploys Pages; GitHub may delay scheduled runs. Add future dates as needed; the current manifest covers 2025–2027.
+`dist/data/daily-puzzles.json` stores explicit dates and three station pairs per date (not solution routes). The calendar reads this file and disables unpublished/future dates. `scripts/generate-daily-puzzles.mjs` preserves existing dates and generates only missing dates from the full active station pool. Use `--date YYYY-MM-DD` or omit it for today in Singapore; `--solutions answers.json` writes optimal station/service paths and model costs for all objectives. Edit individual future entries for curated puzzles. The scheduled GitHub workflow runs at 23:30 SGT and prepares today plus the next 32 days, commits newly generated JSON as kyroskoh, uploads solutions as an artifact and deploys Pages; GitHub may delay scheduled runs. Add future dates as needed; the current manifest covers 2025–2027.
 
 The archive uses the active release's fixed network snapshot. Supporting different historical network graphs requires storing separate graph snapshots; the current game does not pretend old dates use historical service patterns.
 
 ## Map coordinates
 
 The official vector map is a schematic, rendered by Leaflet with `CRS.Simple`. It is never assigned fake WGS84 coordinates. The optional Geographic view supplies genuine WGS84 station inputs to Leaflet's Web Mercator display. Geographic route lines are connection diagrams, not surveyed rail alignments. Attribution stays visible in both views.
+
+Daily availability is gated in the browser by 00:00:00 Asia/Singapore, independent of workflow execution. Puzzles are prepared/deployed ahead of time; the open app switches at the boundary and rechecks after device resume. Archive attempts remain accessible. Browser execution may be suspended while a device sleeps, and date selection depends on its clock.
