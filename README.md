@@ -7,7 +7,7 @@
 [![Play MRT Craft](https://img.shields.io/badge/Play-MRT_Craft-98c379)](https://kyroskoh.github.io/MRT-Craft/)
 [![Code license: MIT](https://img.shields.io/badge/Code_license-MIT-blue)](LICENSE)
 
-**Status:** Playable · **Release:** v2.1.8 · **Author:** [Kyros Koh](https://github.com/kyroskoh) · **Repository:** [kyroskoh/MRT-Craft](https://github.com/kyroskoh/MRT-Craft) · **Changelog:** [CHANGELOG.md](CHANGELOG.md)
+**Status:** Playable · **Release:** v2.2.0 · **Author:** [Kyros Koh](https://github.com/kyroskoh) · **Repository:** [kyroskoh/MRT-Craft](https://github.com/kyroskoh/MRT-Craft) · **Changelog:** [CHANGELOG.md](CHANGELOG.md)
 
 Find the missing connections. A search-based Singapore MRT/LRT map guessing game by Kyros Koh.
 
@@ -75,7 +75,7 @@ Open http://localhost:8000. Static paths also work under the GitHub Pages projec
 
 No dependencies or build step. Serve `dist` over HTTP, e.g. `python3 -m http.server 8080 --directory dist`. Run `npm test` with Node 22+. GitHub Actions runs tests and can deploy `dist` through Pages.
 
-The 44 automated tests cover routing, non-adjacent guesses, reverse-order completion, alternative optimal routes, no automatic filling, duplicate/endpoint handling, attempt exhaustion, winning on the last guess, hint sequencing, saved-state replay and hidden-name map rendering. Desktop and 390px iframe layout/search were checked in a browser.
+The 45 automated tests cover routing, non-adjacent guesses, reverse-order completion, alternative optimal routes, no automatic filling, duplicate/endpoint handling, attempt exhaustion, winning on the last guess, hint sequencing, saved-state replay and hidden-name map rendering. Desktop and 390px iframe layout/search were checked in a browser.
 
 ## Accuracy and limits
 
@@ -135,3 +135,7 @@ Official vector base © 2026 Land Transport Authority, adapted for progressive r
 ---
 
 Made with ❤️ by [Kyros Koh](https://github.com/kyroskoh)
+
+## Puzzle controls
+
+Hints and Reveal route sit below station search. Revealing an answer requires explicit confirmation, with Keep playing focused first. Custom puzzle opens the endpoint picker and provides visible Edit stations, Copy puzzle link and a selectable URL beside its endpoints. Shared URLs contain only the station pair and objective; guesses and hints stay private to the browser.

@@ -1,8 +1,17 @@
 # Changelog
 
-All notable changes are documented here, following Keep a Changelog and Semantic Versioning. The app/package version is v2.1.8; no GitHub tagged release has been published. Deployment tracks `main`.
+All notable changes are documented here, following Keep a Changelog and Semantic Versioning. The app/package version is v2.2.0; no GitHub tagged release has been published. Deployment tracks `main`.
 
 ## [Unreleased]
+
+## [2.2.0] — 2026-12-04
+
+### Changed
+- Add explicit Edit stations / Copy puzzle link controls and a visible share URL for Custom puzzle. Opening Custom puzzle launches its station picker.
+- Group hints and the secondary Reveal route action beneath station search.
+- Add a clear end-attempt confirmation with Keep playing focused by default.
+- Remove viewport-height gaps, improve tablet/mobile layout and keep version credits in the page footer.
+
 
 ## [2.1.8] — 2026-12-03
 
