@@ -1,7 +1,7 @@
-import {stations,edges} from './network.js';
-import {gameMap,coords,stationAtIndex} from './map.js';
-import {ltaMap} from './lta-map-data.js';
-import {geographicStations} from './geo-stations.js';
+import {stations,edges} from './network.js?v=2.1.3';
+import {gameMap,coords,stationAtIndex} from './map.js?v=2.1.3';
+import {ltaMap} from './lta-map-data.js?v=2.1.3';
+import {geographicStations} from './geo-stations.js?v=2.1.3';
 const L=window.L;
 const escapeText=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 // Web Mercator is only used for the geographic view. Its inputs remain WGS84 lon/lat.

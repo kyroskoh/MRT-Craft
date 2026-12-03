@@ -1,4 +1,4 @@
-import {stations,version,solve,evaluate} from './network.js';
+import {stations,version,solve,evaluate} from './network.js?v=2.1.3';
 const hash=s=>[...s].reduce((a,c)=>(Math.imul(a,31)+c.charCodeAt(0))>>>0,0);
 export function generateDaily(date){
  if(!/^\d{4}-\d{2}-\d{2}$/.test(date)||new Date(date+'T00:00:00Z').toISOString().slice(0,10)!==date)throw Error('Invalid date');
