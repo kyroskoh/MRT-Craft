@@ -1,7 +1,7 @@
-import {stations,edges} from './network.js?v=2.1.5';
-import {gameMap,coords,stationAtIndex} from './map.js?v=2.1.5';
-import {ltaMap} from './lta-map-data.js?v=2.1.5';
-import {geographicStations} from './geo-stations.js?v=2.1.5';
+import {stations,edges} from './network.js?v=2.1.6';
+import {gameMap,coords,stationAtIndex} from './map.js?v=2.1.6';
+import {ltaMap} from './lta-map-data.js?v=2.1.6';
+import {geographicStations} from './geo-stations.js?v=2.1.6';
 const L=window.L;
 const escapeText=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 // Web Mercator is only used for the geographic view. Its inputs remain WGS84 lon/lat.
@@ -27,7 +27,7 @@ export class PuzzleMap {
  latLngToWorld(p){if(this.mode==='official')return[p.lng,-p.lat];const q=this.map.project(p,0);return[(q.x-minX)*geoScale,(q.y-minY)*geoScale];}
  setMode(mode){if(mode===this.mode)return;const previous=this.context;this.resize.disconnect();cancelAnimationFrame(this.frame);this.map.remove();this.mode=mode;this.overlay=null;this.manual=false;this.create();this.context=previous;if(this.data){this.fit();this.draw();}}
  update(data){const changed=this.context!==data.contextKey;this.context=data.contextKey;this.data=data;if(changed){this.manual=false;this.fit();}else if(!this.manual)this.fit();this.draw();}
- fit(){if(!this.data)return;const {game:g,solution,planner}=this.data,known=new Set([g.from,g.to,...g.guesses.map(x=>x.id),...(g.initials??[]),...(g.hintStation?[g.hintStation]:[])]);if(g.status!=='playing'&&solution)solution.path.forEach(id=>known.add(id));const full=planner||g.hints>=2;const points=full?Object.keys(this.positions):[...known];const latlngs=points.filter(id=>this.positions[id]).map(id=>this.worldToLatLng(this.positions[id]));if(!latlngs.length)return;this.programmatic=true;this.map.fitBounds(L.latLngBounds(latlngs),{paddingTopLeft:[70,42],paddingBottomRight:[70,42],maxZoom:this.mode==='official'?.5:15,animate:false});this.programmatic=false;}
+ fit(){if(!this.data)return;const {game:g,solution,planner}=this.data,known=new Set([g.from,g.to,...g.guesses.map(x=>x.id),...(g.initials??[]),...(g.hintStation?[g.hintStation]:[])]);if(g.status!=='playing'&&solution)solution.path.forEach(id=>known.add(id));const full=!planner&&g.hints>=2;const points=full?Object.keys(this.positions):[...known];const latlngs=points.filter(id=>this.positions[id]).map(id=>this.worldToLatLng(this.positions[id]));if(!latlngs.length)return;this.programmatic=true;this.map.fitBounds(L.latLngBounds(latlngs),{paddingTopLeft:[70,42],paddingBottomRight:[70,42],maxZoom:this.mode==='official'?.5:15,animate:false});this.programmatic=false;}
  reset(){this.manual=false;this.fit();this.draw();}
  focus(id){if(!this.positions[id])return;this.manual=true;this.map.setView(this.worldToLatLng(this.positions[id]),Math.max(this.map.getZoom(),this.mode==='official'?1:16),{animate:false});this.draw();}
  zoom(delta){this.manual=true;this.map.setZoom(this.map.getZoom()+delta);}

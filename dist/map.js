@@ -1,6 +1,6 @@
-import {feedback,initials} from './puzzle.js?v=2.1.5';
-import {stations,lines,idOf,edges} from './network.js?v=2.1.5';
-import {ltaMap} from './lta-map-data.js?v=2.1.5';
+import {feedback,initials} from './puzzle.js?v=2.1.6';
+import {stations,lines,idOf,edges,family} from './network.js?v=2.1.6';
+import {ltaMap} from './lta-map-data.js?v=2.1.6';
 export const coords=ltaMap.coords;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const stationIds=Object.keys(stations);
@@ -12,9 +12,9 @@ const railColours={NS:'#d42e12',EW:'#009645',CG:'#009645',NE:'#9900aa',CC:'#fa9e
 function nameLines(name){if(name.length<=16||!name.includes(' '))return[name];const words=name.split(' ');let best=1;for(let i=1;i<words.length;i++)if(Math.abs(words.slice(0,i).join(' ').length-words.slice(i).join(' ').length)<Math.abs(words.slice(0,best).join(' ').length-words.slice(best).join(' ').length))best=i;return[words.slice(0,best).join(' '),words.slice(best).join(' ')];}
 export function rectanglesOverlap(a,b,padding=0){return a[0]<b[0]+b[2]+padding&&a[0]+a[2]+padding>b[0]&&a[1]<b[1]+b[3]+padding&&a[1]+a[3]+padding>b[1];}
 function textWidth(text,font){return[...text].reduce((w,c)=>w+(/[MW@]/.test(c)?.97:/[A-Z]/.test(c)?.78:/[mw]/.test(c)?.86:/[ilI.,' ]/.test(c)?.34:.65)*font,0);}
-export function layoutStations(ids,{from,to,selected=null,hintIds=new Set(),unit=1,view,positions=coords}){
+export function layoutStations(ids,{from,to,selected=null,hintIds=new Set(),unit=1,view,positions=coords,emphasisIds=new Set()}){
  const font=12*unit,badgeHeight=13*unit,gap=4*unit,padding=2*unit;
- const records=ids.map(id=>{const s=stations[id],[x,y]=positions[id],hintOnly=hintIds.has(id),endpoint=id===from?'START':id===to?'END':'',textLines=hintOnly?[initials(s.name)]:nameLines(s.name),codeWidths=s.codes.map(c=>(c.length*4.1+6)*unit),barWidth=hintOnly?18*unit:codeWidths.reduce((a,b)=>a+b,0),priority=(endpoint?1000:0)+(id===selected?500:0)+(hintOnly?200:0)+(s.lines.length>1?100:0);
+ const records=ids.map(id=>{const s=stations[id],[x,y]=positions[id],hintOnly=hintIds.has(id),endpoint=id===from?'START':id===to?'END':'',textLines=hintOnly?[initials(s.name)]:nameLines(s.name),codeWidths=s.codes.map(c=>(c.length*4.1+6)*unit),barWidth=hintOnly?18*unit:codeWidths.reduce((a,b)=>a+b,0),priority=(endpoint?1000:0)+(id===selected?500:0)+(hintOnly?200:0)+(emphasisIds.has(id)?300:0)+(s.lines.length>1?100:0);
  return{id,x,y,hintOnly,endpoint,textLines,codeWidths,barWidth,priority,badgeBox:[x-barWidth/2,y-badgeHeight/2,barWidth,badgeHeight],nameBox:null,compact:false,inView:x>=view[0]&&x<=view[0]+view[2]&&y>=view[1]&&y<=view[1]+view[3]};}).sort((a,b)=>b.priority-a.priority||a.y-b.y||a.x-b.x||a.id.localeCompare(b.id));
  const anchors=records.map(r=>({id:r.id,box:[r.x-2.5*unit,r.y-2.5*unit,5*unit,5*unit]}));const occupied=[];
  for(const r of records){if(r.endpoint){r.endpointBox=[r.x-13*unit,r.y-badgeHeight/2-14*unit,26*unit,9*unit];occupied.push(r.endpointBox);}}
@@ -27,26 +27,32 @@ export function layoutStations(ids,{from,to,selected=null,hintIds=new Set(),unit
  }
  return records;
 }
+export function journeyHighlight(solution){
+ const ids=new Set(solution?.path??[]),segments=new Set(),services=new Map();
+ for(let i=1;i<(solution?.path.length??0);i++){const a=solution.path[i-1],b=solution.path[i],line=solution.services?.[i-1];if(!line)continue;segments.add([a,b].sort().join(':')+':'+line);for(const id of [a,b]){if(!services.has(id))services.set(id,new Set());services.get(id).add(family(line));}}
+ return {ids,segments,services};
+}
 export function gameMap({game,solution=null,connected=null,planner=false,selected=null,bounds=null,canvasWidth=950,canvasHeight=null,renderUnit=null,layoutBounds=null,positions=coords,includeBackground=true}){
- const guessed=new Map(game.guesses.map(x=>[x.id,x.status])),ended=game.status!=='playing';
+ const guessed=new Map(game.guesses.map(x=>[x.id,x.status])),ended=game.status!=='playing',highlight=planner&&solution?journeyHighlight(solution):null;
  const known=new Set([game.from,game.to,...guessed.keys()]);if(ended&&solution)solution.path.forEach(id=>known.add(id));if(planner)stationIds.forEach(id=>known.add(id));
  const hintIds=new Set([...(game.initials??[]),...(game.hintStation?[game.hintStation]:[])]);for(const id of known)hintIds.delete(id);
  const full=planner||game.hints>=2||ended,visible=full?new Set(stationIds):new Set([...known,...hintIds]);
  const view=bounds??fitBounds(new Set([...known,...hintIds]),planner),unit=renderUnit??Math.max(view[2]/Math.max(280,canvasWidth),canvasHeight?view[3]/Math.max(160,canvasHeight):0),font=12*unit,badgeHeight=13*unit;
  const solutionEdges=new Set();if(solution&&ended)for(let i=1;i<solution.path.length;i++)solutionEdges.add([solution.path[i-1],solution.path[i]].sort().join(':'));
  let html=`<svg id="rail-map" xmlns="http://www.w3.org/2000/svg" viewBox="${view.join(' ')}" aria-label="Singapore rail puzzle map. ${known.size} named stations revealed." role="group">${includeBackground?'<rect x="-2000" y="-2000" width="6000" height="6000" fill="#fff"/>'+ltaMap.background:''}<g class="rail-lines">`;
- const seen=new Set();for(const[a,list]of Object.entries(edges))for(const e of list){const key=[a,e.to].sort().join(':')+':'+e.line;if(seen.has(key))continue;seen.add(key);const shown=known.has(a)&&known.has(e.to),hintConnection=visible.has(a)&&visible.has(e.to)&&(hintIds.has(a)||hintIds.has(e.to));if(!full&&!shown&&!hintConnection)continue;if(!edgePath(a,e.to,e.line,positions))continue;const onSolution=solutionEdges.has([a,e.to].sort().join(':'));html+=`<path d="${edgePath(a,e.to,e.line,positions)}" fill="none" stroke="${shown||hintConnection?railColours[e.line]:'#a6aaab'}" stroke-width="${(onSolution?4.2:shown?3.5:2)*unit}" stroke-linecap="round" stroke-linejoin="round" opacity="${shown?'1':hintConnection?'.55':'.32'}"/>`;}
+ const edgeMarkup=[];const seen=new Set();for(const[a,list]of Object.entries(edges))for(const e of list){const key=[a,e.to].sort().join(':')+':'+e.line;if(seen.has(key))continue;seen.add(key);const shown=known.has(a)&&known.has(e.to),hintConnection=visible.has(a)&&visible.has(e.to)&&(hintIds.has(a)||hintIds.has(e.to));if(!full&&!shown&&!hintConnection)continue;if(!edgePath(a,e.to,e.line,positions))continue;const onSolution=highlight?highlight.segments.has(key):solutionEdges.has([a,e.to].sort().join(':')),colour=highlight?(onSolution?railColours[e.line]:'#bfc4c2'):(shown||hintConnection?railColours[e.line]:'#a6aaab');edgeMarkup.push({active:onSolution,svg:`<path data-edge="${key}" data-journey="${highlight?(onSolution?'active':'muted'):'none'}" d="${edgePath(a,e.to,e.line,positions)}" fill="none" stroke="${colour}" stroke-width="${(onSolution?4.2:shown?3.5:2)*unit}" stroke-linecap="round" stroke-linejoin="round" opacity="${highlight?(onSolution?'1':'.48'):shown?'1':hintConnection?'.55':'.32'}"/>`});}
+ html+=edgeMarkup.sort((a,b)=>Number(a.active)-Number(b.active)).map(e=>e.svg).join('');
  html+='</g>';
  for(const id of visible){if(known.has(id)||hintIds.has(id))continue;const[x,y]=positions[id],i=stationIds.indexOf(id);html+=`<g class="anonymous-stop"${game.hints>=3&&!ended?` role="button" tabindex="0" data-hidden-index="${i}" aria-label="Reveal station initials"`:''}><rect x="${x-3.2*unit}" y="${y-2*unit}" width="${6.4*unit}" height="${4*unit}" rx="${1.2*unit}" fill="#fff" stroke="#a5aaab" stroke-width="${.8*unit}"/></g>`;}
- const layout=layoutStations([...known,...hintIds],{from:game.from,to:game.to,selected,hintIds,unit,view:layoutBounds??view,positions});
+ const layout=layoutStations([...known,...hintIds],{from:game.from,to:game.to,selected,hintIds,unit,view:layoutBounds??view,positions,emphasisIds:highlight?.ids??new Set()});
  html+=`<g class="station-layer" data-deferred-labels="${layout.filter(r=>r.inView&&!r.nameBox).length}">`;
- for(const r of layout){const {id,x,y,hintOnly,endpoint,textLines,codeWidths,barWidth,badgeBox,compact,nameBox,side}=r,s=stations[id];
- html+=`<g class="named-stop map-station ${selected===id?'focused-stop':''}"${!hintOnly?` role="button" tabindex="0" data-known-index="${stationIds.indexOf(id)}" aria-label="${esc(s.name)} · ${esc(s.codes.join(' / '))}${endpoint?', '+endpoint:''}"`:''}>`;
+ for(const r of layout){const {id,x,y,hintOnly,endpoint,textLines,codeWidths,barWidth,badgeBox,compact,nameBox,side}=r,s=stations[id],muted=!!highlight&&!highlight.ids.has(id);
+ html+=`<g data-station-id="${id}" data-journey="${highlight?(muted?'muted':'active'):'none'}" class="named-stop map-station ${selected===id?'focused-stop':''}"${!hintOnly?` role="button" tabindex="0" data-known-index="${stationIds.indexOf(id)}" aria-label="${esc(s.name)} · ${esc(s.codes.join(' / '))}${endpoint?', '+endpoint:''}"`:''}>`;
  if(selected===id)html+=`<rect class="station-focus" x="${badgeBox[0]-2*unit}" y="${badgeBox[1]-2*unit}" width="${badgeBox[2]+4*unit}" height="${badgeBox[3]+4*unit}" rx="${3*unit}" fill="none" stroke="#cfb778" stroke-width="${unit}"/>`;
- if(compact){html+=`<circle class="compact-station" cx="${x}" cy="${y}" r="${2.3*unit}" fill="${hintOnly?'#dba53d':railColours[s.lines[0]]}" stroke="#fff" stroke-width="${unit}"/>`;}
+ if(compact){html+=`<circle class="compact-station" cx="${x}" cy="${y}" r="${2.3*unit}" fill="${muted?'#bfc4c2':hintOnly?'#dba53d':railColours[[...(highlight?.services.get(id)??[])][0]??s.lines[0]]}" stroke="#fff" stroke-width="${unit}"/>`;}
  else if(hintOnly){html+=`<rect x="${x-barWidth/2}" y="${y-badgeHeight/2}" width="${barWidth}" height="${badgeHeight}" rx="${3*unit}" fill="#e9ba59"/><text class="map-code" x="${x}" y="${y+3*unit}" text-anchor="middle" fill="#34270c" font-size="${9*unit}">?</text>`;}
- else{let bx=x-barWidth/2;for(let i=0;i<s.codes.length;i++){const c=s.codes[i],prefix=c.match(/^[A-Z]+/)[0],colour=railColours[prefix]??'#718472';html+=`<rect class="station-code-block" x="${bx}" y="${y-badgeHeight/2}" width="${codeWidths[i]+.2*unit}" height="${badgeHeight}" rx="${2.4*unit}" fill="${colour}"/><text class="map-code" x="${bx+codeWidths[i]/2}" y="${y+3*unit}" text-anchor="middle" font-size="${8.7*unit}" fill="${prefix==='CC'||prefix==='CE'?'#272212':'#fff'}">${esc(c)}</text>`;bx+=codeWidths[i];}}
- if(nameBox){const lx=side==='left'?nameBox[0]+nameBox[2]:nameBox[0],ly=nameBox[1]+font*.83;html+=`<text class="station-label" data-label-id="${id}" x="${lx}" y="${ly}" text-anchor="${side==='left'?'end':'start'}" font-size="${font}" fill="#242521">${textLines.map((line,i)=>`<tspan x="${lx}" dy="${i?font*1.12:0}">${esc(line)}</tspan>`).join('')}</text>`;}
+ else{let bx=x-barWidth/2;for(let i=0;i<s.codes.length;i++){const c=s.codes[i],prefix=c.match(/^[A-Z]+/)[0],badgeActive=!highlight||[...(highlight.services.get(id)??[])].some(line=>prefix==='STC'?['SE','SW'].includes(line):prefix==='PTC'?['PE','PW'].includes(line):(line==='CG'?'EW':family(line))===family(prefix)),colour=badgeActive?(railColours[prefix]??'#718472'):'#bfc4c2';html+=`<rect data-code="${c}" data-journey="${highlight?(badgeActive?'active':'muted'):'none'}" class="station-code-block" x="${bx}" y="${y-badgeHeight/2}" width="${codeWidths[i]+.2*unit}" height="${badgeHeight}" rx="${2.4*unit}" fill="${colour}"/><text class="map-code" x="${bx+codeWidths[i]/2}" y="${y+3*unit}" text-anchor="middle" font-size="${8.7*unit}" fill="${!badgeActive?'#f8f9f8':prefix==='CC'||prefix==='CE'?'#272212':'#fff'}">${esc(c)}</text>`;bx+=codeWidths[i];}}
+ if(nameBox){const lx=side==='left'?nameBox[0]+nameBox[2]:nameBox[0],ly=nameBox[1]+font*.83;html+=`<text class="station-label" data-label-id="${id}" x="${lx}" y="${ly}" text-anchor="${side==='left'?'end':'start'}" font-size="${font}" fill="${muted?'#929a96':'#242521'}">${textLines.map((line,i)=>`<tspan x="${lx}" dy="${i?font*1.12:0}">${esc(line)}</tspan>`).join('')}</text>`;}
  if(r.endpointBox)html+=`<text class="endpoint-label" x="${x}" y="${r.endpointBox[1]+7*unit}" font-size="${8*unit}" text-anchor="middle" fill="${endpoint==='START'?'#ce5684':'#10877e'}">${endpoint}</text>`;
  html+='</g>';
  }
