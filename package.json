@@ -1,1 +1,1 @@
-{"name":"mrt-craft","version":"2.1.4","type":"module","scripts":{"test":"node --test tests/*.test.js","release:sync":"node scripts/sync-release.mjs"}}
+{"name":"mrt-craft","version":"2.1.5","type":"module","scripts":{"test":"node --test tests/*.test.js","release:sync":"node scripts/sync-release.mjs"}}

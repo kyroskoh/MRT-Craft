@@ -1,8 +1,14 @@
 # Changelog
 
-All notable changes are documented here, following Keep a Changelog and Semantic Versioning. The app/package version is v2.1.4; no GitHub tagged release has been published. Deployment tracks `main`.
+All notable changes are documented here, following Keep a Changelog and Semantic Versioning. The app/package version is v2.1.5; no GitHub tagged release has been published. Deployment tracks `main`.
 
 ## [Unreleased]
+
+## [2.1.5] — 2026-12-03
+
+### Changed
+- Station map labels consistently follow their code badges, such as CC3 Esplanade. Crowded labels defer until zoomed in instead of reversing order.
+
 
 
 ## [2.1.4] — 2026-12-03

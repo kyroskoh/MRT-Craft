@@ -1,6 +1,6 @@
-import {feedback,initials} from './puzzle.js?v=2.1.4';
-import {stations,lines,idOf,edges} from './network.js?v=2.1.4';
-import {ltaMap} from './lta-map-data.js?v=2.1.4';
+import {feedback,initials} from './puzzle.js?v=2.1.5';
+import {stations,lines,idOf,edges} from './network.js?v=2.1.5';
+import {ltaMap} from './lta-map-data.js?v=2.1.5';
 export const coords=ltaMap.coords;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const stationIds=Object.keys(stations);
@@ -9,7 +9,6 @@ function edgePath(a,b,line,positions=coords){const key=[a,b].sort().join(':')+':
 export function fitBounds(ids,full=false){if(full)return[...ltaMap.bounds];const points=[...ids].map(id=>coords[id]).filter(Boolean);if(!points.length)return[...ltaMap.bounds];const xs=points.map(p=>p[0]),ys=points.map(p=>p[1]);let width=Math.max(220,Math.max(...xs)-Math.min(...xs)+180),height=Math.max(200,Math.max(...ys)-Math.min(...ys)+150);if(width/height<1.25)width=height*1.25;else height=width/1.25;return[(Math.min(...xs)+Math.max(...xs)-width)/2,(Math.min(...ys)+Math.max(...ys)-height)/2,width,height];}
 // Map-only palette and label metrics; game feedback colours stay in the guess history.
 const railColours={NS:'#d42e12',EW:'#009645',CG:'#009645',NE:'#9900aa',CC:'#fa9e0d',CE:'#fa9e0d',DT:'#005ec4',TE:'#9d5b25',BP:'#718472',SE:'#718472',SW:'#718472',PE:'#718472',PW:'#718472',STC:'#718472',PTC:'#718472'};
-const labelSide={woodlandssouth:'right',esplanade:'left',promenade:'right',brasbasah:'left',dhobyghaut:'left',newton:'left',stevens:'left',littleindia:'right',bugis:'left',rochor:'right',bencoolen:'left',maxwell:'right',shentonway:'left',outrampark:'left',commonwealth:'right',queenstown:'right',redhill:'left',tiongbahru:'left',buonavista:'right',onenorth:'left',bayfront:'right',marinabay:'left',rafflesplace:'left',cityhall:'left'};
 function nameLines(name){if(name.length<=16||!name.includes(' '))return[name];const words=name.split(' ');let best=1;for(let i=1;i<words.length;i++)if(Math.abs(words.slice(0,i).join(' ').length-words.slice(i).join(' ').length)<Math.abs(words.slice(0,best).join(' ').length-words.slice(best).join(' ').length))best=i;return[words.slice(0,best).join(' '),words.slice(best).join(' ')];}
 export function rectanglesOverlap(a,b,padding=0){return a[0]<b[0]+b[2]+padding&&a[0]+a[2]+padding>b[0]&&a[1]<b[1]+b[3]+padding&&a[1]+a[3]+padding>b[1];}
 function textWidth(text,font){return[...text].reduce((w,c)=>w+(/[MW@]/.test(c)?.97:/[A-Z]/.test(c)?.78:/[mw]/.test(c)?.86:/[ilI.,' ]/.test(c)?.34:.65)*font,0);}
@@ -21,9 +20,8 @@ export function layoutStations(ids,{from,to,selected=null,hintIds=new Set(),unit
  for(const r of records){if(r.endpoint){r.endpointBox=[r.x-13*unit,r.y-badgeHeight/2-14*unit,26*unit,9*unit];occupied.push(r.endpointBox);}}
  for(const r of records){if(occupied.some(b=>rectanglesOverlap(r.badgeBox,b,padding))||anchors.some(a=>a.id!==r.id&&rectanglesOverlap(r.badgeBox,a.box,padding))){r.compact=true;r.badgeBox=[r.x-2.5*unit,r.y-2.5*unit,5*unit,5*unit];}occupied.push(r.badgeBox);}
  const inside=b=>b[0]>=view[0]+6*unit&&b[1]>=view[1]+6*unit&&b[0]+b[2]<=view[0]+view[2]-6*unit&&b[1]+b[3]<=view[1]+view[3]-27*unit;
- for(const r of records){if(!r.inView)continue;const width=Math.max(...r.textLines.map(t=>textWidth(t,font)))+2*unit,height=r.textLines.length*font*1.12,half=r.badgeBox[2]/2,preferred=labelSide[r.id]??(r.x>1100?'left':'right'),other=preferred==='left'?'right':'left';
- const candidates=[preferred,other].flatMap(side=>[0,-font*.65,font*.65].map(dy=>({side,box:[side==='left'?r.x-half-gap-width:r.x+half+gap,r.y-height/2+dy,width,height]})));
- candidates.push({side:'right',box:[r.x-width/2,r.y-badgeHeight/2-gap-height,width,height]},{side:'right',box:[r.x-width/2,r.y+badgeHeight/2+gap,width,height]});
+ for(const r of records){if(!r.inView)continue;const width=Math.max(...r.textLines.map(t=>textWidth(t,font)))+2*unit,height=r.textLines.length*font*1.12,half=r.badgeBox[2]/2;
+ const candidates=[0,-font*.65,font*.65].map(dy=>({side:'right',box:[r.x+half+gap,r.y-height/2+dy,width,height]}));
  const placement=candidates.find(c=>inside(c.box)&&occupied.every(b=>!rectanglesOverlap(c.box,b,padding)));
  if(placement){r.nameBox=placement.box;r.side=placement.side;occupied.push(placement.box);}
  }
