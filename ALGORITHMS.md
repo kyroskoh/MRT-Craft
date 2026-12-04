@@ -2,7 +2,7 @@
 
 The service-aware Dijkstra engine searches `(physical station, previous service, mandatory waypoint visited)` states. Routing uses lexicographic costs: stops/transfers/model-time, transfers/model-time/stops, or model-time/transfers/stops. Optional allowed-station and pre-waypoint allowed-station sets support guessing without changing the public graph.
 
-## A guess
+## A standard puzzle guess
 
 1. Reject finished games, invalid IDs, pre-revealed endpoints and duplicates without consuming attempts.
 2. Solve the origin–destination journey with the guessed station as a mandatory waypoint. A tied primary cost means it lies on some optimal route. In least-transfers games the comparison also includes model time, preventing zero-transfer cycles and arbitrary detours.
@@ -17,3 +17,7 @@ Map display connects any explicitly revealed graph neighbours, including isolate
 Budget = reference optimal route's interior count + 4. Endpoints are free. Extra guesses compare the total submissions with the reference interior count, capped below at zero. Perfect requires a win, every guess receiving connected feedback, and zero hints. Unordered correct guesses may win with zero extras.
 
 Hints are separate state and never add to the guess set. Give-up ends the attempt without fabricating guesses. All scores are local/unverified.
+
+## Line Run targets
+
+Line Run restricts the solver to selected MRT services and the stops objective. Its `given` set contains ordinary non-target route stations: these satisfy connectivity without revealing their names, and guesses of them are rejected without cost. Randomly selected remaining intermediates are the targets. Budget and minimum guesses subtract the given count, so the budget is targets plus four. A complete optimal route through endpoints, given stations and accepted guesses wins. The map still draws the full reference route from the start. See [Line Run](docs/LINE_RUN.md) for generation constraints and sharing limitations.

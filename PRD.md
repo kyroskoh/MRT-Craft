@@ -1,5 +1,7 @@
 # MRT Craft — station guessing release
 
+This document describes standard station-guessing puzzles. Current mode coverage and controls are maintained in the [README](README.md); [Line Run](docs/LINE_RUN.md) has different visibility and target rules.
+
 ## Core mechanic
 
 A player sees a start station and destination on a mostly hidden map. Search/select any station by name/code to submit a guess. Valid station guesses are never restricted to adjacency or input sequence. Each unique intermediate station is revealed on the map; only known neighbouring stations connect. Guesses are permanent for that attempt.
@@ -12,11 +14,11 @@ Connected, on-route-but-not-connected, nearby detour, off course. The two latter
 
 ## Map
 
-Original schematic inspired by MRTle's visible map interaction: coast, sea, subtle grid, line colours, station nodes, start/end markers, progressive labels and pan/zoom. No unknown names in SVG/accessibility labels until legitimately revealed. Hint 1 gives a missing station's initials; hint 2 reveals an unnamed network; hint 3 enables initials on tap. No hint automatically submits a station.
+Official LTA vector schematic, with interaction inspired by MRTle: coast, sea, subtle grid, line colours, station nodes, start/end markers, progressive labels and pan/zoom. No unknown names in SVG/accessibility labels until legitimately revealed. Hint 1 gives a missing station's initials; hint 2 reveals an unnamed network; hint 3 enables initials on tap. No hint automatically submits a station.
 
 ## Other modes
 
-Daily/archived puzzles have isolated saved attempts; Unlimited chooses nontrivial random pairs; Custom supports endpoints/share links; Planner is separate and may reveal complete routes.
+Daily/archived puzzles have isolated saved attempts; Unlimited chooses nontrivial random pairs; Custom supports endpoints/share links; Planner is separate and may reveal complete routes. Line Run draws a complete MRT route with difficulty-based random targets and names-only input. Experimental uses a separate optional future-network model.
 
 ## Acceptance
 

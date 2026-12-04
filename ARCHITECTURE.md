@@ -18,4 +18,12 @@ The v2 storage namespace deliberately separates old route-crafting state from th
 
 ## Experimental isolation
 
-`dist/experimental/` is a separate static section, reached by an ordinary link. Its engine validates a namespaced JSON scenario and builds its own stations, adjacency and solver; it injects those into the shared DOM-free guessing engine. It never mutates official modules or feeds daily generation. The optional pack is excluded from the default service-worker precache and is integrity checked/cached only on request. The reference SVG is regenerated from validated model data and embeds its license notice. `scripts/build-experimental-pack.mjs` rebuilds the derived data/manifest from pinned source files and a copy of the official context graph.
+`dist/experimental/` is a separate static section, reached by an ordinary link. Its engine validates a namespaced JSON scenario and builds its own stations, adjacency and solver; it injects those into the shared DOM-free guessing engine. It never mutates official modules or feeds daily generation. The optional pack is excluded from the default service-worker precache and is integrity checked/cached after explicit landing-page download or opening a valid shared challenge; matching cached packs restore on revisits. The reference SVG is regenerated from validated model data and embeds its license notice. `scripts/build-experimental-pack.mjs` rebuilds the derived data/manifest from pinned source files and a copy of the official context graph.
+
+## Line Run and input
+
+Line Run uses the shared engine with selected MRT services and `given` intermediate stations. Those stations count toward route connectivity but stay unnamed in the UI; the remaining intermediate stations are the random targets. `dist/app.js` draws the route strip and manages difficulty preferences. See [Line Run](docs/LINE_RUN.md) for its distinct visibility and attempt rules.
+
+`dist/dictation.js` manages browser speech recognition and station matching. Line Run disables station-code search and spoken-code matching during play. Custom randomization fills the endpoint editor before starting; next-puzzle generation is a separate action.
+
+Daily schema v2 stores one endpoint pair per date across objectives. Saved attempts distinguish objective and endpoint pair. Custom/Unlimited LRT preferences affect the next generation, independently of the current attempt.

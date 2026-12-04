@@ -4,6 +4,10 @@ All notable changes are documented here, following Keep a Changelog and Semantic
 
 ## [Unreleased]
 
+### Documentation
+- Make Line Run prominent in the README feature list and mode table, add a difficulty/rules guide, and document the current four-line share-link limitation.
+- Synchronize architecture, algorithms, contribution, privacy and product notes; correct Custom randomization, experimental cache behavior and stale test documentation.
+
 ## [2.15.2] — 2026-12-04
 
 ### Added
