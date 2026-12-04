@@ -1,5 +1,5 @@
 import {allowsStation} from './transit-filter.js';
-import {stations,edges,solve,family} from './network.js?v=2.15.0';
+import {stations,edges,solve} from './network.js?v=2.15.0';
 
 // Core rules have no dependency on the DOM or storage. Inject tiny graphs in tests.
 export function createGuessEngine(network={stations,edges,solve}) {
@@ -51,9 +51,10 @@ export function createGuessEngine(network={stations,edges,solve}) {
 // Lines a line-run puzzle is restricted to (older saves stored a single g.line).
 export const puzzleLines=g=>g?.lines?.length?g.lines:g?.line?[g.line]:null;
 export const hidesStationCode=(g,id)=>!!puzzleLines(g)&&g.status==='playing'&&id!==g.from&&id!==g.to;
-// Codes a station shows in a game: in Same-line mode the endpoints show only their code on the
-// puzzle line, and other stations show a line prefix (badge colour only, no text) while playing.
-export function puzzleCodes(g,id,codes){const own=puzzleLines(g);if(!own)return codes;const prefix=c=>c.match(/^[A-Z]+/)[0];if(hidesStationCode(g,id))return [...new Set(codes.map(prefix))];if(id===g.from||id===g.to){const mine=codes.filter(c=>own.some(l=>family(l)===family(prefix(c))));return mine.length?mine:codes;}return codes;}
+// Codes a station shows in a game: in Line run the endpoints show all their codes, including
+// transfer codes on lines outside the puzzle, and other stations show a line prefix (badge colour
+// only, no text) while playing.
+export function puzzleCodes(g,id,codes){const own=puzzleLines(g);if(!own)return codes;const prefix=c=>c.match(/^[A-Z]+/)[0];if(hidesStationCode(g,id))return [...new Set(codes.map(prefix))];return codes;}
 export const isWrongGuess=status=>status==='near'||status==='off';
 export const wrongAttempts=g=>(g?.guesses??[]).filter(x=>isWrongGuess(x.status)).length;
 export const engine=createGuessEngine();
