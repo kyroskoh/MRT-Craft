@@ -68,3 +68,5 @@ dialog .journey-stations{margin:14px 0 20px}dialog details>summary{min-height:44
  .endpoint{min-width:0}.endpoint>div{min-width:0}.endpoint h2{overflow-wrap:anywhere}
 }
 @media(max-width:380px){.brand{font-size:20px}.brand-mark,.brand small{display:none}.site-header{padding:12px}.objective>span{display:none}}
+
+.lrt-choice{display:grid!important;grid-template-columns:24px 1fr;align-items:center;gap:5px 10px;min-height:48px;margin:16px 0!important;padding:10px;border:1px solid var(--border);border-radius:8px;font-size:16px!important;color:var(--text)!important}.lrt-choice input{width:20px!important;height:20px;min-height:0!important;padding:0!important;margin:0;accent-color:var(--accent)}.lrt-choice span{grid-column:2;color:var(--muted);font-size:13px}

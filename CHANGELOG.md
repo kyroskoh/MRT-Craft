@@ -1,8 +1,15 @@
 # Changelog
 
-All notable changes are documented here, following Keep a Changelog and Semantic Versioning. The app/package version is v2.7.0; no GitHub tagged release has been published. Deployment tracks `main`.
+All notable changes are documented here, following Keep a Changelog and Semantic Versioning. The app/package version is v2.8.0; no GitHub tagged release has been published. Deployment tracks `main`.
 
 ## [Unreleased]
+
+## [2.8.0] — 2026-12-04
+
+### Added
+- Exclude LRT option in custom and experimental puzzle setup.
+- MRT-only station selection, guesses, hints, route solving, map reveals and experimental random puzzles; MRT interchanges remain selectable.
+- Share links and saved attempts preserve the filter; experimental save keys separate MRT-only attempts from full-network attempts.
 
 ## [2.7.0] — 2026-12-04
 

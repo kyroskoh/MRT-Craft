@@ -1,15 +1,17 @@
-import {stations,edges,solve} from './network.js?v=2.7.0';
+import {allowsStation} from './transit-filter.js';
+import {stations,edges,solve} from './network.js?v=2.8.0';
 
 // Core rules have no dependency on the DOM or storage. Inject tiny graphs in tests.
 export function createGuessEngine(network={stations,edges,solve}) {
  const cache=new Map();
- const solution=(g,via=null,options={})=>network.solve(g.from,g.to,g.objective,via,options);
+ const solution=(g,via=null,options={})=>network.solve(g.from,g.to,g.objective,via,{...options,excludeLRT:!!g.excludeLRT});
  const scoreKey=(r,objective)=>!r?null:objective==='transfers'?[r.transfers,r.time]:objective==='time'?[r.time]:[r.stops];
  const sameScore=(a,b,objective)=>{const x=scoreKey(a,objective),y=scoreKey(b,objective);return !!x&&!!y&&x.every((v,i)=>Math.abs(v-y[i])<1e-6);};
- function optimum(g){const key=[g.from,g.to,g.objective].join(':');if(!cache.has(key))cache.set(key,solution(g));return cache.get(key);}
- function create(from,to,objective='stops') {
+ function optimum(g){const key=[g.from,g.to,g.objective,!!g.excludeLRT].join(':');if(!cache.has(key))cache.set(key,solution(g));return cache.get(key);}
+ function create(from,to,objective='stops',options={}) {
   if(!network.stations[from]||!network.stations[to]||!['stops','transfers','time'].includes(objective))throw Error('Invalid puzzle');
-  const g={from,to,objective,guesses:[],hints:0,hintStation:null,initials:[],status:'playing',reason:null};const opt=optimum(g);
+  if(!allowsStation(network.stations[from],options.excludeLRT)||!allowsStation(network.stations[to],options.excludeLRT))throw Error('Choose MRT stations when LRT is excluded.');
+  const g={from,to,objective,excludeLRT:!!options.excludeLRT,guesses:[],hints:0,hintStation:null,initials:[],status:'playing',reason:null};const opt=optimum(g);
   if(!opt)throw Error('Unreachable destination');g.budget=Math.max(0,opt.path.length-2)+4;
   if(opt.path.length<=2)g.status='won';return g;
  }
@@ -18,14 +20,14 @@ export function createGuessEngine(network={stations,edges,solve}) {
  function isOptimal(g,route){return sameScore(route,optimum(g),g.objective);}
  function guess(g,id) {
   if(g.status!=='playing')return {accepted:false,reason:'finished'};
-  if(!network.stations[id])return {accepted:false,reason:'unknown'};
+  if(!allowsStation(network.stations[id],g.excludeLRT))return {accepted:false,reason:'unknown'};
   if(id===g.from||id===g.to)return {accepted:false,reason:'endpoint'};
   if(g.guesses.some(x=>x.id===id))return {accepted:false,reason:'duplicate'};
   const via=solution(g,id),onRoute=isOptimal(g,via);let status;
   if(onRoute){const prefixAllowed=revealed(g);prefixAllowed.add(id);status=isOptimal(g,solution(g,id,{beforeViaAllowed:prefixAllowed}))?'perfect':'good';}
   else {
    // A transparent proximity measure, not an attempt to infer MRTle's private threshold.
-   const viaStops=network.solve(g.from,g.to,'stops',id),baseStops=network.solve(g.from,g.to,'stops');
+   const viaStops=network.solve(g.from,g.to,'stops',id,{excludeLRT:!!g.excludeLRT}),baseStops=network.solve(g.from,g.to,'stops',null,{excludeLRT:!!g.excludeLRT});
    const detour=viaStops&&baseStops?viaStops.stops-baseStops.stops:Infinity;
    status=detour<=4?'near':'off';
   }

@@ -1,4 +1,5 @@
-import {networkData} from './network-data.js?v=2.7.0';
+import {isLRTLine,allowsStation} from './transit-filter.js';
+import {networkData} from './network-data.js?v=2.8.0';
 export const version=networkData.version;
 export const lines=structuredClone(networkData.lines);
 export const stations={};export const edges={};
@@ -15,12 +16,12 @@ stations.sengkang.codes.push('STC');stations.punggol.codes.push('PTC');
 export function search(q){q=q.trim().toLowerCase().replace(/\s+/g,' ');return Object.values(stations).filter(s=>!q||s.name.toLowerCase().includes(q)||[...s.codes,...(s.aliases??[])].some(c=>c.toLowerCase().startsWith(q))).sort((a,b)=>Number(!a.codes.some(c=>c.toLowerCase()===q))-Number(!b.codes.some(c=>c.toLowerCase()===q))||Number(!a.name.toLowerCase().startsWith(q))-Number(!b.name.toLowerCase().startsWith(q))||a.name.localeCompare(b.name));}
 export const family=l=>l==='CE'?'CC':l;
 export function solve(from,to,objective='stops',via=null,options={}){
- if(via&&!stations[via])return null;
+ if(!allowsStation(stations[from],options.excludeLRT)||!allowsStation(stations[to],options.excludeLRT)||(via&&!allowsStation(stations[via],options.excludeLRT)))return null;
  if(!stations[from]||!stations[to])return null;
  const queue=[{at:from,viaDone:!via||from===via,line:'',stops:0,transfers:0,time:0,path:[from],services:[]}],best=new Map();
  const cost=s=>objective==='transfers'?[s.transfers,s.time,s.stops]:objective==='time'?[s.time,s.transfers,s.stops]:[s.stops,s.transfers,s.time];
  const compare=(a,b)=>{const x=cost(a),y=cost(b);return x[0]-y[0]||x[1]-y[1]||x[2]-y[2]};
- while(queue.length){queue.sort(compare);const s=queue.shift(),key=s.at+':'+s.line+':'+s.viaDone;if(best.has(key)&&compare(best.get(key),s)<=0)continue;best.set(key,s);if(s.at===to&&s.viaDone)return s;for(const e of edges[s.at]){if(options.allowed&&!options.allowed.has(e.to))continue;if(options.beforeViaAllowed&&!s.viaDone&&!options.beforeViaAllowed.has(e.to))continue;const change=!!s.line&&family(s.line)!==family(e.line);queue.push({at:e.to,viaDone:s.viaDone||e.to===via,line:e.line,stops:s.stops+1,transfers:s.transfers+Number(change),time:s.time+e.minutes+(change?7:!s.line?3:0),path:[...s.path,e.to],services:[...s.services,e.line]});}}
+ while(queue.length){queue.sort(compare);const s=queue.shift(),key=s.at+':'+s.line+':'+s.viaDone;if(best.has(key)&&compare(best.get(key),s)<=0)continue;best.set(key,s);if(s.at===to&&s.viaDone)return s;for(const e of edges[s.at]){if(options.excludeLRT&&isLRTLine(e.line))continue;if(options.allowed&&!options.allowed.has(e.to))continue;if(options.beforeViaAllowed&&!s.viaDone&&!options.beforeViaAllowed.has(e.to))continue;const change=!!s.line&&family(s.line)!==family(e.line);queue.push({at:e.to,viaDone:s.viaDone||e.to===via,line:e.line,stops:s.stops+1,transfers:s.transfers+Number(change),time:s.time+e.minutes+(change?7:!s.line?3:0),path:[...s.path,e.to],services:[...s.services,e.line]});}}
  return null;
 }
 export function evaluate(path,objective='stops'){

@@ -69,3 +69,7 @@ Existing service-specific code anchors and track curves come from the LTA vector
 Every station contains finite `lat`, `lon`, `coordinateCRS: EPSG:4326`, `coordinateStatus` and `coordinateSource`. Future stations use the pinned model’s estimates, explicitly marked `estimated`; existing points are `representative`. These are separate from schematic vector-map x/y positions. Revealed-station popups show WGS84 coordinates and uncertainty. Replace future estimates only with sourced public coordinates after review; official network activation remains separately gated.
 
 Labels recalculate for the current map viewport on pan, zoom and resize. The layout reserves service-node badge space, collapses colliding badges into compact nodes, wraps names, tries alternate positions and prioritizes endpoints. Labels without a collision-free location are deferred until zoomed in; revealed-node popups keep details available.
+
+## MRT-only puzzles
+
+Select **Exclude LRT** before starting or randomizing to remove Bukit Panjang, Sengkang and Punggol LRT services from playable routes and station suggestions. MRT/LRT interchanges remain available on their MRT services. The option is included as `excludeLRT=1` in shared URLs and in save keys; toggling the setup choice takes effect on the next started puzzle. Existing full-network links and attempts keep their behavior.
