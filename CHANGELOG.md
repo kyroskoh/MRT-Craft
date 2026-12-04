@@ -1,8 +1,15 @@
 # Changelog
 
-All notable changes are documented here, following Keep a Changelog and Semantic Versioning. The app/package version is v2.15.7; no GitHub tagged release has been published. Deployment tracks `main`.
+All notable changes are documented here, following Keep a Changelog and Semantic Versioning. The app/package version is v2.15.8; no GitHub tagged release has been published. Deployment tracks `main`.
 
 ## [Unreleased]
+
+## [2.15.8] — 2026-12-04
+
+### Fixed
+- Empty/no-speech microphone sessions try the next English locale with explicit feedback; manual stop and permission errors do not restart.
+- Retain the last nonempty partial transcript, preserve typed text on empty sessions, report microphone capture versus detected speech, and bound stalled recognition startup/shutdown. Spoken codes restore previous input without submitting.
+- Add mocked recognition lifecycle regression coverage; physical Android microphone capture still requires device testing.
 
 ## [2.15.7] — 2026-12-04
 

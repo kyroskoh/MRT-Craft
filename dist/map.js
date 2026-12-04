@@ -1,9 +1,9 @@
 import {pathSegments,touchesTrack} from './label-clearance.js';
 import {isLRTLine,allowsStation,stationCodes} from './transit-filter.js';
-import {separatesBadges,unpaidTransfers,unpaidTransferNote} from './transfers.js?v=2.15.7';
-import {feedback,initials,hidesStationCode,puzzleCodes,puzzleLines} from './puzzle.js?v=2.15.7';
-import {stations,lines,idOf,edges,family} from './network.js?v=2.15.7';
-import {ltaMap} from './lta-map-data.js?v=2.15.7';
+import {separatesBadges,unpaidTransfers,unpaidTransferNote} from './transfers.js?v=2.15.8';
+import {feedback,initials,hidesStationCode,puzzleCodes,puzzleLines} from './puzzle.js?v=2.15.8';
+import {stations,lines,idOf,edges,family} from './network.js?v=2.15.8';
+import {ltaMap} from './lta-map-data.js?v=2.15.8';
 export const coords=ltaMap.coords;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const stationIds=Object.keys(stations);

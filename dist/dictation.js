@@ -82,21 +82,24 @@ export function attachDictation(input,{pool,onResult,onError=()=>{},onStatus=nul
  const button=document.createElement('button');button.type='button';button.className='dictation-button';button.setAttribute('aria-label',label);button.setAttribute('aria-pressed','false');button.title=label;
  button.innerHTML='<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12 15a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3Zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V21h2v-2.08A7 7 0 0 0 19 12h-2Z"/></svg>';
  if(wrap){const box=document.createElement('span');box.className='dictation-field';input.replaceWith(box);box.append(input,button);}else input.insertAdjacentElement('afterend',button);
- let placeholder=input.placeholder,recognition=null,watchdog=null;
- const reset=()=>{clearTimeout(watchdog);button.classList.remove('listening');button.setAttribute('aria-pressed','false');input.placeholder=placeholder;if(active===recognition)active=null;recognition=null;};
- const finish=alternatives=>{const candidates=typeof pool==='function'?pool():pool,match=pickSpokenStation(alternatives,candidates);if(!match.station&&/^[a-z]{1,3}\d{1,2}$/.test(spokenCode(match.text))){say('Say the station name, not its line or station code.');return;}input.value=match.station?.name??match.text;input.dispatchEvent(new Event('input',{bubbles:true}));input.focus();if(match.station)say(`Heard “${match.text}”: ${match.station.name}.`);else say(match.text?`Heard “${match.text}”. Pick the station from the suggestions.`:'Didn’t catch a station name. Tap the mic and try again.');onResult?.(match);};
+ let placeholder=input.placeholder,recognition=null,watchdog=null,hardStop=null,stopRequested=false,previousValue=input.value;
+ const armTimeout=rec=>{clearTimeout(watchdog);watchdog=setTimeout(()=>{if(recognition!==rec)return;stopRequested=true;rec.stop();hardStop=setTimeout(()=>{if(recognition!==rec)return;rec.abort();reset();say('Speech recognition did not respond. Try your keyboard microphone or type the station name.');},2500);},12000);};
+ const reset=()=>{clearTimeout(watchdog);clearTimeout(hardStop);button.classList.remove('listening');button.setAttribute('aria-pressed','false');input.placeholder=placeholder;if(active===recognition)active=null;recognition=null;};
+ const finish=alternatives=>{const candidates=typeof pool==='function'?pool():pool,match=pickSpokenStation(alternatives,candidates);if(!match.station&&/^[a-z]{1,3}\d{1,2}$/.test(spokenCode(match.text))){input.value=previousValue;say('Say the station name, not its line or station code.');return;}input.value=match.station?.name??match.text;input.dispatchEvent(new Event('input',{bubbles:true}));input.focus();if(match.station)say(`Heard “${match.text}”: ${match.station.name}.`);else say(match.text?`Heard “${match.text}”. Pick the station from the suggestions.`:'Didn’t catch a station name. Tap the mic and try again.');onResult?.(match);};
  const listen=(languageIndex=0)=>{
   const R=Recognition(),rec=new R();recognition=rec;active=rec;rec.lang=lang??languages[languageIndex];rec.interimResults=true;rec.maxAlternatives=5;rec.continuous=false;
-  let finals=null,interim='',failed=false,done=false;
+  let finals=null,interim='',lastHeard='',failed=false,done=false,audioStarted=false,speechDetected=false;
   rec.onstart=()=>{if(recognition!==rec)return;placeholder=input.placeholder;button.classList.add('listening');button.setAttribute('aria-pressed','true');input.placeholder='Listening… say a station name';say('Listening… say a station name.');
-   // Some phones never end the session on their own; stop after 8 seconds and use what was heard.
-   clearTimeout(watchdog);watchdog=setTimeout(()=>{if(recognition===rec)rec.stop();},8000);};
-  rec.onresult=e=>{interim='';for(let i=e.resultIndex;i<e.results.length;i++){const r=e.results[i];if(r.isFinal)finals=[...r].map(a=>a.transcript).filter(Boolean);else interim+=r[0].transcript;}if(!finals&&interim)input.value=interim;};
-  rec.onerror=e=>{if(e.error==='aborted')return;if(['language-not-supported','phrases-not-supported'].includes(e.error)&&!lang&&languageIndex<languages.length-1){failed='retry';return;}failed=true;say(errors[e.error]??`Speech recognition stopped (${e.error||'unknown error'}). Tap the mic and try again.`);};
-  rec.onend=()=>{if(done||recognition!==rec)return;done=true;reset();if(failed==='retry')return listen(languageIndex+1);if(failed)return;
-   // Android Chrome sometimes ends without a final result; fall back to the last words shown.
-   const heard=finals?.length?finals:interim.trim()?[interim]:null;if(heard)finish(heard);else{input.value='';say('Didn’t hear a station name. Tap the mic and try again.');}};
-  try{rec.start();}catch(error){reset();say('Speech recognition could not start. Tap the mic and try again.');}};
- button.onclick=()=>{if(recognition){recognition.stop();return;}if(input.disabled){say('Start a puzzle before dictating a guess.');return;}active?.abort();listen();};
+   armTimeout(rec);};
+  rec.onaudiostart=()=>{if(recognition!==rec)return;audioStarted=true;say('Microphone ready. Say the station name now.');};
+  rec.onspeechstart=()=>{if(recognition!==rec)return;speechDetected=true;say('Speech detected. Listening…');};
+  rec.onresult=e=>{if(recognition!==rec)return;let next='';const complete=[];for(let i=0;i<e.results.length;i++){const r=e.results[i];if(r.isFinal)complete.push(Array.from(r).map(a=>a.transcript).filter(Boolean));else next+=r[0]?.transcript??'';}if(complete.length)finals=complete.reduce((all,part)=>all.flatMap(a=>part.map(b=>(a+' '+b).trim())).slice(0,5),['']);interim=next.trim();if(interim){lastHeard=interim;if(!finals)input.value=interim;}};
+  rec.onerror=e=>{if(recognition!==rec)return;if(e.error==='aborted'){failed=true;say('Listening cancelled. Tap the mic to try again.');return;}if(e.error==='no-speech'){failed='empty';return;}if(['language-not-supported','phrases-not-supported'].includes(e.error)&&!lang&&languageIndex<languages.length-1){failed='retry';return;}failed=true;say(errors[e.error]??`Speech recognition stopped (${e.error||'unknown error'}). Tap the mic and try again.`);};
+  rec.onend=()=>{if(done||recognition!==rec)return;done=true;reset();if(failed==='retry')return listen(languageIndex+1);if(failed&&failed!=='empty')return;
+   const heard=finals?.length?finals:lastHeard?[lastHeard]:null;if(heard)finish(heard);
+   else if(!stopRequested&&!lang&&languageIndex<languages.length-1){say('No transcript returned. Trying '+languages[languageIndex+1]+'; say the station name again.');listen(languageIndex+1);}
+   else say(speechDetected?'Speech was detected, but no words were returned. Try your keyboard microphone or type the station name.':audioStarted?'No speech detected. Check the phone microphone / Bluetooth input, or try your keyboard microphone.':'The browser did not capture microphone audio. Check this site’s microphone permission and Android microphone access.');};
+  try{say('Starting microphone…');armTimeout(rec);rec.start();}catch(error){reset();say('Speech recognition could not start. Tap the mic and try again.');}};
+ button.onclick=()=>{if(recognition){stopRequested=true;recognition.stop();return;}if(input.disabled){say('Start a puzzle before dictating a guess.');return;}active?.abort();previousValue=input.value;stopRequested=false;listen();};
  return button;
 }

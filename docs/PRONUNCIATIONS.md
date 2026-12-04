@@ -13,7 +13,7 @@ This inventory covers every station in the app's active network, not every possi
 
 ## Matching and review
 
-The mic uses browser speech recognition with en-SG first and en-GB/en-US fallback. It matches returned text locally; this dictionary cannot retrain the browser or guarantee recognition. Names only: spoken station/line codes remain rejected. Exact transcript aliases apply only to stations in the current allowed pool, and collisions require manual selection. Existing conservative fuzzy checks remain in place.
+The mic uses browser speech recognition with en-SG first and en-GB/en-US fallback (including empty recognition sessions, with a prompt to speak again). It matches returned text locally; this dictionary cannot retrain the browser or guarantee recognition. Names only: spoken station/line codes remain rejected. Exact transcript aliases apply only to stations in the current allowed pool, and collisions require manual selection. Existing conservative fuzzy checks remain in place.
 
 For each new variant, record the station ID, exact transcript, source/evidence status and consented device/browser test outcome. Test confusion with neighboring names, prefixes (Tampines/East/West), ordinary words and spoken codes before adding it. Never upload users' audio automatically. Future/experimental stations fall back to their scenario names; unannounced names have no verified pronunciation.
 

@@ -1,5 +1,5 @@
 import {isLRTLine,allowsStation} from './transit-filter.js';
-import {networkData} from './network-data.js?v=2.15.7';
+import {networkData} from './network-data.js?v=2.15.8';
 export const version=networkData.version;
 export const lines=structuredClone(networkData.lines);
 export const stations={};export const edges={};
