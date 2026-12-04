@@ -1,8 +1,16 @@
 # Changelog
 
-All notable changes are documented here, following Keep a Changelog and Semantic Versioning. The app/package version is v2.8.0; no GitHub tagged release has been published. Deployment tracks `main`.
+All notable changes are documented here, following Keep a Changelog and Semantic Versioning. The app/package version is v2.9.0; no GitHub tagged release has been published. Deployment tracks `main`.
 
 ## [Unreleased]
+
+## [2.9.0] — 2026-12-04
+
+### Added
+- Random puzzle action in official custom setup, using the selected goal and LRT preference.
+- Visible Next puzzle settings in Custom and Unlimited, including Exclude LRT and random generation.
+- Per-mode generation preferences persist separately from the current attempt; toggling only affects the next started/generated puzzle. Experimental next-puzzle preferences also persist independently.
+- Random pairs are validated as solvable 5–20-stop routes and avoid repeating the current endpoints.
 
 ## [2.8.0] — 2026-12-04
 

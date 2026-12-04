@@ -73,3 +73,5 @@ Labels recalculate for the current map viewport on pan, zoom and resize. The lay
 ## MRT-only puzzles
 
 Select **Exclude LRT** before starting or randomizing to remove Bukit Panjang, Sengkang and Punggol LRT services from playable routes and station suggestions. MRT/LRT interchanges remain available on their MRT services. The option is included as `excludeLRT=1` in shared URLs and in save keys; toggling the setup choice takes effect on the next started puzzle. Existing full-network links and attempts keep their behavior.
+
+The Experimental checkbox stores a next-puzzle preference independently from the active attempt. Changing it updates the next manual/random generation and its station choices, while preserving the current map, guesses, hints and rules. The saved preference survives revisits.
