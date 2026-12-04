@@ -11,7 +11,7 @@ A separate what-if game, not an update to the official active network. The **Fut
 3. Pick start/destination stations and one of the three objectives. All intermediate stations must be guessed in any order, using the same core game rules.
 4. Share the experimental puzzle URL, download the adapted reference SVG, or save the JSON pack. These are separate from the official LTA map.
 
-Line styles distinguish existing/planned scenario edges, studied/guessed layouts and fully speculative links. Search/route cards identify station tiers. Locations are approximate schematic positions; straight map links do not claim real track alignments. Future movements assume 2.5 minutes, initial wait 3 minutes and service changes 7 minutes; existing context uses the existing game timing model. Branches, infills and service families are simplified. No live fares, operations or future travel advice is supplied.
+Line styles distinguish existing/planned scenario edges, studied/guessed layouts and fully speculative links. Search/route cards identify station tiers. Existing positions and curves match the LTA vector map; future positions and straight overlays are approximate and do not claim real track alignments. Future movements assume 2.5 minutes, initial wait 3 minutes and service changes 7 minutes; existing context uses the existing game timing model. Branches, infills and service families are simplified. No live fares, operations or future travel advice is supplied.
 
 ## Provenance and adaptations
 
@@ -49,3 +49,9 @@ Removing the offline pack keeps both official and experimental progress. The pac
 ## Verification
 
 Tests cover pack integrity, source/license metadata, tier separation, whole-network connectivity, reversible edges, all three objectives, unordered solution completion, save/resume, corrupt-state rejection, SVG attribution/line styles and a functional download/play/reveal/remove/export flow. Browser layout and actual touch behavior still require a functioning interactive browser connection.
+
+## Vector-map presentation
+
+The interactive experimental puzzle uses the existing LTA vector base and exact existing station anchors/track curves. Future stations are interpolated relative to nearby official anchors; their connections remain illustrative and subject to change. These overlays are not reviewed LTA geometry. Search suggestions show station names and line-only badges; completed routes use the same journey-card design as official puzzles. The separately exported reference SVG remains the source-coordinate scenario reference.
+
+Opening a valid experimental share link automatically downloads/caches the required pack and starts or resumes the linked endpoints/objective. The general experimental landing page keeps downloading opt-in. Internet is required the first time; later loads can reuse the verified offline pack.

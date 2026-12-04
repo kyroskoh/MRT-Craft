@@ -1,8 +1,18 @@
 # Changelog
 
-All notable changes are documented here, following Keep a Changelog and Semantic Versioning. The app/package version is v2.4.0; no GitHub tagged release has been published. Deployment tracks `main`.
+All notable changes are documented here, following Keep a Changelog and Semantic Versioning. The app/package version is v2.5.0; no GitHub tagged release has been published. Deployment tracks `main`.
 
 ## [Unreleased]
+
+## [2.5.0] — 2026-12-04
+
+### Changed
+- Experimental puzzles use the LTA vector base, exact existing station anchors/curves, approximate future overlays, line-only search suggestions and shared journey-route styling.
+
+### Fixed
+- Shared experimental links automatically load the required optional pack and start/resume the linked puzzle.
+- Mobile navigation keeps Daily Puzzle and every other mode visible without horizontal scrolling.
+- Larger touch targets, accessible selected-mode state and responsive map-heading controls on narrow screens.
 
 ## [2.4.0] — 2026-12-04
 
