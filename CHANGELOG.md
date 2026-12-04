@@ -1,8 +1,13 @@
 # Changelog
 
-All notable changes are documented here, following Keep a Changelog and Semantic Versioning. The app/package version is v2.15.2; no GitHub tagged release has been published. Deployment tracks `main`.
+All notable changes are documented here, following Keep a Changelog and Semantic Versioning. The app/package version is v2.15.3; no GitHub tagged release has been published. Deployment tracks `main`.
 
 ## [Unreleased]
+
+## [2.15.3] — 2026-12-04
+
+### Changed
+- Microphone input accepts station names only across official and experimental modes. Spoken station codes are rejected without guessing or forwarding them to text search; help and README no longer suggest spoken codes.
 
 ### Documentation
 - Make Line Run prominent in the README feature list and mode table, add a difficulty/rules guide, and document the current four-line share-link limitation.

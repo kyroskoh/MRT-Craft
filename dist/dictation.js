@@ -51,16 +51,16 @@ export function closestSpokenStation(alternatives,pool){
 }
 
 // Choose a station from recogniser alternatives. Returns the station only for a clear match:
-// an exact name/alias/code, a single station whose name the speech contains or starts, or a
+// an exact name/alias, a single station whose name the speech contains or starts, or a
 // sound-alike match that is clearly closer than any other station.
 export function pickSpokenStation(alternatives,pool){
  const all=(Array.isArray(alternatives)?alternatives:[alternatives]).filter(t=>typeof t==='string'&&t.trim());
- // Speech that is a station code ("N S one") only matches a code, never a name by sound, so where
- // codes are off (Line run) a spoken code is not mistaken for a station such as Eunos.
+ // Ignore spoken codes in every mode, including phonetic matching, so "en es one"
+ // cannot become either a code guess or a similar-sounding name such as Eunos.
  const codeLike=t=>/^[a-z]{1,3}\d{1,2}$/.test(spokenCode(t)),list=all.filter(t=>!codeLike(t));
- const names=pool.map(s=>({s,keys:[s.name,...(s.aliases??[])].map(clean)}));
- for(const text of all){const name=spokenName(text),code=spokenCode(text);
-  const exact=names.find(n=>n.keys.includes(name))??names.find(n=>n.s.codes.some(c=>c.toLowerCase()===code));if(exact)return {station:exact.s,text};}
+ const names=pool.map(s=>({s,keys:[s.name,...(s.aliases??[]).filter(a=>!/\d/.test(a))].map(clean)}));
+ for(const text of list){const name=spokenName(text);
+  const exact=names.find(n=>n.keys.includes(name));if(exact)return {station:exact.s,text};}
  for(const text of list){const name=spokenName(text);if(name.length<3)continue;
   const inside=names.filter(n=>n.keys.some(k=>` ${name} `.includes(` ${k} `)));if(inside.length){const longest=Math.max(...inside.map(n=>Math.max(...n.keys.map(k=>k.length)))),best=inside.filter(n=>n.keys.some(k=>k.length===longest&&` ${name} `.includes(` ${k} `)));if(best.length===1)return {station:best[0].s,text};}
   const starts=names.filter(n=>n.keys.some(k=>k.startsWith(name)));if(starts.length===1)return {station:starts[0].s,text};}
@@ -83,7 +83,7 @@ export function attachDictation(input,{pool,onResult,onError=()=>{},onStatus=nul
  if(wrap){const box=document.createElement('span');box.className='dictation-field';input.replaceWith(box);box.append(input,button);}else input.insertAdjacentElement('afterend',button);
  let placeholder=input.placeholder,recognition=null,watchdog=null;
  const reset=()=>{clearTimeout(watchdog);button.classList.remove('listening');button.setAttribute('aria-pressed','false');input.placeholder=placeholder;if(active===recognition)active=null;recognition=null;};
- const finish=alternatives=>{const candidates=typeof pool==='function'?pool():pool,match=pickSpokenStation(alternatives,candidates);input.value=match.station?.name??match.text;input.dispatchEvent(new Event('input',{bubbles:true}));input.focus();if(match.station)say(`Heard “${match.text}”: ${match.station.name}.`);else say(match.text?`Heard “${match.text}”. Pick the station from the suggestions.`:'Didn’t catch a station name. Tap the mic and try again.');onResult?.(match);};
+ const finish=alternatives=>{const candidates=typeof pool==='function'?pool():pool,match=pickSpokenStation(alternatives,candidates);if(!match.station&&/^[a-z]{1,3}\d{1,2}$/.test(spokenCode(match.text))){say('Say the station name, not its line or station code.');return;}input.value=match.station?.name??match.text;input.dispatchEvent(new Event('input',{bubbles:true}));input.focus();if(match.station)say(`Heard “${match.text}”: ${match.station.name}.`);else say(match.text?`Heard “${match.text}”. Pick the station from the suggestions.`:'Didn’t catch a station name. Tap the mic and try again.');onResult?.(match);};
  const listen=(languageIndex=0)=>{
   const R=Recognition(),rec=new R();recognition=rec;active=rec;rec.lang=lang??languages[languageIndex];rec.interimResults=true;rec.maxAlternatives=5;rec.continuous=false;
   let finals=null,interim='',failed=false,done=false;
