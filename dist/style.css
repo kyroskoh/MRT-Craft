@@ -102,3 +102,4 @@ dialog .journey-stations{margin:14px 0 20px}dialog details>summary{min-height:44
 .collection-lines{display:flex;flex-wrap:wrap;gap:3px;max-width:100%}
 .collection-line.code{margin:0;font-size:10px;padding:3px 5px;border:1px solid color-mix(in srgb,var(--line) 65%,transparent)}
 .collection-name{font-family:var(--station-font,'Source Sans 3',Arial,sans-serif);font-size:13px;line-height:1.4;overflow-wrap:anywhere}
+.dictation-button.unsupported{opacity:.6}

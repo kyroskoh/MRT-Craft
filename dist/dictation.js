@@ -1,6 +1,7 @@
 import {pronunciationAliases} from './pronunciations.js';
-// Speech dictation for station fields. Uses the browser's own speech recognition
-// (Web Speech API); the button is not added where the browser lacks it.
+// Speech dictation for station fields. Uses the browser's own speech recognition (Web Speech API).
+// The mic button is always shown: where the browser lacks speech recognition, or exposes it without a
+// working speech service (start() returns but no event ever fires), a tap explains why and what to use.
 const Recognition=()=>globalThis.SpeechRecognition??globalThis.webkitSpeechRecognition;
 export const dictationSupported=()=>!!Recognition();
 
@@ -72,18 +73,31 @@ export function pickSpokenStation(alternatives,pool){
 const errors={'not-allowed':'Microphone access is blocked. Allow the microphone for this site in your browser settings, then tap the mic again.','service-not-allowed':'Speech recognition is turned off or unavailable in this browser.','no-speech':'No speech heard. Tap the mic and say a station name.','audio-capture':'No microphone found. Check that one is connected and allowed.','network':'Speech recognition needs an internet connection in this browser.','phrases-not-supported':'Speech recognition could not start. Tap the mic and try again.'};
 // Languages tried in order: Singapore English first, then broader English if the device lacks it.
 const languages=['en-SG','en-GB','en-US'];
+// A readable browser name for messages, from the user agent (nothing leaves the page).
+export function browserName(nav=globalThis.navigator){const ua=nav?.userAgent??'';if(/SamsungBrowser\//.test(ua))return 'Samsung Internet';if(/OPR\/|OPT\/|Opera/.test(ua))return 'Opera';if(nav?.brave)return 'Brave';if(/EdgA?\/|EdgiOS\//.test(ua))return 'Microsoft Edge';if(/FxiOS\/|Firefox\//.test(ua))return 'Firefox';if(/CriOS\//.test(ua))return 'Chrome on iPhone';if(/; wv\)|FBAN|FBAV|Instagram|Line\//.test(ua))return 'this in-app browser';if(/Chrome\//.test(ua))return 'this browser';if(/Safari\//.test(ua))return 'Safari';return 'this browser';}
+const keyboardTip='You can also tap the box and use the microphone key on your keyboard.';
+export const dictationMessages={
+ unsupported:name=>`Speech recognition isn’t available in ${name}. It works in Google Chrome and Safari. ${keyboardTip}`,
+ silent:name=>`The microphone didn’t start in ${name}: its speech recognition never began listening. Speech recognition works in Google Chrome and Safari. ${keyboardTip}`,
+ network:name=>`Speech recognition in ${name} couldn’t reach its speech service. Check your connection, or use Google Chrome or Safari. ${keyboardTip}`};
+// How long a browser may take to begin listening before the session is treated as never started.
+export const startTimeout=4000;
+// After a start that never happened, check the microphone itself to give the precise reason.
+export async function diagnoseMicrophone(nav=globalThis.navigator){if(!nav?.mediaDevices?.getUserMedia)return 'silent';try{const stream=await nav.mediaDevices.getUserMedia({audio:true});stream.getTracks().forEach(t=>t.stop());return 'silent';}catch(e){return e?.name==='NotAllowedError'||e?.name==='SecurityError'?'not-allowed':e?.name==='NotFoundError'||e?.name==='OverconstrainedError'?'audio-capture':'silent';}}
 let active=null,activeCancel=null;
 // Adds a microphone button after the input. onResult({station,text}) is called with the best match;
 // onStatus(message) reports listening, what was heard and every way a session ends, so a tap never
 // passes without feedback. onError is kept for older callers and receives problems too.
 export function attachDictation(input,{pool,onResult,onError=()=>{},onStatus=null,wrap=false,label='Dictate a station name',lang=null}={}){
- if(!input||!dictationSupported()||input.dataset.dictation)return null;input.dataset.dictation='on';
- const say=message=>(onStatus??onError)(message);
+ // Needs a real page: skip where there is no document or element dataset (e.g. non-browser test harnesses).
+ if(!input||typeof document==='undefined'||!input.dataset||input.dataset.dictation)return null;input.dataset.dictation='on';
+ const say=message=>(onStatus??onError)(message),name=browserName();
  const button=document.createElement('button');button.type='button';button.className='dictation-button';button.setAttribute('aria-label',label);button.setAttribute('aria-pressed','false');button.title=label;
  button.innerHTML='<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12 15a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3Zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V21h2v-2.08A7 7 0 0 0 19 12h-2Z"/></svg>';
  if(wrap){const box=document.createElement('span');box.className='dictation-field';input.replaceWith(box);box.append(input,button);}else input.insertAdjacentElement('afterend',button);
- let recognition=null,timer=null,retryTimer=null,session=0,running=false,deadline=0,retries=0,previousValue='',placeholder=input.placeholder,lastHeard='',finals=null;
- const restore=()=>{clearTimeout(timer);clearTimeout(retryTimer);timer=retryTimer=null;button.classList.remove('listening');button.setAttribute('aria-pressed','false');button.setAttribute('aria-label',label);button.title=label;input.placeholder=placeholder;};
+ if(!dictationSupported()){button.classList.add('unsupported');button.onclick=()=>{say(dictationMessages.unsupported(name));input.focus();};return button;}
+ let started=false,startTimer=null,recognition=null,timer=null,retryTimer=null,session=0,running=false,deadline=0,retries=0,previousValue='',placeholder=input.placeholder,lastHeard='',finals=null;
+ const restore=()=>{clearTimeout(timer);clearTimeout(retryTimer);clearTimeout(startTimer);startTimer=null;timer=retryTimer=null;button.classList.remove('listening');button.setAttribute('aria-pressed','false');button.setAttribute('aria-label',label);button.title=label;input.placeholder=placeholder;};
  const close=()=>{running=false;restore();if(active===recognition)active=null;recognition=null;if(activeCancel===cancel)activeCancel=null;};
  const finish=alternatives=>{const candidates=typeof pool==='function'?pool():pool,match=pickSpokenStation(alternatives,candidates);if(!match.station&&/^[a-z]{1,3}\d{1,2}$/.test(spokenCode(match.text))){input.value=previousValue;say('Say the station name, not its line or station code.');return;}input.value=match.station?.name??match.text;input.dispatchEvent(new Event('input',{bubbles:true}));input.focus();say(match.station?`Heard “${match.text}”: ${match.station.name}.`:`Heard “${match.text}”. Pick the station from the suggestions.`);onResult?.(match);};
  const complete=message=>{const heard=finals?.length?finals:lastHeard?[lastHeard]:null;close();if(heard)finish(heard);else{input.value=previousValue;say(message);}};
@@ -93,11 +107,13 @@ export function attachDictation(input,{pool,onResult,onError=()=>{},onStatus=nul
   const rec=new (Recognition())();recognition=rec;active=rec;rec.lang=lang??languages[languageIndex];rec.interimResults=true;rec.maxAlternatives=5;rec.continuous=true;
   let failure=null,done=false;
   const current=()=>running&&session===token&&recognition===rec;
-  rec.onstart=()=>{if(current())say('Listening for up to 15 seconds. Say a station name; tap the mic to stop.');};
-  rec.onaudiostart=()=>{if(current())say('Microphone ready. Say the station name now.');};
-  rec.onspeechstart=()=>{if(current())say('Speech detected. Listening…');};
-  rec.onresult=e=>{if(!current())return;const complete=[];let partial='';for(let i=0;i<e.results.length;i++){const r=e.results[i];if(r.isFinal)complete.push(Array.from(r).map(a=>a.transcript).filter(Boolean));else partial+=r[0]?.transcript??'';}if(partial.trim()){lastHeard=partial.trim();input.value=lastHeard;}if(complete.length){finals=complete.reduce((all,part)=>all.flatMap(a=>part.map(b=>(a+' '+b).trim())).slice(0,5),['']);const heard=finals;close();rec.abort();finish(heard);}};
-  rec.onerror=e=>{if(!current())return;failure=e.error;if(['not-allowed','service-not-allowed','audio-capture','network'].includes(failure)){close();input.value=previousValue;say(errors[failure]);}};
+  // Any sign of life means the browser really began listening; cancel the never-started check.
+  const alive=()=>{if(!current())return false;started=true;clearTimeout(startTimer);startTimer=null;return true;};
+  rec.onstart=()=>{if(alive())say('Listening for up to 15 seconds. Say a station name; tap the mic to stop.');};
+  rec.onaudiostart=()=>{if(alive())say('Microphone ready. Say the station name now.');};
+  rec.onspeechstart=()=>{if(alive())say('Speech detected. Listening…');};
+  rec.onresult=e=>{if(!alive())return;const complete=[];let partial='';for(let i=0;i<e.results.length;i++){const r=e.results[i];if(r.isFinal)complete.push(Array.from(r).map(a=>a.transcript).filter(Boolean));else partial+=r[0]?.transcript??'';}if(partial.trim()){lastHeard=partial.trim();input.value=lastHeard;}if(complete.length){finals=complete.reduce((all,part)=>all.flatMap(a=>part.map(b=>(a+' '+b).trim())).slice(0,5),['']);const heard=finals;close();rec.abort();finish(heard);}};
+  rec.onerror=e=>{if(!current())return;failure=e.error;if(['not-allowed','service-not-allowed','audio-capture','network'].includes(failure)){close();input.value=previousValue;say(failure==='network'?dictationMessages.network(name):errors[failure]);}};
   rec.onend=()=>{if(done||!current())return;done=true;if(active===rec)active=null;recognition=null;
    if(finals?.length||lastHeard)return complete('');
    if(Date.now()>=deadline||retries>=15)return complete('No words were returned. Check microphone permission / Bluetooth input, or use your keyboard microphone.');
@@ -106,7 +122,10 @@ export function attachDictation(input,{pool,onResult,onError=()=>{},onStatus=nul
   };
   try{rec.start();}catch{close();input.value=previousValue;say('This browser could not start speech recognition. Check microphone permission, or use your keyboard microphone.');}
  };
- button.onclick=()=>{if(running)return cancel();if(input.disabled)return say('Start a puzzle before dictating a guess.');activeCancel?.();active?.abort();previousValue=input.value;placeholder=input.placeholder;lastHeard='';finals=null;retries=0;running=true;deadline=Date.now()+15000;const token=++session;activeCancel=cancel;button.classList.add('listening');button.setAttribute('aria-pressed','true');button.setAttribute('aria-label','Stop listening');button.title='Listening · up to 15 seconds · tap to stop';input.placeholder='Listening… up to 15 seconds';say('Starting microphone… up to 15 seconds.');
+ button.onclick=()=>{if(running)return cancel();if(input.disabled)return say('Start a puzzle before dictating a guess.');activeCancel?.();active?.abort();previousValue=input.value;placeholder=input.placeholder;lastHeard='';finals=null;retries=0;running=true;deadline=Date.now()+15000;const token=++session;activeCancel=cancel;button.classList.add('listening');button.setAttribute('aria-pressed','true');button.setAttribute('aria-label','Stop listening');button.title='Listening · up to 15 seconds · tap to stop';input.placeholder='Listening… up to 15 seconds';say('Starting microphone… up to 15 seconds.');started=false;
+  // Some browsers expose speech recognition without a working speech service: start() returns and no
+  // event ever fires. If nothing has begun within a few seconds, stop, check the microphone and explain.
+  startTimer=setTimeout(async()=>{startTimer=null;if(!running||session!==token||started)return;session++;const rec=recognition;close();try{rec?.abort();}catch{}input.value=previousValue;const reason=await diagnoseMicrophone();say(reason==='silent'?dictationMessages.silent(name):errors[reason]);input.focus();},startTimeout);
   timer=setTimeout(()=>{if(!running||session!==token)return;const rec=recognition;complete('Listening ended after 15 seconds. No words were returned; try your keyboard microphone or type a station name.');rec?.abort();},15000);listen(token);};
  return button;
 }
