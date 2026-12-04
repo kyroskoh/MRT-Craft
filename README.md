@@ -24,6 +24,18 @@ Find the missing connections. A search-based Singapore MRT/LRT map guessing game
 | Official-opening station maintenance scripts | ✅ |
 | CI and GitHub Pages deployment | ✅ |
 
+## Screenshots
+
+| Puzzle with guess feedback | Line run on a phone |
+| --- | --- |
+| ![Custom puzzle from Jurong East to Bishan with Connected, Nearby detour and Off course guesses](docs/screenshots/puzzle-desktop.png) | ![Line run route from Kallang to Tampines with only Start and End named and ? stations to guess](docs/screenshots/line-run-map-phone.png) |
+| **Line run at Expert** | **Journey planner** |
+| ![Expert Line run across four lines with 10 stations to guess and the route strip](docs/screenshots/line-run-expert-desktop.png) | ![Journey planner comparing routes on the official vector map](docs/screenshots/journey-planner-desktop.png) |
+| **Results** | **Speech dictation** |
+| ![Results after a perfect win from one-north to Shenton Way](docs/screenshots/results-desktop.png) | ![Dictation feedback: Heard tower pie oh, Toa Payoh](docs/screenshots/dictation-phone.png) |
+
+More captures, and how to regenerate them, are in [docs/screenshots](docs/screenshots/README.md).
+
 ## Features
 
 Daily, Unlimited, Custom and Journey Planner share the active Singapore MRT/LRT network. Search by station name or code; result badges show line names such as NSL, TEL and CCL. Puzzle guesses can be made in any order, while hints and results progressively reveal the network. Progress stays in this browser/device.
@@ -45,7 +57,11 @@ Win automatically when the guessed stations contain a complete best route. Corre
 
 **Speech dictation.** Where the browser supports speech recognition, station fields (guess search, Custom puzzle, Journey planner and Experimental) show a microphone button. Say a station name or its code, for example "Bishan" or "N S seventeen" (NS17, Bishan): a clear match is guessed or selected immediately, including Singapore-accented or mis-transcribed names such as "tower pie oh" (Toa Payoh) or "passer rees" (Pasir Ris); anything else fills the field so you can pick from the suggestions. In Line run, codes are off, so say station names only; a spoken code is ignored rather than matched to a similar-sounding station. Each tap reports what happened: listening, what was heard, or why nothing was (for example a blocked microphone). Recognition is handled by the browser, which may send audio to its speech service.
 
+<img src="docs/screenshots/dictation-phone.png" alt="Speech dictation on a phone: Heard tower pie oh, Toa Payoh" width="320">
+
 **Line run.** The whole route between two stations is drawn from the start: every station node and the line(s) joining them, on one to four MRT lines. Only Start and End are named, with all their codes, including transfer codes on other lines (for example NS1 / EW24 Jurong East → NS7 Kranji). The difficulty decides how many stops are "?" stations for you to name; the rest are plain unnamed nodes: Easy 1–3 on one line, Medium 4–6 on one line, Hard 7–10 on one or two lines, Expert 10–15 across three or four lines. The blanks are picked at random along a route a few stations longer, and Generate random puzzle draws new lines, stations and blanks at the selected difficulty. Guessing one of the unnamed stops costs nothing and does not reveal it; a station off the route is a wrong attempt. The heading tells you how many to guess (e.g. "Guess 5 stations") with a progress line ("1 of 5 found · 4 to go"). A route strip under the map lists every stop in order ("?" to find, "·" other stops), so the route stays readable on a phone. Codes stay hidden (and code search and spoken codes are off) until the round ends.
+
+<img src="docs/screenshots/line-run-map-phone.png" alt="Line run map: only Start and End named, ? stations to guess, plain unnamed stops" width="320"> <img src="docs/screenshots/line-run-goal-phone.png" alt="Line run goal: Guess 4 stations, 1 of 4 found, and the route strip" width="320">
 
 The generator first estimates each line's length: a straight line can fit its station count minus two between endpoints, and a loop (Circle) at most half its length minus one, because beyond that the other way round is shorter. A requested count is only tried on lines long enough for it, weighted by how many endpoint pairs fit. Multi-line runs walk along a line to an interchange and continue on another, then are checked to be the shortest journey on those lines with one change per extra line. Share links use `?from=…&to=…&lines=EW,DT&difficulty=expert&guess=…` (the blank stations).
 
@@ -110,10 +126,10 @@ The release version in `package.json` is displayed in the app footer and reposit
 | --- | --- |
 | `dist/` | Static app, routing/game modules, map assets and daily manifest |
 | `data/` | Reviewable active network and official station-opening catalog |
-| `scripts/` | Daily generation, source imports, station updates and release synchronization |
+| `scripts/` | Daily generation, source imports, station updates, release synchronization and screenshot capture |
 | `tests/` | Routing, guessing, generation, midnight and data checks |
 | `.github/workflows/` | CI, Pages deployment and advance daily publication |
-| `docs/` | Maintenance guide, reference mechanics and original project brief |
+| `docs/` | Maintenance guide, reference mechanics, original project brief and [screenshots](docs/screenshots/README.md) |
 
 ## Documentation
 
@@ -126,6 +142,7 @@ The release version in `package.json` is displayed in the app footer and reposit
 - [ALGORITHMS.md](ALGORITHMS.md): routing, guessing and scoring
 - [DATA_SOURCES.md](DATA_SOURCES.md): official sources and timing assumptions
 - [Station maintenance](docs/STATION_MAINTENANCE.md): opening verification and data refreshes
+- [Screenshots](docs/screenshots/README.md): app captures and how to regenerate them
 
 ## Artwork and credits
 
