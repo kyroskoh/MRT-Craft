@@ -13,6 +13,12 @@ export function spokenCode(text){
  for(let i=0;i<words.length;i++){const w=words[i];if(w in tens){const next=units.indexOf(words[i+1]);if(next>0&&next<10){out.push(String(tens[w]+next));i++;}else out.push(String(tens[w]));}else if(units.includes(w))out.push(String(units.indexOf(w)));else out.push(w);}
  return out.join('');
 }
+// Spoken form of a station code, e.g. NS17 -> "N S seventeen", so examples are derived from the
+// network data instead of typed by hand. spokenCode(speakCode(code)) gives the code back.
+export function speakCode(code){const [,letters='',digits='']=String(code).match(/^([A-Z]*)(\d*)$/)??[],n=Number(digits),tensWord=Object.keys(tens).find(k=>tens[k]===n-n%10);
+ const number=!digits?'':n<20?units[n]:n<100?tensWord+(n%10?' '+units[n%10]:''):digits;return [...letters].join(' ')+(number?' '+number:'');}
+// Example shown to players: a station's name with its first code and that code spoken aloud.
+export function dictationExample(station){const code=station.codes[0];return {name:station.name,code,spoken:speakCode(code)};}
 export const spokenName=text=>clean(text).replace(filler,'').trim();
 
 // Sound-alike key tolerant of Singapore English and recogniser spellings of Malay, Hokkien and
