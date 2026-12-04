@@ -1,5 +1,5 @@
 import {allowsStation} from './transit-filter.js';
-import {stations,edges,solve} from './network.js?v=2.10.0';
+import {stations,edges,solve} from './network.js?v=2.11.0';
 
 // Core rules have no dependency on the DOM or storage. Inject tiny graphs in tests.
 export function createGuessEngine(network={stations,edges,solve}) {
@@ -39,9 +39,12 @@ export function createGuessEngine(network={stations,edges,solve}) {
  function nextMissing(g){const opt=optimum(g),known=revealed(g);return opt.path.slice(1,-1).find(id=>!known.has(id))??null;}
  function hint(g){if(g.status!=='playing'||g.hints>=3)return false;g.hints++;if(g.hints===1)g.hintStation=nextMissing(g);return true;}
  function giveUp(g){if(g.status!=='playing')return false;g.status='lost';g.reason='gave-up';return true;}
- function result(g){const route=g.status==='won'?connectedRoute(g):optimum(g);const minimum=Math.max(0,optimum(g).path.length-2);return {route,minimum,extra:Math.max(0,g.guesses.length-minimum),perfect:g.status==='won'&&g.hints===0&&g.guesses.every(x=>x.status==='perfect'),feedback:g.guesses.map(x=>({perfect:'✅',good:'🟩',near:'🟧',off:'🟥'})[x.status]).join('')};}
+ function result(g){const route=g.status==='won'?connectedRoute(g):optimum(g);const minimum=Math.max(0,optimum(g).path.length-2);return {route,minimum,extra:Math.max(0,g.guesses.length-minimum),wrong:wrongAttempts(g),correct:g.guesses.length-wrongAttempts(g),perfect:g.status==='won'&&g.hints===0&&g.guesses.every(x=>x.status==='perfect'),feedback:g.guesses.map(x=>({perfect:'✅',good:'🟩',near:'🟧',off:'🟥'})[x.status]).join('')};}
  return {create,guess,hint,giveUp,optimum,revealed,connectedRoute,isOptimal,nextMissing,result};
 }
+// Nearby detour and off course guesses are kept on the board and use an attempt; they are tallied as wrong attempts.
+export const isWrongGuess=status=>status==='near'||status==='off';
+export const wrongAttempts=g=>(g?.guesses??[]).filter(x=>isWrongGuess(x.status)).length;
 export const engine=createGuessEngine();
-export const feedback={perfect:{symbol:'✅',title:'Connected',detail:'On a best route and connected to your start.',color:'#2a8f61'},good:{symbol:'🟩',title:'On route',detail:'On a best route. The missing stations have not connected it to your start yet.',color:'#91ae50'},near:{symbol:'🟧',title:'Nearby detour',detail:'Off the target route, within four extra stops of a shortest journey via this station.',color:'#de9638'},off:{symbol:'🟥',title:'Off course',detail:'This station takes the journey significantly off course.',color:'#cd6260'}};
+export const feedback={perfect:{symbol:'✅',title:'Connected',detail:'On a best route and connected to your start.',color:'#2a8f61'},good:{symbol:'🟩',title:'On route',detail:'On a best route. The missing stations have not connected it to your start yet.',color:'#91ae50'},near:{symbol:'🟧',title:'Nearby detour',detail:'Off the target route, within four extra stops of a shortest journey via this station. Added to the map and counted as a wrong attempt.',color:'#de9638'},off:{symbol:'🟥',title:'Off course',detail:'This station takes the journey significantly off course. Added to the map and counted as a wrong attempt.',color:'#cd6260'}};
 export const initials=name=>name.split(/[\s-]+/).filter(Boolean).map(w=>w[0].toUpperCase()).join('');
