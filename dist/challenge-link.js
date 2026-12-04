@@ -1,2 +1,2 @@
-import {stations} from './network.js?v=2.6.0';
+import {stations} from './network.js?v=2.7.0';
 export function challengeLink(base,{from,to,objective}){if(!stations[from]||!stations[to]||!['stops','transfers','time'].includes(objective))throw Error('Invalid custom puzzle');const link=new URL(base);link.search='';link.hash='';link.searchParams.set('from',from);link.searchParams.set('to',to);link.searchParams.set('objective',objective);return link.href;}

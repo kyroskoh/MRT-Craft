@@ -7,11 +7,11 @@ A separate what-if game, not an update to the official active network. The **Fut
 ## Optional downloads and play
 
 1. Open Experimental from MRT Craft's navigation.
-2. Choose Download & load pack (about 86 KB). The official game does not fetch or precache this pack.
+2. Choose Download & load pack (about 120 KB). The official game does not fetch or precache this pack.
 3. Pick start/destination stations and one of the three objectives. All intermediate stations must be guessed in any order, using the same core game rules.
 4. Share the experimental puzzle URL, download the adapted reference SVG, or save the JSON pack. These are separate from the official LTA map.
 
-Line styles distinguish existing/planned scenario edges, studied/guessed layouts and fully speculative links. Search/route cards identify station tiers. Existing positions and curves match the LTA vector map; future positions and straight overlays are approximate and do not claim real track alignments. Future movements assume 2.5 minutes, initial wait 3 minutes and service changes 7 minutes; existing context uses the existing game timing model. Branches, infills and service families are simplified. No live fares, operations or future travel advice is supplied.
+Line styles distinguish existing/planned scenario edges, studied/guessed layouts and fully speculative links. Search/route cards identify station tiers. Existing positions and curves match the LTA vector map; future positions and schematic overlays are approximate and do not claim real track alignments. Future movements assume 2.5 minutes, initial wait 3 minutes and service changes 7 minutes; existing context uses the existing game timing model. Branches, infills and service families are simplified. No live fares, operations or future travel advice is supplied.
 
 ## Provenance and adaptations
 
@@ -52,10 +52,20 @@ Tests cover pack integrity, source/license metadata, tier separation, whole-netw
 
 ## Vector-map presentation
 
-The interactive experimental puzzle uses the existing LTA vector base and exact existing station anchors/track curves. Future stations are interpolated relative to nearby official anchors; their connections remain illustrative and subject to change. These overlays are not reviewed LTA geometry. Search suggestions show station names and line-only badges; completed routes use the same journey-card design as official puzzles. The separately exported reference SVG remains the source-coordinate scenario reference.
+The interactive experimental puzzle uses the existing LTA vector base and exact existing station anchors/track curves. Future stations are interpolated relative to nearby official anchors; their connections remain illustrative and subject to change. These overlays are not reviewed LTA geometry. Search suggestions show station names and line-only badges; completed routes use the same journey-card design as official puzzles. The separately exported reference SVG uses the same vector-base/service-node geometry.
 
 Opening a valid experimental share link automatically downloads/caches the required pack and starts or resumes the linked endpoints/objective. The general experimental landing page keeps downloading opt-in. Internet is required the first time; later loads can reuse the verified offline pack.
 
 Revisiting the experimental landing page automatically restores an already downloaded, matching verified pack from Cache Storage and resumes the saved attempt. The pack is fetched again only if absent or its manifest hash changes. Removing the offline pack restores the first-visit download choice.
 
 Use **Random puzzle** to start a generated pair for the selected goal. Each pair includes a future station, has a solved route of 5–20 stops, and avoids previously saved pairs in either direction for that goal. Generated puzzles use the same sharing, progress and unordered-guess mechanics as manual custom puzzles.
+
+## Track and station node design
+
+Existing service-specific code anchors and track curves come from the LTA vector extraction. Each curve is joined to the corresponding service node to eliminate gaps. Future tracks use horizontal/vertical/45-degree schematic segments with rounded joins and service-colored numbered badges. Interchange ports are connected explicitly; known official tap-out interchanges retain tap-out indicators. At small zoom levels, overlapping badge blocks become compact nodes with codes in the name label. Future alignments/interchange access remain model assumptions. All experimental edges are checked for finite coordinates and exact endpoint-to-node contact.
+
+## Geographic coordinates
+
+Every station contains finite `lat`, `lon`, `coordinateCRS: EPSG:4326`, `coordinateStatus` and `coordinateSource`. Future stations use the pinned model’s estimates, explicitly marked `estimated`; existing points are `representative`. These are separate from schematic vector-map x/y positions. Revealed-station popups show WGS84 coordinates and uncertainty. Replace future estimates only with sourced public coordinates after review; official network activation remains separately gated.
+
+Labels recalculate for the current map viewport on pan, zoom and resize. The layout reserves service-node badge space, collapses colliding badges into compact nodes, wraps names, tries alternate positions and prioritizes endpoints. Labels without a collision-free location are deferred until zoomed in; revealed-node popups keep details available.

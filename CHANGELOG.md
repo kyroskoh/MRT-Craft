@@ -1,8 +1,18 @@
 # Changelog
 
-All notable changes are documented here, following Keep a Changelog and Semantic Versioning. The app/package version is v2.6.0; no GitHub tagged release has been published. Deployment tracks `main`.
+All notable changes are documented here, following Keep a Changelog and Semantic Versioning. The app/package version is v2.7.0; no GitHub tagged release has been published. Deployment tracks `main`.
 
 ## [Unreleased]
+
+## [2.7.0] — 2026-12-04
+
+### Fixed
+- Every station records sourced EPSG:4326 latitude/longitude; future locations are explicitly estimated and revealed-station popups display coordinates.
+- Experimental labels recalculate on zoom/pan/resize, reserve badge space, wrap long names, try alternate positions and defer crowded labels with a zoom hint.
+- All experimental track ends connect to their service-specific station nodes; existing LTA curves are retained.
+- Numbered station badges sit on tracks with explicit interchange connectors and tap-out indicators for known official interchanges.
+- Future connections use horizontal/vertical/45-degree schematic routing, rounded joins and the same station-badge palette; compact nodes prevent badge overlap when zoomed out.
+- Experimental searches use line-only badges, including EWL for the airport shuttle.
 
 ## [2.6.0] — 2026-12-04
 

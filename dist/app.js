@@ -1,9 +1,9 @@
-import {challengeLink} from './challenge-link.js?v=2.6.0';
-import {renderJourneyRoute} from './journey-route.js?v=2.6.0';
-import {validateDailyData,dailyForDate,calendarCells,singaporeDate,untilSingaporeMidnight,currentDailyDate} from './daily.js?v=2.6.0';
-import {stations,lines,edges,search,solve,version,idOf,stationLines} from './network.js?v=2.6.0';
-import {engine,feedback,initials} from './puzzle.js?v=2.6.0';
-import {PuzzleMap} from './leaflet-map.js?v=2.6.0';
+import {challengeLink} from './challenge-link.js?v=2.7.0';
+import {renderJourneyRoute} from './journey-route.js?v=2.7.0';
+import {validateDailyData,dailyForDate,calendarCells,singaporeDate,untilSingaporeMidnight,currentDailyDate} from './daily.js?v=2.7.0';
+import {stations,lines,edges,search,solve,version,idOf,stationLines} from './network.js?v=2.7.0';
+import {engine,feedback,initials} from './puzzle.js?v=2.7.0';
+import {PuzzleMap} from './leaflet-map.js?v=2.7.0';
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const names={stops:'Shortest stations',transfers:'Least transfers',time:'Fastest journey'};

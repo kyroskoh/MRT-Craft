@@ -7,7 +7,7 @@
 [![Play MRT Craft](https://img.shields.io/badge/Play-MRT_Craft-98c379)](https://kyroskoh.github.io/MRT-Craft/)
 [![Code license: MIT](https://img.shields.io/badge/Code_license-MIT-blue)](LICENSE)
 
-**Status:** Playable · **Release:** v2.6.0 · **Author:** [Kyros Koh](https://github.com/kyroskoh) · **Repository:** [kyroskoh/MRT-Craft](https://github.com/kyroskoh/MRT-Craft) · **Changelog:** [CHANGELOG.md](CHANGELOG.md)
+**Status:** Playable · **Release:** v2.7.0 · **Author:** [Kyros Koh](https://github.com/kyroskoh) · **Repository:** [kyroskoh/MRT-Craft](https://github.com/kyroskoh/MRT-Craft) · **Changelog:** [CHANGELOG.md](CHANGELOG.md)
 
 Find the missing connections. A search-based Singapore MRT/LRT map guessing game by Kyros Koh.
 
@@ -150,7 +150,7 @@ Unannounced, unconfirmed and future station names, codes, alignments, connection
 
 ## Experimental future-network custom puzzles
 
-Open **Experimental** in the navigation for a separate [future / 2050+ sandbox](https://kyroskoh.github.io/MRT-Craft/experimental/). Choose **Download & load pack** to fetch the optional 86 KB model. It includes 240 stations and 292 scenario connections, with Cross Island/Jurong Region project overlays plus study and speculative corridors. Announced projects are distinguished from guessed details; **2050+ is a scenario horizon, not an opening forecast**.
+Open **Experimental** in the navigation for a separate [future / 2050+ sandbox](https://kyroskoh.github.io/MRT-Craft/experimental/). Choose **Download & load pack** to fetch the optional 120 KB model. It includes 240 stations and 292 scenario connections, with Cross Island/Jurong Region project overlays plus study and speculative corridors. Announced projects are distinguished from guessed details; **2050+ is a scenario horizon, not an opening forecast**.
 
 Set your own endpoints and objective, search/guess in any order, use hints, reveal the solution and share an experimental puzzle link. Download the adapted reference map as SVG, or save the network JSON separately. Offline pack removal retains saved attempts. The official LTA map, active station pool, daily data and `mrtcraft-v2` progress remain separate.
 
