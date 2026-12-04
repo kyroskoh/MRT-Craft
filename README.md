@@ -7,7 +7,7 @@
 [![Play MRT Craft](https://img.shields.io/badge/Play-MRT_Craft-98c379)](https://kyroskoh.github.io/MRT-Craft/)
 [![Code license: MIT](https://img.shields.io/badge/Code_license-MIT-blue)](LICENSE)
 
-**Status:** Playable · **Release:** v2.13.0 · **Author:** [Kyros Koh](https://github.com/kyroskoh) · **Repository:** [kyroskoh/MRT-Craft](https://github.com/kyroskoh/MRT-Craft) · **Changelog:** [CHANGELOG.md](CHANGELOG.md)
+**Status:** Playable · **Release:** v2.14.0 · **Author:** [Kyros Koh](https://github.com/kyroskoh) · **Repository:** [kyroskoh/MRT-Craft](https://github.com/kyroskoh/MRT-Craft) · **Changelog:** [CHANGELOG.md](CHANGELOG.md)
 
 Find the missing connections. A search-based Singapore MRT/LRT map guessing game by Kyros Koh.
 
@@ -44,6 +44,10 @@ Each unique station guess uses one attempt, including wrong guesses. Nearby deto
 Win automatically when the guessed stations contain a complete best route. Correct stations can be named in any order. “Perfect” requires all guesses to connect the frontier, with no hints; an out-of-order solution can still have zero extra guesses. Hints never guess stations on your behalf.
 
 **Speech dictation.** Where the browser supports speech recognition, station fields (guess search, Custom puzzle, Journey planner and Experimental) show a microphone button. Say a station name or code ("Bishan", "N S one"): a clear match is guessed or selected immediately, including Singapore-accented or mis-transcribed names such as "tower pie oh" (Toa Payoh) or "passer rees" (Pasir Ris); anything else fills the field so you can pick from the suggestions. Recognition is handled by the browser, which may send audio to its speech service.
+
+**Line run.** You see two stations with only their codes on the puzzle's lines (for example NS1 Jurong East → NS7 Kranji) and name the stations between them. Pick a difficulty for the next puzzle: Easy 1–3 stations on one line, Medium 4–6 on one line, Hard 7–10 on one or two lines, Expert 10–15 across three or four lines. Generate random puzzle then picks new lines and stations at the selected difficulty; the button names the level, e.g. Generate random Expert puzzle. Codes stay hidden for every other station until the round ends: guessed stations show a blank line-coloured badge, suggestions show names only, and searching or speaking a code is off. Only journeys on the puzzle's lines count, so a station elsewhere is Off course and one just off the route on those lines is a Nearby detour.
+
+The generator first estimates each line's length: a straight line can fit its station count minus two between endpoints, and a loop (Circle) at most half its length minus one, because beyond that the other way round is shorter. A requested count is only tried on lines long enough for it, weighted by how many endpoint pairs fit. Multi-line runs walk along a line to an interchange and continue on another, then are checked to be the shortest journey on those lines with one change per extra line. Share links use `?from=…&to=…&lines=EW,DT&difficulty=expert`.
 
 ## Map and hints
 

@@ -1,8 +1,16 @@
 # Changelog
 
-All notable changes are documented here, following Keep a Changelog and Semantic Versioning. The app/package version is v2.13.0; no GitHub tagged release has been published. Deployment tracks `main`.
+All notable changes are documented here, following Keep a Changelog and Semantic Versioning. The app/package version is v2.14.0; no GitHub tagged release has been published. Deployment tracks `main`.
 
 ## [Unreleased]
+
+## [2.14.0] — 2026-12-04
+
+### Added
+- Line run mode: two stations joined along one to four MRT lines (NSL, EWL, NEL, CCL, DTL, TEL). Only the endpoints show a code, and only their code on a puzzle line (e.g. NS1 → NS7). Name the stations between them: guessed stations show a blank line-coloured badge, suggestions and map popups omit codes, code search and spoken codes are off, and only journeys on the puzzle's lines count. Codes are revealed when the round ends.
+- Difficulty levels set how many station names you guess and how many lines the route uses: Easy 1–3 stations on one line, Medium 4–6 on one line, Hard 7–10 on one or two lines, Expert 10–15 across three or four lines. Generate random Expert puzzle (the button names the selected level) draws new lines and stations at that difficulty. The choice applies to the next generated puzzle and is remembered.
+- Line-length estimate: a line's capacity is its station count minus two (a loop: half its length minus one, since the other way round would be shorter). A requested count is only tried on lines long enough for it, and lines are weighted by how many endpoint pairs fit, so every suitable pair is equally likely. Multi-line runs are validated as the shortest journey on their lines with exactly one interchange per extra line.
+- Share links for Line run puzzles (`?from=…&to=…&lines=EW,DT&difficulty=expert`); links outside 1–15 stations are not opened as Line runs.
 
 ## [2.13.0] — 2026-12-04
 

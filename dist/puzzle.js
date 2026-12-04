@@ -1,17 +1,19 @@
 import {allowsStation} from './transit-filter.js';
-import {stations,edges,solve} from './network.js?v=2.13.0';
+import {stations,edges,solve,family} from './network.js?v=2.14.0';
 
 // Core rules have no dependency on the DOM or storage. Inject tiny graphs in tests.
 export function createGuessEngine(network={stations,edges,solve}) {
  const cache=new Map();
- const solution=(g,via=null,options={})=>network.solve(g.from,g.to,g.objective,via,{...options,excludeLRT:!!g.excludeLRT});
+ // Line-run puzzles (g.lines) only count journeys that stay on those lines.
+ const restrict=g=>({excludeLRT:!!g.excludeLRT,...(puzzleLines(g)?{lines:puzzleLines(g)}:{})});
+ const solution=(g,via=null,options={})=>network.solve(g.from,g.to,g.objective,via,{...options,...restrict(g)});
  const scoreKey=(r,objective)=>!r?null:objective==='transfers'?[r.transfers,r.time]:objective==='time'?[r.time]:[r.stops];
  const sameScore=(a,b,objective)=>{const x=scoreKey(a,objective),y=scoreKey(b,objective);return !!x&&!!y&&x.every((v,i)=>Math.abs(v-y[i])<1e-6);};
- function optimum(g){const key=[g.from,g.to,g.objective,!!g.excludeLRT].join(':');if(!cache.has(key))cache.set(key,solution(g));return cache.get(key);}
+ function optimum(g){const key=[g.from,g.to,g.objective,!!g.excludeLRT,(puzzleLines(g)??[]).join(',')].join(':');if(!cache.has(key))cache.set(key,solution(g));return cache.get(key);}
  function create(from,to,objective='stops',options={}) {
   if(!network.stations[from]||!network.stations[to]||!['stops','transfers','time'].includes(objective))throw Error('Invalid puzzle');
   if(!allowsStation(network.stations[from],options.excludeLRT)||!allowsStation(network.stations[to],options.excludeLRT))throw Error('Choose MRT stations when LRT is excluded.');
-  const g={from,to,objective,excludeLRT:!!options.excludeLRT,guesses:[],hints:0,hintStation:null,initials:[],status:'playing',reason:null};const opt=optimum(g);
+  const g={from,to,objective,excludeLRT:!!options.excludeLRT,...(options.lines?.length||options.line?{lines:options.lines?.length?[...options.lines]:[options.line]}:{}),...(options.difficulty?{difficulty:options.difficulty}:{}),guesses:[],hints:0,hintStation:null,initials:[],status:'playing',reason:null};const opt=optimum(g);
   if(!opt)throw Error('Unreachable destination');g.budget=Math.max(0,opt.path.length-2)+4;
   if(opt.path.length<=2)g.status='won';return g;
  }
@@ -27,7 +29,7 @@ export function createGuessEngine(network={stations,edges,solve}) {
   if(onRoute){const prefixAllowed=revealed(g);prefixAllowed.add(id);status=isOptimal(g,solution(g,id,{beforeViaAllowed:prefixAllowed}))?'perfect':'good';}
   else {
    // A transparent proximity measure, not an attempt to infer MRTle's private threshold.
-   const viaStops=network.solve(g.from,g.to,'stops',id,{excludeLRT:!!g.excludeLRT}),baseStops=network.solve(g.from,g.to,'stops',null,{excludeLRT:!!g.excludeLRT});
+   const viaStops=network.solve(g.from,g.to,'stops',id,restrict(g)),baseStops=network.solve(g.from,g.to,'stops',null,restrict(g));
    const detour=viaStops&&baseStops?viaStops.stops-baseStops.stops:Infinity;
    status=detour<=4?'near':'off';
   }
@@ -43,6 +45,13 @@ export function createGuessEngine(network={stations,edges,solve}) {
  return {create,guess,hint,giveUp,optimum,revealed,connectedRoute,isOptimal,nextMissing,result};
 }
 // Nearby detour and off course guesses are kept on the board and use an attempt; they are tallied as wrong attempts.
+// Same-line mode hides every station code except the two endpoints until the round ends.
+// Lines a line-run puzzle is restricted to (older saves stored a single g.line).
+export const puzzleLines=g=>g?.lines?.length?g.lines:g?.line?[g.line]:null;
+export const hidesStationCode=(g,id)=>!!puzzleLines(g)&&g.status==='playing'&&id!==g.from&&id!==g.to;
+// Codes a station shows in a game: in Same-line mode the endpoints show only their code on the
+// puzzle line, and other stations show a line prefix (badge colour only, no text) while playing.
+export function puzzleCodes(g,id,codes){const own=puzzleLines(g);if(!own)return codes;const prefix=c=>c.match(/^[A-Z]+/)[0];if(hidesStationCode(g,id))return [...new Set(codes.map(prefix))];if(id===g.from||id===g.to){const mine=codes.filter(c=>own.some(l=>family(l)===family(prefix(c))));return mine.length?mine:codes;}return codes;}
 export const isWrongGuess=status=>status==='near'||status==='off';
 export const wrongAttempts=g=>(g?.guesses??[]).filter(x=>isWrongGuess(x.status)).length;
 export const engine=createGuessEngine();
