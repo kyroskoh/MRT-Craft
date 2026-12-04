@@ -87,3 +87,5 @@ dialog .journey-stations{margin:14px 0 20px}dialog details>summary{min-height:44
 @media(max-width:620px){.score-grid{grid-template-columns:repeat(2,1fr)}}
 
 .endpoint h2,.guess-row strong,.suggestion-option>span:first-child,.journey-station,.reveal-journey,.exp-history li,.exp-suggestion>span:first-child{font-family:var(--station-font);font-weight:600}
+.line-difficulty-choice{display:block;margin:16px 0;font-size:13px;color:var(--muted)}.line-difficulty-choice select{display:block;width:100%;margin-top:6px;min-height:44px;padding:10px;background:var(--panel);color:var(--text);border:1px solid var(--border);border-radius:8px;font:inherit;font-size:15px}
+.lrt-choice.hidden,.line-difficulty-choice.hidden{display:none!important}
