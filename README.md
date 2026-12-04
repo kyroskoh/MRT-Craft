@@ -7,7 +7,7 @@
 [![Play MRT Craft](https://img.shields.io/badge/Play-MRT_Craft-98c379)](https://kyroskoh.github.io/MRT-Craft/)
 [![Code license: MIT](https://img.shields.io/badge/Code_license-MIT-blue)](LICENSE)
 
-**Status:** Playable · **Release:** v2.9.0 · **Author:** [Kyros Koh](https://github.com/kyroskoh) · **Repository:** [kyroskoh/MRT-Craft](https://github.com/kyroskoh/MRT-Craft) · **Changelog:** [CHANGELOG.md](CHANGELOG.md)
+**Status:** Playable · **Release:** v2.10.0 · **Author:** [Kyros Koh](https://github.com/kyroskoh) · **Repository:** [kyroskoh/MRT-Craft](https://github.com/kyroskoh/MRT-Craft) · **Changelog:** [CHANGELOG.md](CHANGELOG.md)
 
 Find the missing connections. A search-based Singapore MRT/LRT map guessing game by Kyros Koh.
 
@@ -57,7 +57,7 @@ The map supports drag pan, wheel/pinch zoom, zoom buttons, reset view, guess-his
 
 ## Modes and objectives
 
-Daily puzzles use Singapore dates and a fixed graph version, with saved per-date/per-objective attempts. Unlimited samples random nontrivial pairs. Custom puzzles have editable endpoints and shareable links. Journey Planner separately shows complete routes with an optional waypoint.
+Daily puzzles use Singapore dates and a fixed graph version. Each date has one shared start/destination across all three objectives, with separate solutions and per-objective saved attempts. Unlimited samples random nontrivial pairs. Custom puzzles have editable endpoints and shareable links. Journey Planner separately shows complete routes with an optional waypoint.
 
 Fewest stops and fastest model time accept any route tied on their primary objective. Least transfers breaks ties by model time to avoid treating unbounded same-line detours as valid puzzle solutions. Timing remains a transparent model rather than live service information.
 
@@ -75,7 +75,7 @@ Open http://localhost:8000. Static paths also work under the GitHub Pages projec
 
 No dependencies or build step. Serve `dist` over HTTP, e.g. `python3 -m http.server 8080 --directory dist`. Run `npm test` with Node 22+. GitHub Actions runs tests and can deploy `dist` through Pages.
 
-The 72 automated tests cover routing, non-adjacent guesses, reverse-order completion, alternative optimal routes, no automatic filling, duplicate/endpoint handling, attempt exhaustion, winning on the last guess, hint sequencing, saved-state replay and hidden-name map rendering. Desktop and 390px iframe layout/search were checked in a browser.
+The 76 automated tests cover routing, non-adjacent guesses, reverse-order completion, alternative optimal routes, no automatic filling, duplicate/endpoint handling, attempt exhaustion, winning on the last guess, hint sequencing, saved-state replay and hidden-name map rendering. Desktop and 390px iframe layout/search were checked in a browser.
 
 ## Accuracy and limits
 
@@ -157,3 +157,5 @@ Set your own endpoints and objective, search/guess in any order, use hints, reve
 Future-model data: [alvations/future-mrt-stations](https://github.com/alvations/future-mrt-stations), MIT licensed and pinned to source commit `c63cbec99fbc35c402fb7ea9802ec817b0d0ce51`. Locations, proposed station codes and connections are illustrative and may differ from official announcements. Read [EXPERIMENTAL_NETWORK.md](docs/EXPERIMENTAL_NETWORK.md) for attribution, adaptations and rebuilding. This is not real journey-planning advice.
 
 Custom, Unlimited and experimental puzzles offer **Exclude LRT** for MRT-only endpoints, guesses, hints, routes and random pairs. MRT/LRT interchanges remain available through their MRT services. Share links preserve the option; saved experimental attempts are separate for each setting. Daily puzzles and the journey planner retain the full active network. Custom setup includes **Random puzzle**. In Custom and Unlimited, the **Next puzzle** panel lets you opt LRT in/out for the next generated puzzle without altering the current attempt; each mode remembers its own choice.
+
+Daily records use `shared-endpoints-v1`. Existing dates retain their original shortest-stations pair for all objectives. New dates select one pair and validate its three solutions. Endpoint-aware saves preserve matching attempts and keep legacy different-pair attempts separate. To align an older manifest explicitly, use `node scripts/generate-daily-puzzles.mjs --share-endpoints`; ordinary generation preserves existing dates.

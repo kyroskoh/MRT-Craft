@@ -1,8 +1,16 @@
 # Changelog
 
-All notable changes are documented here, following Keep a Changelog and Semantic Versioning. The app/package version is v2.9.0; no GitHub tagged release has been published. Deployment tracks `main`.
+All notable changes are documented here, following Keep a Changelog and Semantic Versioning. The app/package version is v2.10.0; no GitHub tagged release has been published. Deployment tracks `main`.
 
 ## [Unreleased]
+
+## [2.10.0] — 2026-12-04
+
+### Changed
+- Each daily date now shares the same start/destination for shortest stations, least transfers and fastest journey.
+- Existing dates use their original shortest-stations pair; new dates choose one pair validated for all objectives.
+- Objective solutions and saved attempts remain independent; endpoint-aware progress keys reject old attempts from different station pairs while preserving matching legacy progress.
+- Added explicit, idempotent `--share-endpoints` manifest migration and validation of shared-pair records.
 
 ## [2.9.0] — 2026-12-04
 

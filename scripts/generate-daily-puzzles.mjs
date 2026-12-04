@@ -7,6 +7,10 @@ const date=value('--date')??new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Sing
 const file=value('--file')??new URL('../dist/data/daily-puzzles.json',import.meta.url);
 const data=fs.existsSync(file)?JSON.parse(fs.readFileSync(file,'utf8')):{schemaVersion:1,networkVersion:version,timeZone:'Asia/Singapore',puzzles:[]};
 validateDailyData(data,stations);
+if(args.includes('--share-endpoints')){
+ for(const puzzle of data.puzzles){const pair=puzzle.objectives.stops;puzzle.objectives=Object.fromEntries(['stops','transfers','time'].map(o=>[o,{...pair}]));puzzle.pairPolicy='shared-endpoints-v1';}
+ data.pairPolicy='shared-endpoints-v1';validateDailyData(data,stations);console.log('Aligned daily objectives to each date’s existing shortest-stations pair.');
+}
 const days=Number(value('--days')??1);if(!Number.isInteger(days)||days<1||days>366)throw Error('--days must be 1..366');
 const reports=[];for(let offset=0;offset<days;offset++){
  const day=new Date(date+'T00:00:00Z');day.setUTCDate(day.getUTCDate()+offset);const key=day.toISOString().slice(0,10);

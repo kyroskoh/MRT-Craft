@@ -1,11 +1,11 @@
 import {generationPreference,configureNextPuzzle,randomPuzzlePair} from './puzzle-generation.js';
 import {allowsStation,isLRTLine,stationCodes} from './transit-filter.js';
-import {challengeLink} from './challenge-link.js?v=2.9.0';
-import {renderJourneyRoute} from './journey-route.js?v=2.9.0';
-import {validateDailyData,dailyForDate,calendarCells,singaporeDate,untilSingaporeMidnight,currentDailyDate} from './daily.js?v=2.9.0';
-import {stations,lines,edges,search,solve,version,idOf,stationLines} from './network.js?v=2.9.0';
-import {engine,feedback,initials} from './puzzle.js?v=2.9.0';
-import {PuzzleMap} from './leaflet-map.js?v=2.9.0';
+import {challengeLink} from './challenge-link.js?v=2.10.0';
+import {renderJourneyRoute} from './journey-route.js?v=2.10.0';
+import {validateDailyData,dailyForDate,dailyAttempt,calendarCells,singaporeDate,untilSingaporeMidnight,currentDailyDate} from './daily.js?v=2.10.0';
+import {stations,lines,edges,search,solve,version,idOf,stationLines} from './network.js?v=2.10.0';
+import {engine,feedback,initials} from './puzzle.js?v=2.10.0';
+import {PuzzleMap} from './leaflet-map.js?v=2.10.0';
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const names={stops:'Shortest stations',transfers:'Least transfers',time:'Fastest journey'};
@@ -30,7 +30,7 @@ function generateNextPuzzle(){try{startGame(null,true,generationPreference(state
 function renderNextPuzzleOptions(){const visible=['sandbox','unlimited'].includes(state.mode);$('#next-puzzle-options').classList.toggle('hidden',!visible);if(!visible)return;const exclude=generationPreference(state,state.mode);$('#next-exclude-lrt').checked=exclude;$('#next-puzzle-status').textContent=`Current puzzle: ${game.excludeLRT?'MRT only':'MRT + LRT'}. Next puzzle: ${exclude?'MRT only':'MRT + LRT'}. Your current attempt stays unchanged.`;}
 
 function startGame(pair=null,newRandom=false,excludeLRT=pair?!!game?.excludeLRT:generationPreference(state,state.mode)){
- if(state.mode==='daily'){const p=chooseDaily();gameKey=`guess-v2:daily:${state.date}:${state.objective}:${version}`;game=state.games[gameKey]??engine.create(p[0],p[1],state.objective,{excludeLRT});}
+ if(state.mode==='daily'){const p=chooseDaily(),attempt=dailyAttempt(state.games,state.date,state.objective,version,{from:p[0],to:p[1]});gameKey=attempt.key;game=attempt.game??engine.create(p[0],p[1],state.objective,{excludeLRT:false});}
  else{if(pair||newRandom||!state.activeKey||!state.games[state.activeKey]){const p=pair??randomPair(excludeLRT);gameKey=`guess-v2:${state.mode}:${Date.now()}:${Math.random().toString(36).slice(2,8)}`;game=engine.create(p[0],p[1],state.objective,{excludeLRT});}else{gameKey=state.activeKey;game=state.games[gameKey];state.objective=game.objective;}}
  game.mode=state.mode;state.games[gameKey]=game;state.activeKey=gameKey;query='';activeOption=-1;$('#station-search').value='';bounds=null;selected=null;$('#guess-feedback').innerHTML='';recordResult();render();save();
 }
@@ -82,7 +82,7 @@ function archive(){
  let monthDate=new Date(state.date+'T00:00:00Z');
  const available=new Set(dailyData.puzzles.filter(p=>p.date<=sgDate()).map(p=>p.date));
  const draw=()=>{const year=monthDate.getUTCFullYear(),month=monthDate.getUTCMonth(),title=monthDate.toLocaleDateString('en-SG',{month:'long',year:'numeric',timeZone:'UTC'});
- $('#calendar-body').innerHTML=`<div class="calendar-navigation"><button id="previous-month" aria-label="Previous month">‹</button><h3>${title}</h3><button id="next-month" aria-label="Next month">›</button></div><div class="calendar-weekdays">${['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map(d=>`<span>${d}</span>`).join('')}</div><div class="calendar-grid">${calendarCells(year,month).map(date=>{if(!date)return'<span></span>';const saved=state.games[`guess-v2:daily:${date}:${state.objective}:${version}`],solved=saved?.status==='won',played=saved?.guesses?.length>0;return`<button class="calendar-day ${date===state.date?'selected':''} ${solved?'solved':played?'played':''}" data-puzzle-date="${date}" ${available.has(date)?'':'disabled'} aria-label="${date}${solved?', solved':played?', attempted':''}" aria-pressed="${date===state.date}">${Number(date.slice(-2))}${solved?'<small>✓</small>':played?'<small>•</small>':''}</button>`;}).join('')}</div>`;
+ $('#calendar-body').innerHTML=`<div class="calendar-navigation"><button id="previous-month" aria-label="Previous month">‹</button><h3>${title}</h3><button id="next-month" aria-label="Next month">›</button></div><div class="calendar-weekdays">${['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map(d=>`<span>${d}</span>`).join('')}</div><div class="calendar-grid">${calendarCells(year,month).map(date=>{if(!date)return'<span></span>';const pair=dailyForDate(dailyData,date)?.objectives[state.objective],saved=pair?dailyAttempt(state.games,date,state.objective,version,pair).game:null,solved=saved?.status==='won',played=saved?.guesses?.length>0;return`<button class="calendar-day ${date===state.date?'selected':''} ${solved?'solved':played?'played':''}" data-puzzle-date="${date}" ${available.has(date)?'':'disabled'} aria-label="${date}${solved?', solved':played?', attempted':''}" aria-pressed="${date===state.date}">${Number(date.slice(-2))}${solved?'<small>✓</small>':played?'<small>•</small>':''}</button>`;}).join('')}</div>`;
  $('#previous-month').onclick=()=>{monthDate=new Date(Date.UTC(year,month-1,1));draw();};$('#next-month').onclick=()=>{monthDate=new Date(Date.UTC(year,month+1,1));draw();};
  $('#next-month').disabled=new Date(Date.UTC(year,month+1,1)).toISOString().slice(0,10)>sgDate();$('#previous-month').disabled=year<=2025&&month===0;
  $$('[data-puzzle-date]').forEach(b=>b.onclick=()=>{const date=b.dataset.puzzleDate;if(!available.has(date))return;state.date=date;state.followToday=date===sgDate();$('#modal').close();startGame();});};
