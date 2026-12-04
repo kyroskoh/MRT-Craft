@@ -96,3 +96,4 @@ dialog .journey-stations{margin:14px 0 20px}dialog details>summary{min-height:44
 .line-route-stop.blank{border-style:dashed;border-left-style:solid;color:var(--line);min-width:38px;align-items:center}
 .line-route-stop.guessed{background:var(--accent-bg)}
 .line-route-stop.unnamed{color:var(--muted);min-width:24px;align-items:center;opacity:.75}
+.line-goal{margin:2px 0 8px;font-size:15px;display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline}.line-goal strong{color:var(--accent)}.line-goal span{color:var(--muted);font-size:13px}
