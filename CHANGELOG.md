@@ -1,8 +1,15 @@
 # Changelog
 
-All notable changes are documented here, following Keep a Changelog and Semantic Versioning. The app/package version is v2.2.0; no GitHub tagged release has been published. Deployment tracks `main`.
+All notable changes are documented here, following Keep a Changelog and Semantic Versioning. The app/package version is v2.2.1; no GitHub tagged release has been published. Deployment tracks `main`.
 
 ## [Unreleased]
+
+## [2.2.1] — 2026-12-04
+
+### Fixed
+- Reuse planner station-code badges, line-colored names and transfer notes in all complete-route result reveals.
+- Highlight and fit the actual solution on finished puzzle maps, keeping off-route guesses and unused tracks grey.
+
 
 ## [2.2.0] — 2026-12-04
 

@@ -1,6 +1,6 @@
-import {feedback,initials} from './puzzle.js?v=2.2.0';
-import {stations,lines,idOf,edges,family} from './network.js?v=2.2.0';
-import {ltaMap} from './lta-map-data.js?v=2.2.0';
+import {feedback,initials} from './puzzle.js?v=2.2.1';
+import {stations,lines,idOf,edges,family} from './network.js?v=2.2.1';
+import {ltaMap} from './lta-map-data.js?v=2.2.1';
 export const coords=ltaMap.coords;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const stationIds=Object.keys(stations);
@@ -33,7 +33,7 @@ export function journeyHighlight(solution){
  return {ids,segments,services};
 }
 export function gameMap({game,solution=null,connected=null,planner=false,selected=null,bounds=null,canvasWidth=950,canvasHeight=null,renderUnit=null,layoutBounds=null,positions=coords,includeBackground=true}){
- const guessed=new Map(game.guesses.map(x=>[x.id,x.status])),ended=game.status!=='playing',highlight=planner&&solution?journeyHighlight(solution):null;
+ const guessed=new Map(game.guesses.map(x=>[x.id,x.status])),ended=game.status!=='playing',highlight=(planner||ended)&&solution?journeyHighlight(solution):null;
  const known=new Set([game.from,game.to,...guessed.keys()]);if(ended&&solution)solution.path.forEach(id=>known.add(id));if(planner)stationIds.forEach(id=>known.add(id));
  const hintIds=new Set([...(game.initials??[]),...(game.hintStation?[game.hintStation]:[])]);for(const id of known)hintIds.delete(id);
  const full=planner||game.hints>=2||ended,visible=full?new Set(stationIds):new Set([...known,...hintIds]);
