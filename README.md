@@ -7,7 +7,7 @@
 [![Play MRT Craft](https://img.shields.io/badge/Play-MRT_Craft-98c379)](https://kyroskoh.github.io/MRT-Craft/)
 [![Code license: MIT](https://img.shields.io/badge/Code_license-MIT-blue)](LICENSE)
 
-**Status:** Playable · **Release:** v2.10.0 · **Author:** [Kyros Koh](https://github.com/kyroskoh) · **Repository:** [kyroskoh/MRT-Craft](https://github.com/kyroskoh/MRT-Craft) · **Changelog:** [CHANGELOG.md](CHANGELOG.md)
+**Status:** Playable · **Release:** v2.13.0 · **Author:** [Kyros Koh](https://github.com/kyroskoh) · **Repository:** [kyroskoh/MRT-Craft](https://github.com/kyroskoh/MRT-Craft) · **Changelog:** [CHANGELOG.md](CHANGELOG.md)
 
 Find the missing connections. A search-based Singapore MRT/LRT map guessing game by Kyros Koh.
 
@@ -39,13 +39,15 @@ The start and destination are visible; the rest of the map is hidden. Search any
 | 🟧 Nearby detour | Off the target route, but within four extra stops of a shortest route via this station |
 | 🟥 Off course | A larger detour from the shortest route |
 
-Each unique station guess uses one attempt, including wrong guesses. Unknown input, duplicates and endpoints do not consume attempts. The allowance is the reference route's intermediate-station count plus four. Endpoints are pre-revealed and do not have to be guessed.
+Each unique station guess uses one attempt, including wrong guesses. Nearby detour and Off course guesses are still added to the map and history, and the counter tallies them separately as wrong attempts (for example `5 / 24 guesses · 2 wrong`); the results and copied result show the same tally. Unknown input, duplicates and endpoints do not consume attempts. The allowance is the reference route's intermediate-station count plus four. Endpoints are pre-revealed and do not have to be guessed.
 
 Win automatically when the guessed stations contain a complete best route. Correct stations can be named in any order. “Perfect” requires all guesses to connect the frontier, with no hints; an out-of-order solution can still have zero extra guesses. Hints never guess stations on your behalf.
 
+**Speech dictation.** Where the browser supports speech recognition, station fields (guess search, Custom puzzle, Journey planner and Experimental) show a microphone button. Say a station name or code ("Bishan", "N S one"): a clear match is guessed or selected immediately, including Singapore-accented or mis-transcribed names such as "tower pie oh" (Toa Payoh) or "passer rees" (Pasir Ris); anything else fills the field so you can pick from the suggestions. Recognition is handled by the browser, which may send audio to its speech service.
+
 ## Map and hints
 
-The official LTA vector schematic supplies station anchors, rail curves and the coastal base, with progressive puzzle labels. Leaflet provides pinch zoom and drag pan. The schematic uses CRS.Simple; Geographic view uses verified WGS84 representative station points. Initially only endpoints appear. Individual guesses reveal their station, and edges appear only between revealed neighbours. Fragments can exist at either end until gaps are guessed.
+Station names use LTA Identity, LTA's own typeface, where it is installed; otherwise the bundled open humanist Source Sans 3 stands in (LTA Identity is proprietary and not distributed). The official LTA vector schematic supplies station anchors, rail curves and the coastal base, with progressive puzzle labels. Leaflet provides pinch zoom and drag pan. The schematic uses CRS.Simple; Geographic view uses verified WGS84 representative station points. Initially only endpoints appear. Individual guesses reveal their station, and edges appear only between revealed neighbours. Fragments can exist at either end until gaps are guessed.
 
 Three hints unlock in sequence:
 
@@ -158,4 +160,4 @@ Future-model data: [alvations/future-mrt-stations](https://github.com/alvations/
 
 Custom, Unlimited and experimental puzzles offer **Exclude LRT** for MRT-only endpoints, guesses, hints, routes and random pairs. MRT/LRT interchanges remain available through their MRT services. Share links preserve the option; saved experimental attempts are separate for each setting. Daily puzzles and the journey planner retain the full active network. Custom setup includes **Random puzzle**. In Custom and Unlimited, the **Next puzzle** panel lets you opt LRT in/out for the next generated puzzle without altering the current attempt; each mode remembers its own choice.
 
-Daily records use `shared-endpoints-v1`. Existing dates retain their original shortest-stations pair for all objectives. New dates select one pair and validate its three solutions. Endpoint-aware saves preserve matching attempts and keep legacy different-pair attempts separate. To align an older manifest explicitly, use `node scripts/generate-daily-puzzles.mjs --share-endpoints`; ordinary generation preserves existing dates.
+Daily records use schema v2: each date stores one `from`/`to` pair, and every objective plays that same pair. The validator rejects per-objective pairs, so objectives cannot drift apart. New dates select one pair and validate its three solutions. Running the generator on an older v1 manifest (three pairs per date) upgrades it automatically, keeping each date's shortest-stations pair. Endpoint-aware saves preserve matching attempts and keep legacy different-pair attempts separate; ordinary generation preserves existing dates.

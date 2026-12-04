@@ -1,8 +1,27 @@
 # Changelog
 
-All notable changes are documented here, following Keep a Changelog and Semantic Versioning. The app/package version is v2.10.0; no GitHub tagged release has been published. Deployment tracks `main`.
+All notable changes are documented here, following Keep a Changelog and Semantic Versioning. The app/package version is v2.13.0; no GitHub tagged release has been published. Deployment tracks `main`.
 
 ## [Unreleased]
+
+## [2.13.0] — 2026-12-04
+
+### Changed
+- Station names on the map, code badges, journey lists, endpoints, guess history and suggestions use a station typeface stack: LTA Identity (LTA's proprietary typeface, used only if installed), then the self-hosted open humanist Source Sans 3, then Frutiger/Myriad/Arial. Experimental map labels and the exported scenario SVG use the same stack. The fonts are cached for offline play.
+- Speech auto-guess tolerates Singapore English and recogniser mis-transcriptions of Malay, Hokkien and Tamil names ("tower pie oh" → Toa Payoh, "passer rees" → Pasir Ris, "hoe gang" → Hougang), using a sound-alike key (non-rhotic r, ch/j/tj, ng/n, dh/th/gh, merged vowels, silent final e) plus a spelling check. It only auto-guesses when one station is clearly closest; otherwise the field is filled for you to choose. Singlish particles (lah, leh, lor…) are ignored, and browsers that support phrase hints are given the station names.
+
+## [2.12.0] — 2026-12-04
+
+### Changed
+- Daily manifest schema v2: each date stores a single `from`/`to` pair used by all three objectives, replacing three per-objective copies. Every published date keeps the same stations; the file is about half the size.
+- The validator rejects per-objective pairs; the app, calendar, generator and solution export read the one shared pair.
+- The generator upgrades a v1 manifest automatically (keeping each date's shortest-stations pair); the `--share-endpoints` flag is no longer needed.
+
+## [2.11.0] — 2026-12-04
+
+### Added
+- Speech dictation: a microphone button on station fields (guess search, Custom puzzle endpoints, Journey planner From/To/Via, Experimental guess and endpoints) using the browser's speech recognition. A clear spoken match (name, alias, code such as "N S one", or a single station named in a phrase) is guessed or selected immediately; anything else fills the field and shows suggestions. Hidden where the browser has no speech recognition.
+- Wrong-attempt tally: Nearby detour and Off course guesses stay on the map and in the history, use an attempt, and are now counted as wrong attempts in the guess counter, finish banner, results and copied result.
 
 ## [2.10.0] — 2026-12-04
 
