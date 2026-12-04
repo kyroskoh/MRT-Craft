@@ -7,7 +7,7 @@
 [![Play MRT Craft](https://img.shields.io/badge/Play-MRT_Craft-98c379)](https://kyroskoh.github.io/MRT-Craft/)
 [![Code license: MIT](https://img.shields.io/badge/Code_license-MIT-blue)](LICENSE)
 
-**Status:** Playable · **Release:** v2.10.0 · **Author:** [Kyros Koh](https://github.com/kyroskoh) · **Repository:** [kyroskoh/MRT-Craft](https://github.com/kyroskoh/MRT-Craft) · **Changelog:** [CHANGELOG.md](CHANGELOG.md)
+**Status:** Playable · **Release:** v2.11.0 · **Author:** [Kyros Koh](https://github.com/kyroskoh) · **Repository:** [kyroskoh/MRT-Craft](https://github.com/kyroskoh/MRT-Craft) · **Changelog:** [CHANGELOG.md](CHANGELOG.md)
 
 Find the missing connections. A search-based Singapore MRT/LRT map guessing game by Kyros Koh.
 
@@ -39,9 +39,11 @@ The start and destination are visible; the rest of the map is hidden. Search any
 | 🟧 Nearby detour | Off the target route, but within four extra stops of a shortest route via this station |
 | 🟥 Off course | A larger detour from the shortest route |
 
-Each unique station guess uses one attempt, including wrong guesses. Unknown input, duplicates and endpoints do not consume attempts. The allowance is the reference route's intermediate-station count plus four. Endpoints are pre-revealed and do not have to be guessed.
+Each unique station guess uses one attempt, including wrong guesses. Nearby detour and Off course guesses are still added to the map and history, and the counter tallies them separately as wrong attempts (for example `5 / 24 guesses · 2 wrong`); the results and copied result show the same tally. Unknown input, duplicates and endpoints do not consume attempts. The allowance is the reference route's intermediate-station count plus four. Endpoints are pre-revealed and do not have to be guessed.
 
 Win automatically when the guessed stations contain a complete best route. Correct stations can be named in any order. “Perfect” requires all guesses to connect the frontier, with no hints; an out-of-order solution can still have zero extra guesses. Hints never guess stations on your behalf.
+
+**Speech dictation.** Where the browser supports speech recognition, station fields (guess search, Custom puzzle, Journey planner and Experimental) show a microphone button. Say a station name or code ("Bishan", "N S one"): a clear match is guessed or selected immediately; anything else fills the field so you can pick from the suggestions. Recognition is handled by the browser, which may send audio to its speech service.
 
 ## Map and hints
 

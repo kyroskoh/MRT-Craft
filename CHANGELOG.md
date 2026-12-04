@@ -1,8 +1,14 @@
 # Changelog
 
-All notable changes are documented here, following Keep a Changelog and Semantic Versioning. The app/package version is v2.10.0; no GitHub tagged release has been published. Deployment tracks `main`.
+All notable changes are documented here, following Keep a Changelog and Semantic Versioning. The app/package version is v2.11.0; no GitHub tagged release has been published. Deployment tracks `main`.
 
 ## [Unreleased]
+
+## [2.11.0] — 2026-12-04
+
+### Added
+- Speech dictation: a microphone button on station fields (guess search, Custom puzzle endpoints, Journey planner From/To/Via, Experimental guess and endpoints) using the browser's speech recognition. A clear spoken match (name, alias, code such as "N S one", or a single station named in a phrase) is guessed or selected immediately; anything else fills the field and shows suggestions. Hidden where the browser has no speech recognition.
+- Wrong-attempt tally: Nearby detour and Off course guesses stay on the map and in the history, use an attempt, and are now counted as wrong attempts in the guess counter, finish banner, results and copied result.
 
 ## [2.10.0] — 2026-12-04
 
