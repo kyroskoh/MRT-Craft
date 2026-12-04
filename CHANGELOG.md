@@ -1,8 +1,14 @@
 # Changelog
 
-All notable changes are documented here, following Keep a Changelog and Semantic Versioning. The app/package version is v2.15.10; no GitHub tagged release has been published. Deployment tracks `main`.
+All notable changes are documented here, following Keep a Changelog and Semantic Versioning. The app/package version is v2.15.11; no GitHub tagged release has been published. Deployment tracks `main`.
 
 ## [Unreleased]
+
+## [2.15.11] — 2026-12-04
+
+### Fixed
+- One tap opens a bounded 15-second listening window; recoverable early disconnects/aborts retry inside that deadline instead of being reported as user cancellation. Final transcripts finish early; a second tap stops immediately.
+- Clear timers, reject stale events and stop prior mic fields; preserve partial speech and typed input. Add controlled-clock lifecycle tests and cross-device research/limitations.
 
 ## [2.15.10] — 2026-12-04
 
