@@ -1,9 +1,9 @@
 import {pathSegments,touchesTrack} from './label-clearance.js';
 import {isLRTLine,allowsStation,stationCodes} from './transit-filter.js';
-import {separatesBadges,unpaidTransfers,unpaidTransferNote} from './transfers.js?v=2.15.5';
-import {feedback,initials,hidesStationCode,puzzleCodes,puzzleLines} from './puzzle.js?v=2.15.5';
-import {stations,lines,idOf,edges,family} from './network.js?v=2.15.5';
-import {ltaMap} from './lta-map-data.js?v=2.15.5';
+import {separatesBadges,unpaidTransfers,unpaidTransferNote} from './transfers.js?v=2.15.6';
+import {feedback,initials,hidesStationCode,puzzleCodes,puzzleLines} from './puzzle.js?v=2.15.6';
+import {stations,lines,idOf,edges,family} from './network.js?v=2.15.6';
+import {ltaMap} from './lta-map-data.js?v=2.15.6';
 export const coords=ltaMap.coords;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const stationIds=Object.keys(stations);
@@ -28,6 +28,21 @@ export function layoutStations(ids,{from,to,selected=null,hintIds=new Set(),unit
  const candidates=[0,-font*.65,font*.65].map(dy=>({side:'right',box:[r.x+half+gap,r.y-height/2+dy,width,height]}));
  // All modes may place names above/below tracks rather than masking a line.
  if(flexibleLabels){const top=r.badgeBox[1],bottom=r.badgeBox[1]+r.badgeBox[3];candidates.push(...[0,-font*.65,font*.65].map(dy=>({side:'left',box:[r.x-half-gap-width,r.y-height/2+dy,width,height]})),{side:'center',box:[r.x-width/2,bottom+gap,width,height]},{side:'center',box:[r.x-width/2,top-gap-height-(r.endpointBox?10*unit:0),width,height]});}
+ // Interchanges need diagonal and wider placements: nearby crossing tracks can
+ // block every immediate side even when the surrounding viewport has ample space.
+ if(flexibleLabels)for(let ring=1;ring<=10;ring++){const offset=(8+ring*10)*unit,top=r.badgeBox[1],bottom=top+r.badgeBox[3];candidates.push(
+ {side:'right',box:[r.x+half+gap,r.y-height/2-offset,width,height]},
+ {side:'right',box:[r.x+half+gap,r.y-height/2+offset,width,height]},
+ {side:'left',box:[r.x-half-gap-width,r.y-height/2-offset,width,height]},
+ {side:'left',box:[r.x-half-gap-width,r.y-height/2+offset,width,height]},
+ {side:'center',box:[r.x-width/2,top-gap-height-offset,width,height]},
+ {side:'center',box:[r.x-width/2,bottom+gap+offset,width,height]},
+ {side:'right',box:[r.x+half+gap+offset,r.y-height/2,width,height]},
+ {side:'left',box:[r.x-half-gap-width-offset,r.y-height/2,width,height]},
+ {side:'right',box:[r.x+half+gap+offset,r.y-height/2-offset,width,height]},
+ {side:'left',box:[r.x-half-gap-width-offset,r.y-height/2-offset,width,height]},
+ {side:'right',box:[r.x+half+gap+offset,r.y-height/2+offset,width,height]},
+ {side:'left',box:[r.x-half-gap-width-offset,r.y-height/2+offset,width,height]});}
  const placement=candidates.find(c=>inside(c.box)&&!touchesTrack(c.box,trackSegments,5*unit)&&occupied.every(b=>!rectanglesOverlap(c.box,b,padding)));
  if(placement){r.nameBox=placement.box;r.side=placement.side;occupied.push(placement.box);}
  }

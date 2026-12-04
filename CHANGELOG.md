@@ -1,8 +1,13 @@
 # Changelog
 
-All notable changes are documented here, following Keep a Changelog and Semantic Versioning. The app/package version is v2.15.5; no GitHub tagged release has been published. Deployment tracks `main`.
+All notable changes are documented here, following Keep a Changelog and Semantic Versioning. The app/package version is v2.15.6; no GitHub tagged release has been published. Deployment tracks `main`.
 
 ## [Unreleased]
+
+## [2.15.6] — 2026-12-04
+
+### Fixed
+- Interchange names such as Outram Park try diagonal and wider screen-scaled label placements before deferring, retaining track and badge clearance at changing zoom levels.
 
 ## [2.15.5] — 2026-12-04
 
