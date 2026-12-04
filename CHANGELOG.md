@@ -1,8 +1,16 @@
 # Changelog
 
-All notable changes are documented here, following Keep a Changelog and Semantic Versioning. The app/package version is v2.15.8; no GitHub tagged release has been published. Deployment tracks `main`.
+All notable changes are documented here, following Keep a Changelog and Semantic Versioning. The app/package version is v2.15.9; no GitHub tagged release has been published. Deployment tracks `main`.
 
 ## [Unreleased]
+
+## [2.15.9] — 2026-12-04
+
+### Fixed
+- Join every official schematic track to its displayed station anchors, preserving imported polylines and fixing gaps such as Tanah Merah–Expo.
+- Thin station names for nearby nodes at the current screen scale in official and experimental maps; retain endpoint/selection priority and restore names as zoom increases.
+- Reduce label displacement range and add subtle guide lines for offset official labels.
+- Audit all active network edges for endpoint contact and test scale-dependent label density.
 
 ## [2.15.8] — 2026-12-04
 

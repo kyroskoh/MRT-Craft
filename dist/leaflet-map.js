@@ -1,10 +1,10 @@
 import {allowsStation} from './transit-filter.js';
-import {unpaidTransfers,unpaidTransferNote} from './transfers.js?v=2.15.8';
-import {stations,edges} from './network.js?v=2.15.8';
-import {gameMap,coords,stationAtIndex} from './map.js?v=2.15.8';
-import {hidesStationCode,puzzleCodes} from './puzzle.js?v=2.15.8';
-import {ltaMap} from './lta-map-data.js?v=2.15.8';
-import {geographicStations} from './geo-stations.js?v=2.15.8';
+import {unpaidTransfers,unpaidTransferNote} from './transfers.js?v=2.15.9';
+import {stations,edges} from './network.js?v=2.15.9';
+import {gameMap,coords,stationAtIndex} from './map.js?v=2.15.9';
+import {hidesStationCode,puzzleCodes} from './puzzle.js?v=2.15.9';
+import {ltaMap} from './lta-map-data.js?v=2.15.9';
+import {geographicStations} from './geo-stations.js?v=2.15.9';
 const L=window.L;
 const escapeText=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 // Web Mercator is only used for the geographic view. Its inputs remain WGS84 lon/lat.
