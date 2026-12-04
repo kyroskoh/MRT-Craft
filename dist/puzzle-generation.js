@@ -9,13 +9,14 @@ export function randomPuzzlePair(network,{objective='stops',excludeLRT=false,ran
  throw Error('No suitable random puzzle found.');
 }
 
-// Line-run puzzles: endpoints joined along one to four MRT lines, with 1-15 stations to guess.
+// Line-run puzzles: the whole route between two stations is shown on one to four MRT lines. Some
+// stations along it are named (given) and the rest are blanks; difficulty sets how many blanks.
 export const sameLineKeys=['NS','EW','NE','CC','DT','TE'];
 export const lineDifficulties={
- easy:{label:'Easy',min:1,max:3,lineCounts:[1],summary:'1–3 stations on one line'},
- medium:{label:'Medium',min:4,max:6,lineCounts:[1],summary:'4–6 stations on one line'},
- hard:{label:'Hard',min:7,max:10,lineCounts:[1,2],summary:'7–10 stations on one or two lines'},
- expert:{label:'Expert',min:10,max:15,lineCounts:[3,4],summary:'10–15 stations across three or four lines'}};
+ easy:{label:'Easy',min:1,max:3,given:[2,4],lineCounts:[1],summary:'1–3 stations to guess on one line'},
+ medium:{label:'Medium',min:4,max:6,given:[2,5],lineCounts:[1],summary:'4–6 stations to guess on one line'},
+ hard:{label:'Hard',min:7,max:10,given:[3,6],lineCounts:[1,2],summary:'7–10 stations to guess on one or two lines'},
+ expert:{label:'Expert',min:10,max:15,given:[3,8],lineCounts:[3,4],summary:'10–15 stations to guess across three or four lines'}};
 const familyOf=key=>key==='CE'?'CC':key;
 // Line-length estimate: the most stations a puzzle on this line can ask for. On a loop the shorter
 // way round is at most half the loop, so a longer segment would not be the line's best journey.
@@ -36,10 +37,13 @@ function multiLine(network,count,lineTotal,random,avoid,lineKeys){
    const at=run.at(-1),next=shuffle(network.stations[at].lines.filter(k=>lineKeys.includes(k)&&!keys.some(used=>familyOf(used)===familyOf(k))),random)[0];if(!next){ok=false;break;}key=next;line=network.lines[key];index=line.stations.indexOf(at);keys.push(key);}
   if(!ok||left!==0||new Set(path).size!==path.length)continue;const [a,b]=[path[0],path.at(-1)];if(avoid&&new Set([a,b,...avoid]).size===2)continue;if(checkRun(network,path,keys))return {from:a,to:b,lines:keys,count};}
  return null;}
-// Pick a random puzzle for the selected difficulty. A requested count is only tried on lines long enough for it.
+// Pick a random puzzle for the selected difficulty: a route long enough for the blanks plus some
+// named stations (only lines long enough for that route are tried), then choose the blanks at random.
 export function linePuzzle(network,{difficulty='medium',random=Math.random,avoid=null,lineKeys=sameLineKeys}={}){
- const level=lineDifficulties[difficulty]??lineDifficulties.medium,counts=shuffle(Array.from({length:level.max-level.min+1},(_,i)=>level.min+i),random);
- for(const lineTotal of shuffle(level.lineCounts,random))for(const count of counts){const found=lineTotal===1?singleLine(network,count,random,avoid,lineKeys):multiLine(network,count,lineTotal,random,avoid,lineKeys);if(found)return {...found,difficulty:lineDifficulties[difficulty]?difficulty:'medium'};}
+ const level=lineDifficulties[difficulty]??lineDifficulties.medium,range=(a,b)=>Array.from({length:b-a+1},(_,i)=>a+i),blankCounts=shuffle(range(level.min,level.max),random);
+ for(const lineTotal of shuffle(level.lineCounts,random))for(const blanks of blankCounts)for(const extra of shuffle(range(...level.given),random)){const total=blanks+extra,found=lineTotal===1?singleLine(network,total,random,avoid,lineKeys):multiLine(network,total,lineTotal,random,avoid,lineKeys);if(!found)continue;
+  const route=network.solve(found.from,found.to,'stops',null,{lines:found.lines}).path.slice(1,-1),guess=new Set(shuffle(route,random).slice(0,blanks));
+  return {from:found.from,to:found.to,lines:found.lines,count:blanks,route,given:route.filter(id=>!guess.has(id)),blanks:route.filter(id=>guess.has(id)),difficulty:lineDifficulties[difficulty]?difficulty:'medium'};}
  throw Error('No suitable line puzzle found for this difficulty. Try again.');
 }
 // Kept for earlier callers: a medium single-line pair as [from,to,line].

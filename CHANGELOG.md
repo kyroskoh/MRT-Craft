@@ -1,8 +1,20 @@
 # Changelog
 
-All notable changes are documented here, following Keep a Changelog and Semantic Versioning. The app/package version is v2.14.0; no GitHub tagged release has been published. Deployment tracks `main`.
+All notable changes are documented here, following Keep a Changelog and Semantic Versioning. The app/package version is v2.15.0; no GitHub tagged release has been published. Deployment tracks `main`.
 
 ## [Unreleased]
+
+## [2.15.0] — 2026-12-04
+
+### Changed
+- Line run now shows the whole route from the start: every station node and the line(s) between the endpoints are drawn, but only Start and End are named. The difficulty picks how many stops are "?" stations to guess (Easy 1–3, Medium 4–6, Hard 7–10, Expert 10–15), chosen at random along a route that is a few stations longer; the other stops are plain unnamed nodes. Guessing one of those unnamed stops costs nothing and does not reveal it; the round is won when every "?" station is named.
+- A route strip under the map lists the stops in order (Start and End with their codes, "?" for stations to guess, "·" for other stops, and names as you find them), so the route stays readable on a phone even when map labels are crowded. Map labels in Line run may also sit left, above or below a station.
+- The goal is spelled out for the selected difficulty: the guessing heading reads "Guess 5 stations", the map title "Name the 5 ? stations on this route", a progress line shows "1 of 5 found · 4 to go", and a new puzzle announces how many stations to guess. These show on phones, where the side panel summary is hidden.
+- Start and End show all their station codes, including transfer codes on lines outside the puzzle (e.g. Jurong East NS1 / EW24).
+- Share links include the blank stations (`guess=…`) so a shared puzzle opens with the same blanks.
+
+### Fixed
+- Line run maps could render empty in the live map because a blank-node attribute was not valid XML.
 
 ## [2.14.0] — 2026-12-04
 
