@@ -1,8 +1,13 @@
 # Changelog
 
-All notable changes are documented here, following Keep a Changelog and Semantic Versioning. The app/package version is v2.15.9; no GitHub tagged release has been published. Deployment tracks `main`.
+All notable changes are documented here, following Keep a Changelog and Semantic Versioning. The app/package version is v2.15.10; no GitHub tagged release has been published. Deployment tracks `main`.
 
 ## [Unreleased]
+
+## [2.15.10] — 2026-12-04
+
+### Changed
+- Discovered-station labels in statistics show colored line-name badges before each station, including all interchange services independently of the current puzzle filter. Cards wrap on phones and retain readable text alongside color.
 
 ## [2.15.9] — 2026-12-04
 
