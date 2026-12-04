@@ -1,8 +1,13 @@
 # Changelog
 
-All notable changes are documented here, following Keep a Changelog and Semantic Versioning. The app/package version is v2.5.1; no GitHub tagged release has been published. Deployment tracks `main`.
+All notable changes are documented here, following Keep a Changelog and Semantic Versioning. The app/package version is v2.5.2; no GitHub tagged release has been published. Deployment tracks `main`.
 
 ## [Unreleased]
+
+## [2.5.2] — 2026-12-04
+
+### Fixed
+- Revisiting Experimental automatically loads its already verified cached pack and restores the saved attempt without a download prompt or another pack network request.
 
 ## [2.5.1] — 2026-12-04
 
