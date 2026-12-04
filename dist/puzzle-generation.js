@@ -16,8 +16,6 @@ export const lineDifficulties={
  medium:{label:'Medium',min:4,max:6,lineCounts:[1],summary:'4–6 stations on one line'},
  hard:{label:'Hard',min:7,max:10,lineCounts:[1,2],summary:'7–10 stations on one or two lines'},
  expert:{label:'Expert',min:10,max:15,lineCounts:[3,4],summary:'10–15 stations across three or four lines'}};
-// 'random' picks one of the levels above for each new puzzle.
-export const lineDifficultyChoices=[...Object.keys(lineDifficulties),'random'];
 const familyOf=key=>key==='CE'?'CC':key;
 // Line-length estimate: the most stations a puzzle on this line can ask for. On a loop the shorter
 // way round is at most half the loop, so a longer segment would not be the line's best journey.
@@ -38,9 +36,8 @@ function multiLine(network,count,lineTotal,random,avoid,lineKeys){
    const at=run.at(-1),next=shuffle(network.stations[at].lines.filter(k=>lineKeys.includes(k)&&!keys.some(used=>familyOf(used)===familyOf(k))),random)[0];if(!next){ok=false;break;}key=next;line=network.lines[key];index=line.stations.indexOf(at);keys.push(key);}
   if(!ok||left!==0||new Set(path).size!==path.length)continue;const [a,b]=[path[0],path.at(-1)];if(avoid&&new Set([a,b,...avoid]).size===2)continue;if(checkRun(network,path,keys))return {from:a,to:b,lines:keys,count};}
  return null;}
-// Pick a puzzle for a difficulty. A requested count is only tried on lines long enough for it.
+// Pick a random puzzle for the selected difficulty. A requested count is only tried on lines long enough for it.
 export function linePuzzle(network,{difficulty='medium',random=Math.random,avoid=null,lineKeys=sameLineKeys}={}){
- if(difficulty==='random'){const levels=shuffle(Object.keys(lineDifficulties),random);for(const level of levels){try{return {...linePuzzle(network,{difficulty:level,random,avoid,lineKeys}),randomized:true};}catch{}}throw Error('No suitable line puzzle found. Try again.');}
  const level=lineDifficulties[difficulty]??lineDifficulties.medium,counts=shuffle(Array.from({length:level.max-level.min+1},(_,i)=>level.min+i),random);
  for(const lineTotal of shuffle(level.lineCounts,random))for(const count of counts){const found=lineTotal===1?singleLine(network,count,random,avoid,lineKeys):multiLine(network,count,lineTotal,random,avoid,lineKeys);if(found)return {...found,difficulty:lineDifficulties[difficulty]?difficulty:'medium'};}
  throw Error('No suitable line puzzle found for this difficulty. Try again.');
