@@ -1,16 +1,14 @@
 import fs from 'node:fs';
 import {generateDaily,solveDaily} from '../dist/daily-generator.js';
-import {validateDailyData} from '../dist/daily.js';
+import {validateDailyData,upgradeDailyData,dailySchemaVersion} from '../dist/daily.js';
 import {stations,version} from '../dist/network.js';
 const args=process.argv.slice(2),value=key=>args.includes(key)?args[args.indexOf(key)+1]:null;
 const date=value('--date')??new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Singapore',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
 const file=value('--file')??new URL('../dist/data/daily-puzzles.json',import.meta.url);
-const data=fs.existsSync(file)?JSON.parse(fs.readFileSync(file,'utf8')):{schemaVersion:1,networkVersion:version,timeZone:'Asia/Singapore',puzzles:[]};
+const raw=fs.existsSync(file)?JSON.parse(fs.readFileSync(file,'utf8')):{schemaVersion:dailySchemaVersion,networkVersion:version,timeZone:'Asia/Singapore',puzzles:[]};
+// v1 files stored three per-objective pairs; upgrading keeps each date's shortest-stations pair for every objective.
+const data=upgradeDailyData(raw);if(data!==raw)console.log('Upgraded daily manifest to one shared start/destination per date (schema v2).');
 validateDailyData(data,stations);
-if(args.includes('--share-endpoints')){
- for(const puzzle of data.puzzles){const pair=puzzle.objectives.stops;puzzle.objectives=Object.fromEntries(['stops','transfers','time'].map(o=>[o,{...pair}]));puzzle.pairPolicy='shared-endpoints-v1';}
- data.pairPolicy='shared-endpoints-v1';validateDailyData(data,stations);console.log('Aligned daily objectives to each date’s existing shortest-stations pair.');
-}
 const days=Number(value('--days')??1);if(!Number.isInteger(days)||days<1||days>366)throw Error('--days must be 1..366');
 const reports=[];for(let offset=0;offset<days;offset++){
  const day=new Date(date+'T00:00:00Z');day.setUTCDate(day.getUTCDate()+offset);const key=day.toISOString().slice(0,10);
