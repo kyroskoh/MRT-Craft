@@ -1,8 +1,14 @@
 # Changelog
 
-All notable changes are documented here, following Keep a Changelog and Semantic Versioning. The app/package version is v2.5.2; no GitHub tagged release has been published. Deployment tracks `main`.
+All notable changes are documented here, following Keep a Changelog and Semantic Versioning. The app/package version is v2.6.0; no GitHub tagged release has been published. Deployment tracks `main`.
 
 ## [Unreleased]
+
+## [2.6.0] — 2026-12-04
+
+### Added
+- Experimental Random puzzle action chooses a solvable 5–20-stop pair for the selected objective, includes a future station and avoids previous endpoint pairs for that objective.
+- Random puzzles retain the existing unordered guesses, hints, sharing and progress saves.
 
 ## [2.5.2] — 2026-12-04
 

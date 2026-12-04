@@ -57,3 +57,5 @@ The interactive experimental puzzle uses the existing LTA vector base and exact 
 Opening a valid experimental share link automatically downloads/caches the required pack and starts or resumes the linked endpoints/objective. The general experimental landing page keeps downloading opt-in. Internet is required the first time; later loads can reuse the verified offline pack.
 
 Revisiting the experimental landing page automatically restores an already downloaded, matching verified pack from Cache Storage and resumes the saved attempt. The pack is fetched again only if absent or its manifest hash changes. Removing the offline pack restores the first-visit download choice.
+
+Use **Random puzzle** to start a generated pair for the selected goal. Each pair includes a future station, has a solved route of 5–20 stops, and avoids previously saved pairs in either direction for that goal. Generated puzzles use the same sharing, progress and unordered-guess mechanics as manual custom puzzles.
