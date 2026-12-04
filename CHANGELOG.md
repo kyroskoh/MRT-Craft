@@ -1,8 +1,14 @@
 # Changelog
 
-All notable changes are documented here, following Keep a Changelog and Semantic Versioning. The app/package version is v2.13.0; no GitHub tagged release has been published. Deployment tracks `main`.
+All notable changes are documented here, following Keep a Changelog and Semantic Versioning. The app/package version is v2.14.0; no GitHub tagged release has been published. Deployment tracks `main`.
 
 ## [Unreleased]
+
+## [2.14.0] — 2026-12-04
+
+### Added
+- Same line mode: two stations on one MRT line (NSL, EWL, NEL, CCL, DTL or TEL) with 2–8 stations between them. Only the endpoints show a code, and only their code on that line (e.g. NS1 → NS7). Name the stations between them: guessed stations show a blank line-coloured badge, suggestions and map popups omit codes, code search and spoken codes are off, and only journeys that stay on that line count. Codes are revealed when the round ends.
+- Share links for Same line puzzles (`?from=…&to=…&line=NS`) and a Generate random puzzle action for the next one.
 
 ## [2.13.0] — 2026-12-04
 
