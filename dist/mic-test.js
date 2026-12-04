@@ -1,6 +1,6 @@
 // Mic test: checks this browser and device step by step so a player can see why dictation does or
 // does not work. Runs entirely in the page; audio is only measured for a level meter, never stored.
-import {browserName,startTimeout} from './dictation.js';
+import {browserName,startTimeout} from './dictation.js?v=2.15.12';
 
 const Recognition=()=>globalThis.SpeechRecognition??globalThis.webkitSpeechRecognition;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -20,7 +20,7 @@ export function wireMicTest(root,{lang='en-SG',nav=globalThis.navigator,listenFo
  const summary=t=>{$('#mic-summary').textContent=t;};
  let stream=null,audio=null,frame=0,rec=null,timers=[];
  const stopAudio=()=>{cancelAnimationFrame(frame);stream?.getTracks().forEach(t=>t.stop());stream=null;audio?.close?.().catch?.(()=>{});audio=null;};
- const stopSpeech=()=>{timers.forEach(clearTimeout);timers=[];try{rec?.abort();}catch{}rec=null;};
+ const stopSpeech=()=>{timers.forEach(clearTimeout);timers=[];const old=rec;rec=null;try{old?.abort();}catch{}};
  const name=browserName(nav),supported=!!Recognition();
  set('browser',supported?'pass':'fail',supported?`${name==='this browser'?'Browser':name} has speech recognition.`:`${name==='this browser'?'This browser':name} has no speech recognition. Use Google Chrome or Safari, or your keyboard’s microphone key.`);
  set('secure',globalThis.isSecureContext===false?'fail':'pass',globalThis.isSecureContext===false?'This page is not secure (HTTPS), so the microphone is blocked.':'Page is secure (HTTPS or local).');
@@ -35,16 +35,17 @@ export function wireMicTest(root,{lang='en-SG',nav=globalThis.navigator,listenFo
   stopAudio();bar.style.width='0%';set('input',peak>=4?'pass':'warn',peak>=4?`Sound is coming in (peak level ${peak}).`:'The microphone opened but picked up almost no sound. Check it isn’t muted, or that a Bluetooth headset isn’t taking over.');summarise();};
  $('#mic-test-speech').onclick=()=>{stopSpeech();stopAudio();const R=Recognition();if(!R){set('speech','fail','No speech recognition in this browser.');return summarise();}
   const events=[],log=e=>{events.push(e);set('speech','running',`Events: ${events.join(' → ')}`);};let started=false,heard='';
-  rec=new R();rec.lang=lang;rec.interimResults=true;rec.continuous=false;rec.maxAlternatives=3;
-  const alive=e=>{started=true;log(e);};rec.onstart=()=>alive('start');rec.onaudiostart=()=>alive('audio');rec.onspeechstart=()=>alive('speech');
-  rec.onresult=e=>{started=true;heard=Array.from(e.results).map(r=>r[0]?.transcript??'').join(' ').trim();$('#mic-transcript').textContent=heard?`Heard: “${heard}”`:'';if(!events.includes('result'))log('result');};
-  rec.onerror=e=>log(`error: ${e.error}`);
-  rec.onend=()=>{log('end');timers.forEach(clearTimeout);timers=[];rec=null;const error=events.find(e=>e.startsWith('error'));set('speech',heard?'pass':'fail',heard?`Working. Heard “${heard}”.`:error?`Stopped with ${error.replace('error: ','')}. ${advice(error.replace('error: ',''),name)}`:`Ended without any words. Say a station name clearly, close to the microphone.`);summarise();};
+  const mine=new R(),current=()=>rec===mine;rec=mine;rec.lang=lang;rec.interimResults=true;rec.continuous=false;rec.maxAlternatives=3;
+  // Events from a recogniser this test already cancelled are ignored, so they can't overwrite the result.
+  const alive=e=>{if(!current())return;started=true;log(e);};rec.onstart=()=>alive('start');rec.onaudiostart=()=>alive('audio');rec.onspeechstart=()=>alive('speech');
+  rec.onresult=e=>{if(!current())return;started=true;heard=Array.from(e.results).map(r=>r[0]?.transcript??'').join(' ').trim();$('#mic-transcript').textContent=heard?`Heard: “${heard}”`:'';if(!events.includes('result'))log('result');};
+  rec.onerror=e=>{if(current())log(`error: ${e.error}`);};
+  rec.onend=()=>{if(!current())return;log('end');timers.forEach(clearTimeout);timers=[];rec=null;const error=events.find(e=>e.startsWith('error'));set('speech',heard?'pass':'fail',heard?`Working. Heard “${heard}”.`:error?`Stopped with ${error.replace('error: ','')}. ${advice(error.replace('error: ',''),name)}`:`Ended without any words. Say a station name clearly, close to the microphone.`);summarise();};
   set('speech','running','Starting… then say a station name, such as “Bishan”.');$('#mic-transcript').textContent='';
   try{rec.start();}catch(e){set('speech','fail',`Speech recognition could not start (${e?.name||'error'}).`);return summarise();}
   // A browser without a working speech service never fires any event: report it instead of waiting.
-  timers.push(setTimeout(()=>{if(started||!rec)return;try{rec.abort();}catch{}rec=null;set('speech','fail',`Speech recognition never started in ${name}. This browser has no working speech service; use Google Chrome or Safari, or your keyboard’s microphone key.`);summarise();},startTimeout));
-  timers.push(setTimeout(()=>{try{rec?.stop();}catch{}},listenFor));};
+  timers.push(setTimeout(()=>{if(started||!current())return;rec=null;try{mine.abort();}catch{}set('speech','fail',`Speech recognition never started in ${name}. This browser has no working speech service; use Google Chrome or Safari, or your keyboard’s microphone key.`);summarise();},startTimeout));
+  timers.push(setTimeout(()=>{if(current())try{mine.stop();}catch{}},listenFor));};
  function summarise(){const states=Object.fromEntries(steps.map(([id])=>[id,root.querySelector(`[data-mic-step="${id}"]`).dataset.state]));
   summary(states.speech==='pass'?'Dictation should work here. Tap the mic next to a station box and say a station name.':states.browser==='fail'?'Dictation can’t work in this browser. Use the microphone key on your keyboard, or open the game in Google Chrome or Safari.':states.input==='fail'||states.permission==='fail'?'Fix microphone access first, then run the test again.':states.speech==='fail'?'The microphone works, but speech recognition doesn’t in this browser. Use the keyboard microphone key, or Google Chrome or Safari.':'Run both tests to finish the check.');}
  return ()=>{stopAudio();stopSpeech();};

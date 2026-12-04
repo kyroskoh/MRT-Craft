@@ -41,3 +41,4 @@ test('browser names come from the user agent',()=>{
  assert.equal(ua('Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 Version/18.0 Mobile/15E148 Safari/604.1'),'Safari');
  assert.equal(ua('Mozilla/5.0 (Linux; Android 14; wv) AppleWebKit/537.36 Chrome/131.0 Mobile Safari/537.36 Instagram 300.0'),'this in-app browser');
  assert.equal(ua('Mozilla/5.0 (Linux; Android 14) Chrome/131.0 Mobile Safari/537.36'),'this browser');});
+test('the mic test dialog lists every check and both test buttons',async()=>{const {micTestMarkup}=await import('../dist/mic-test.js');const html=micTestMarkup();for(const step of ['browser','secure','permission','input','speech'])assert.ok(html.includes(`data-mic-step="${step}"`),step);assert.ok(html.includes('id="mic-test-input"')&&html.includes('id="mic-test-speech"'));assert.ok(html.includes('role="meter"'));});

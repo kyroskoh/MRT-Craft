@@ -70,16 +70,18 @@ export function pickSpokenStation(alternatives,pool){
  return {station:null,text:all[0]??''};
 }
 
-const errors={'not-allowed':'Microphone access is blocked. Allow the microphone for this site in your browser settings, then tap the mic again.','service-not-allowed':'Speech recognition is turned off or unavailable in this browser.','no-speech':'No speech heard. Tap the mic and say a station name.','audio-capture':'No microphone found. Check that one is connected and allowed.','network':'Speech recognition needs an internet connection in this browser.','phrases-not-supported':'Speech recognition could not start. Tap the mic and try again.'};
+const errors={'not-allowed':'Microphone access is blocked. Allow the microphone for this site in your browser settings, then tap the mic again.','service-not-allowed':'Speech recognition is turned off or unavailable. On iPhone and iPad, turn on Siri & Dictation in Settings, then tap the mic again.','no-speech':'No speech heard. Tap the mic and say a station name.','audio-capture':'No microphone found. Check that one is connected and allowed.','network':'Speech recognition needs an internet connection in this browser.','phrases-not-supported':'Speech recognition could not start. Tap the mic and try again.'};
 // Languages tried in order: Singapore English first, then broader English if the device lacks it.
 const languages=['en-SG','en-GB','en-US'];
 // A readable browser name for messages, from the user agent (nothing leaves the page).
 export function browserName(nav=globalThis.navigator){const ua=nav?.userAgent??'';if(/SamsungBrowser\//.test(ua))return 'Samsung Internet';if(/OPR\/|OPT\/|Opera/.test(ua))return 'Opera';if(nav?.brave)return 'Brave';if(/EdgA?\/|EdgiOS\//.test(ua))return 'Microsoft Edge';if(/FxiOS\/|Firefox\//.test(ua))return 'Firefox';if(/CriOS\//.test(ua))return 'Chrome on iPhone';if(/; wv\)|FBAN|FBAV|Instagram|Line\//.test(ua))return 'this in-app browser';if(/Chrome\//.test(ua))return 'this browser';if(/Safari\//.test(ua))return 'Safari';return 'this browser';}
 const keyboardTip='You can also tap the box and use the microphone key on your keyboard.';
+// Where to turn next: Safari users need Siri & Dictation; everyone else is pointed at Chrome or Safari.
+const elsewhere=name=>name==='Safari'?'On iPhone and iPad, check that Siri & Dictation is on in Settings.':name==='this browser'?'Speech recognition works in up-to-date Google Chrome and Safari.':'Speech recognition works in Google Chrome and Safari.';
 export const dictationMessages={
- unsupported:name=>`Speech recognition isn’t available in ${name}. It works in Google Chrome and Safari. ${keyboardTip}`,
- silent:name=>`The microphone didn’t start in ${name}: its speech recognition never began listening. Speech recognition works in Google Chrome and Safari. ${keyboardTip}`,
- network:name=>`Speech recognition in ${name} couldn’t reach its speech service. Check your connection, or use Google Chrome or Safari. ${keyboardTip}`};
+ unsupported:name=>`Speech recognition isn’t available in ${name}. ${name==='Safari'?'It needs Safari 14.5 or later.':'It works in Google Chrome and Safari.'} ${keyboardTip}`,
+ silent:name=>`The microphone didn’t start in ${name}: its speech recognition never began listening. ${elsewhere(name)} ${keyboardTip} The Mic test (below Network & data notes) shows each step.`,
+ network:name=>`Speech recognition in ${name} couldn’t reach its speech service. Check your connection. ${elsewhere(name)} ${keyboardTip}`};
 // How long a browser may take to begin listening before the session is treated as never started.
 export const startTimeout=4000;
 // After a start that never happened, check the microphone itself to give the precise reason.

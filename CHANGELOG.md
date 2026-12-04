@@ -1,8 +1,17 @@
 # Changelog
 
-All notable changes are documented here, following Keep a Changelog and Semantic Versioning. The app/package version is v2.15.11; no GitHub tagged release has been published. Deployment tracks `main`.
+All notable changes are documented here, following Keep a Changelog and Semantic Versioning. The app/package version is v2.15.12; no GitHub tagged release has been published. Deployment tracks `main`.
 
 ## [Unreleased]
+
+## [2.15.12] — 2026-12-04
+
+### Added
+- Mic test (below Network & data notes, and linked from Help): checks the browser, secure page, microphone permission, a live microphone level, and real speech recognition with each event shown, then says what to do. The speech check runs from its own tap because some browsers only start speech recognition from a tap.
+
+### Fixed
+- The microphone could appear to listen for 15 seconds while nothing was happening. Some browsers (often Chromium-based ones without Google's speech service) expose speech recognition but never start it: no start, error or end event fires. Dictation now treats no sign of life within 4 seconds as not started, checks the microphone to report a blocked or missing microphone, and otherwise names the browser and suggests Google Chrome, Safari (with Siri & Dictation on) or the keyboard's microphone key.
+- The mic button is shown in every browser; where speech recognition is missing (Firefox, some in-app browsers) a tap explains why instead of the button being hidden. Network and Siri & Dictation errors now say what to check.
 
 ## [2.15.11] — 2026-12-04
 
