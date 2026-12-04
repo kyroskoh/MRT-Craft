@@ -13,6 +13,12 @@ export function spokenCode(text){
  for(let i=0;i<words.length;i++){const w=words[i];if(w in tens){const next=units.indexOf(words[i+1]);if(next>0&&next<10){out.push(String(tens[w]+next));i++;}else out.push(String(tens[w]));}else if(units.includes(w))out.push(String(units.indexOf(w)));else out.push(w);}
  return out.join('');
 }
+// Spoken form of a station code, e.g. NS17 -> "N S seventeen", so examples are derived from the
+// network data instead of typed by hand. spokenCode(speakCode(code)) gives the code back.
+export function speakCode(code){const [,letters='',digits='']=String(code).match(/^([A-Z]*)(\d*)$/)??[],n=Number(digits),tensWord=Object.keys(tens).find(k=>tens[k]===n-n%10);
+ const number=!digits?'':n<20?units[n]:n<100?tensWord+(n%10?' '+units[n%10]:''):digits;return [...letters].join(' ')+(number?' '+number:'');}
+// Example shown to players: a station's name with its first code and that code spoken aloud.
+export function dictationExample(station){const code=station.codes[0];return {name:station.name,code,spoken:speakCode(code)};}
 export const spokenName=text=>clean(text).replace(filler,'').trim();
 
 // Sound-alike key tolerant of Singapore English and recogniser spellings of Malay, Hokkien and
@@ -48,31 +54,48 @@ export function closestSpokenStation(alternatives,pool){
 // an exact name/alias/code, a single station whose name the speech contains or starts, or a
 // sound-alike match that is clearly closer than any other station.
 export function pickSpokenStation(alternatives,pool){
- const list=(Array.isArray(alternatives)?alternatives:[alternatives]).filter(t=>typeof t==='string'&&t.trim());
+ const all=(Array.isArray(alternatives)?alternatives:[alternatives]).filter(t=>typeof t==='string'&&t.trim());
+ // Speech that is a station code ("N S one") only matches a code, never a name by sound, so where
+ // codes are off (Line run) a spoken code is not mistaken for a station such as Eunos.
+ const codeLike=t=>/^[a-z]{1,3}\d{1,2}$/.test(spokenCode(t)),list=all.filter(t=>!codeLike(t));
  const names=pool.map(s=>({s,keys:[s.name,...(s.aliases??[])].map(clean)}));
- for(const text of list){const name=spokenName(text),code=spokenCode(text);
+ for(const text of all){const name=spokenName(text),code=spokenCode(text);
   const exact=names.find(n=>n.keys.includes(name))??names.find(n=>n.s.codes.some(c=>c.toLowerCase()===code));if(exact)return {station:exact.s,text};}
  for(const text of list){const name=spokenName(text);if(name.length<3)continue;
   const inside=names.filter(n=>n.keys.some(k=>` ${name} `.includes(` ${k} `)));if(inside.length){const longest=Math.max(...inside.map(n=>Math.max(...n.keys.map(k=>k.length)))),best=inside.filter(n=>n.keys.some(k=>k.length===longest&&` ${name} `.includes(` ${k} `)));if(best.length===1)return {station:best[0].s,text};}
   const starts=names.filter(n=>n.keys.some(k=>k.startsWith(name)));if(starts.length===1)return {station:starts[0].s,text};}
  const near=closestSpokenStation(list,pool);if(near)return {station:near,text:list[0]};
- return {station:null,text:list[0]??''};
+ return {station:null,text:all[0]??''};
 }
 
-const errors={'not-allowed':'Microphone access is blocked. Allow it in your browser to dictate.','service-not-allowed':'Speech dictation is not available in this browser.','no-speech':'No speech heard. Tap the microphone and say a station name.','audio-capture':'No microphone found.','network':'Speech dictation needs a network connection in this browser.'};
+const errors={'not-allowed':'Microphone access is blocked. Allow the microphone for this site in your browser settings, then tap the mic again.','service-not-allowed':'Speech recognition is turned off or unavailable in this browser.','no-speech':'No speech heard. Tap the mic and say a station name.','audio-capture':'No microphone found. Check that one is connected and allowed.','network':'Speech recognition needs an internet connection in this browser.','phrases-not-supported':'Speech recognition could not start. Tap the mic and try again.'};
+// Languages tried in order: Singapore English first, then broader English if the device lacks it.
+const languages=['en-SG','en-GB','en-US'];
 let active=null;
-// Adds a microphone button after the input. onResult({station,text}) is called with the best match.
-export function attachDictation(input,{pool,onResult,onError=()=>{},wrap=false,label='Dictate a station name',lang='en-SG'}={}){
+// Adds a microphone button after the input. onResult({station,text}) is called with the best match;
+// onStatus(message) reports listening, what was heard and every way a session ends, so a tap never
+// passes without feedback. onError is kept for older callers and receives problems too.
+export function attachDictation(input,{pool,onResult,onError=()=>{},onStatus=null,wrap=false,label='Dictate a station name',lang=null}={}){
  if(!input||!dictationSupported()||input.dataset.dictation)return null;input.dataset.dictation='on';
+ const say=message=>(onStatus??onError)(message);
  const button=document.createElement('button');button.type='button';button.className='dictation-button';button.setAttribute('aria-label',label);button.setAttribute('aria-pressed','false');button.title=label;
  button.innerHTML='<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12 15a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3Zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V21h2v-2.08A7 7 0 0 0 19 12h-2Z"/></svg>';
  if(wrap){const box=document.createElement('span');box.className='dictation-field';input.replaceWith(box);box.append(input,button);}else input.insertAdjacentElement('afterend',button);
- let recognition=null;const stop=()=>{button.classList.remove('listening');button.setAttribute('aria-pressed','false');if(active===recognition)active=null;recognition=null;};
- button.onclick=()=>{if(recognition){recognition.stop();return;}if(input.disabled)return;active?.abort();
-  const R=Recognition();recognition=new R();active=recognition;recognition.lang=lang;recognition.interimResults=false;recognition.maxAlternatives=5;recognition.continuous=false;
-  try{if('phrases' in recognition&&globalThis.SpeechRecognitionPhrase){const candidates=typeof pool==='function'?pool():pool;recognition.phrases=candidates.slice(0,500).map(s=>new SpeechRecognitionPhrase(s.name,5));}}catch{}
-  recognition.onresult=e=>{const alternatives=[...e.results[0]].map(a=>a.transcript),candidates=typeof pool==='function'?pool():pool,match=pickSpokenStation(alternatives,candidates);input.value=match.station?.name??match.text;input.dispatchEvent(new Event('input',{bubbles:true}));input.focus();onResult?.(match);};
-  recognition.onerror=e=>{if(e.error!=='aborted')onError(errors[e.error]??'Dictation stopped. Try again.');};recognition.onend=stop;
-  try{recognition.start();button.classList.add('listening');button.setAttribute('aria-pressed','true');}catch{stop();onError('Dictation could not start. Try again.');}};
+ let placeholder=input.placeholder,recognition=null,watchdog=null;
+ const reset=()=>{clearTimeout(watchdog);button.classList.remove('listening');button.setAttribute('aria-pressed','false');input.placeholder=placeholder;if(active===recognition)active=null;recognition=null;};
+ const finish=alternatives=>{const candidates=typeof pool==='function'?pool():pool,match=pickSpokenStation(alternatives,candidates);input.value=match.station?.name??match.text;input.dispatchEvent(new Event('input',{bubbles:true}));input.focus();if(match.station)say(`Heard “${match.text}”: ${match.station.name}.`);else say(match.text?`Heard “${match.text}”. Pick the station from the suggestions.`:'Didn’t catch a station name. Tap the mic and try again.');onResult?.(match);};
+ const listen=(languageIndex=0)=>{
+  const R=Recognition(),rec=new R();recognition=rec;active=rec;rec.lang=lang??languages[languageIndex];rec.interimResults=true;rec.maxAlternatives=5;rec.continuous=false;
+  let finals=null,interim='',failed=false,done=false;
+  rec.onstart=()=>{if(recognition!==rec)return;placeholder=input.placeholder;button.classList.add('listening');button.setAttribute('aria-pressed','true');input.placeholder='Listening… say a station name';say('Listening… say a station name.');
+   // Some phones never end the session on their own; stop after 8 seconds and use what was heard.
+   clearTimeout(watchdog);watchdog=setTimeout(()=>{if(recognition===rec)rec.stop();},8000);};
+  rec.onresult=e=>{interim='';for(let i=e.resultIndex;i<e.results.length;i++){const r=e.results[i];if(r.isFinal)finals=[...r].map(a=>a.transcript).filter(Boolean);else interim+=r[0].transcript;}if(!finals&&interim)input.value=interim;};
+  rec.onerror=e=>{if(e.error==='aborted')return;if(['language-not-supported','phrases-not-supported'].includes(e.error)&&!lang&&languageIndex<languages.length-1){failed='retry';return;}failed=true;say(errors[e.error]??`Speech recognition stopped (${e.error||'unknown error'}). Tap the mic and try again.`);};
+  rec.onend=()=>{if(done||recognition!==rec)return;done=true;reset();if(failed==='retry')return listen(languageIndex+1);if(failed)return;
+   // Android Chrome sometimes ends without a final result; fall back to the last words shown.
+   const heard=finals?.length?finals:interim.trim()?[interim]:null;if(heard)finish(heard);else{input.value='';say('Didn’t hear a station name. Tap the mic and try again.');}};
+  try{rec.start();}catch(error){reset();say('Speech recognition could not start. Tap the mic and try again.');}};
+ button.onclick=()=>{if(recognition){recognition.stop();return;}if(input.disabled){say('Start a puzzle before dictating a guess.');return;}active?.abort();listen();};
  return button;
 }
