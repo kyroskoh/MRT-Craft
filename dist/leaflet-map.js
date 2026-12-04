@@ -1,10 +1,10 @@
 import {allowsStation} from './transit-filter.js';
-import {unpaidTransfers,unpaidTransferNote} from './transfers.js?v=2.15.6';
-import {stations,edges} from './network.js?v=2.15.6';
-import {gameMap,coords,stationAtIndex} from './map.js?v=2.15.6';
-import {hidesStationCode,puzzleCodes} from './puzzle.js?v=2.15.6';
-import {ltaMap} from './lta-map-data.js?v=2.15.6';
-import {geographicStations} from './geo-stations.js?v=2.15.6';
+import {unpaidTransfers,unpaidTransferNote} from './transfers.js?v=2.15.7';
+import {stations,edges} from './network.js?v=2.15.7';
+import {gameMap,coords,stationAtIndex} from './map.js?v=2.15.7';
+import {hidesStationCode,puzzleCodes} from './puzzle.js?v=2.15.7';
+import {ltaMap} from './lta-map-data.js?v=2.15.7';
+import {geographicStations} from './geo-stations.js?v=2.15.7';
 const L=window.L;
 const escapeText=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 // Web Mercator is only used for the geographic view. Its inputs remain WGS84 lon/lat.
@@ -37,7 +37,8 @@ export class PuzzleMap {
  scheduleDraw(){cancelAnimationFrame(this.frame);this.frame=requestAnimationFrame(()=>this.draw());}
  draw(){
   if(!this.data||!this.map._loaded)return;const bounds=this.map.getBounds(),nw=this.latLngToWorld(bounds.getNorthWest()),se=this.latLngToWorld(bounds.getSouthEast()),layoutBounds=[nw[0],nw[1],se[0]-nw[0],se[1]-nw[1]],size=this.map.getSize(),unit=layoutBounds[2]/Math.max(1,size.x);
-  const markup=gameMap({...this.data,bounds:this.world,layoutBounds,positions:this.positions,renderUnit:unit,includeBackground:false,canvasWidth:size.x,canvasHeight:size.y});const svg=new DOMParser().parseFromString(markup,'image/svg+xml').documentElement;
+  const showLabels=this.map.getZoom()>=(this.mode==='official'?-1:13);
+  const markup=gameMap({...this.data,showLabels,bounds:this.world,layoutBounds,positions:this.positions,renderUnit:unit,includeBackground:false,canvasWidth:size.x,canvasHeight:size.y});const svg=new DOMParser().parseFromString(markup,'image/svg+xml').documentElement;
   if(this.overlay)this.map.removeLayer(this.overlay);this.overlay=L.svgOverlay(svg,this.overlayBounds,{interactive:true}).addTo(this.map);
   svg.querySelectorAll('[data-known-index]').forEach(el=>{const select=e=>{if(this.map.dragging.moved())return;L.DomEvent.stopPropagation(e);const id=stationAtIndex(el.dataset.knownIndex);this.onKnown(id);const pos=this.positions[id];L.popup({autoPan:false}).setLatLng(this.worldToLatLng(pos)).setContent(`<strong>${escapeText(stations[id].name)}</strong>${hidesStationCode(this.data?.game,id)?'':'<br>'+escapeText(puzzleCodes(this.data?.game,id,stations[id].codes).join(' / '))}${unpaidTransfers[id]?'<br><span class="transfer-popup-note">'+unpaidTransferNote+'</span>':''}`).openOn(this.map);};L.DomEvent.on(el,'click',select);el.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();select(e);}};});
   svg.querySelectorAll('[data-hidden-index]').forEach(el=>{const reveal=e=>{if(this.map.dragging.moved())return;L.DomEvent.stopPropagation(e);this.onInitials(stationAtIndex(el.dataset.hiddenIndex));};L.DomEvent.on(el,'click',reveal);el.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();reveal(e);}};});

@@ -1,9 +1,9 @@
 import {pathSegments,touchesTrack} from './label-clearance.js';
 import {isLRTLine,allowsStation,stationCodes} from './transit-filter.js';
-import {separatesBadges,unpaidTransfers,unpaidTransferNote} from './transfers.js?v=2.15.6';
-import {feedback,initials,hidesStationCode,puzzleCodes,puzzleLines} from './puzzle.js?v=2.15.6';
-import {stations,lines,idOf,edges,family} from './network.js?v=2.15.6';
-import {ltaMap} from './lta-map-data.js?v=2.15.6';
+import {separatesBadges,unpaidTransfers,unpaidTransferNote} from './transfers.js?v=2.15.7';
+import {feedback,initials,hidesStationCode,puzzleCodes,puzzleLines} from './puzzle.js?v=2.15.7';
+import {stations,lines,idOf,edges,family} from './network.js?v=2.15.7';
+import {ltaMap} from './lta-map-data.js?v=2.15.7';
 export const coords=ltaMap.coords;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const stationIds=Object.keys(stations);
@@ -53,7 +53,7 @@ export function journeyHighlight(solution){
  for(let i=1;i<(solution?.path.length??0);i++){const a=solution.path[i-1],b=solution.path[i],line=solution.services?.[i-1];if(!line)continue;segments.add([a,b].sort().join(':')+':'+line);for(const id of [a,b]){if(!services.has(id))services.set(id,new Set());services.get(id).add(family(line));}}
  return {ids,segments,services};
 }
-export function gameMap({game,solution=null,connected=null,planner=false,selected=null,bounds=null,canvasWidth=950,canvasHeight=null,renderUnit=null,layoutBounds=null,positions=coords,includeBackground=true}){
+export function gameMap({game,solution=null,connected=null,planner=false,selected=null,bounds=null,canvasWidth=950,canvasHeight=null,renderUnit=null,layoutBounds=null,positions=coords,includeBackground=true,showLabels=true}){
  const guessed=new Map(game.guesses.map(x=>[x.id,x.status])),ended=game.status!=='playing',highlight=(planner||ended)&&solution?journeyHighlight(solution):null;
  const known=new Set([game.from,game.to,...(game.given??[]),...guessed.keys()]);if(ended&&solution)solution.path.forEach(id=>known.add(id));if(planner)stationIds.forEach(id=>known.add(id));
  const hintIds=new Set([...(game.initials??[]),...(game.hintStation?[game.hintStation]:[])]);for(const id of known)hintIds.delete(id);
@@ -73,7 +73,8 @@ export function gameMap({game,solution=null,connected=null,planner=false,selecte
  // Same-line mode: hidden stations keep a line-coloured badge but no code text.
  const hidden=id=>hidesStationCode(game,id),codesOf=id=>puzzleCodes(game,id,stationCodes(stations[id],game.excludeLRT));
  const layout=layoutStations([...known,...hintIds].filter(id=>!unnamed.has(id)),{from:game.from,to:game.to,selected,hintIds,unit,view:layoutBounds??view,positions,excludeLRT:game.excludeLRT,emphasisIds:highlight?.ids??new Set(),codesOf,trackSegments,flexibleLabels:true,obstacles:[...blanks,...unnamed].map(id=>{const[x,y]=positions[id];return[x-5.5*unit,y-5.5*unit,11*unit,11*unit];})});
- html+=`<g class="station-layer" data-deferred-labels="${layout.filter(r=>r.inView&&!r.nameBox).length}">`;
+ if(!showLabels)for(const r of layout){r.nameBox=null;r.compact=true;r.endpointBox=null;}
+ html+=`<g class="station-layer" data-deferred-labels="${showLabels?layout.filter(r=>r.inView&&!r.nameBox).length:0}">`;
  for(const r of layout){const {id,x,y,hintOnly,endpoint,textLines,codeWidths,codeGaps,barWidth,badgeBox,compact,nameBox,side}=r,s={...stations[id],codes:codesOf(id)},muted=!!highlight&&!highlight.ids.has(id);
  html+=`<g data-station-id="${id}" data-journey="${highlight?(muted?'muted':'active'):'none'}" class="named-stop map-station ${selected===id?'focused-stop':''}"${!hintOnly?` role="button" tabindex="0" data-known-index="${stationIds.indexOf(id)}" aria-label="${esc(s.name)}${hidden(id)?'':' · '+esc(s.codes.join(' / '))}${endpoint?', '+endpoint:''}${unpaidTransfers[id]?', Tap out to transfer':''}"`:''}>`;
  if(selected===id)html+=`<rect class="station-focus" x="${badgeBox[0]-2*unit}" y="${badgeBox[1]-2*unit}" width="${badgeBox[2]+4*unit}" height="${badgeBox[3]+4*unit}" rx="${3*unit}" fill="none" stroke="#cfb778" stroke-width="${unit}"/>`;

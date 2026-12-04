@@ -1,8 +1,13 @@
 # Changelog
 
-All notable changes are documented here, following Keep a Changelog and Semantic Versioning. The app/package version is v2.15.6; no GitHub tagged release has been published. Deployment tracks `main`.
+All notable changes are documented here, following Keep a Changelog and Semantic Versioning. The app/package version is v2.15.7; no GitHub tagged release has been published. Deployment tracks `main`.
 
 ## [Unreleased]
+
+## [2.15.7] — 2026-12-04
+
+### Changed
+- Hide station names and numbered badges below schematic zoom -1 (geographic zoom 13), retaining compact station nodes. Zooming in restores label placement in official, planner, revealed and experimental maps.
 
 ## [2.15.6] — 2026-12-04
 
