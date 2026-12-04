@@ -1,8 +1,15 @@
 # Changelog
 
-All notable changes are documented here, following Keep a Changelog and Semantic Versioning. The app/package version is v2.11.0; no GitHub tagged release has been published. Deployment tracks `main`.
+All notable changes are documented here, following Keep a Changelog and Semantic Versioning. The app/package version is v2.12.0; no GitHub tagged release has been published. Deployment tracks `main`.
 
 ## [Unreleased]
+
+## [2.12.0] — 2026-12-04
+
+### Changed
+- Daily manifest schema v2: each date stores a single `from`/`to` pair used by all three objectives, replacing three per-objective copies. Every published date keeps the same stations; the file is about half the size.
+- The validator rejects per-objective pairs; the app, calendar, generator and solution export read the one shared pair.
+- The generator upgrades a v1 manifest automatically (keeping each date's shortest-stations pair); the `--share-endpoints` flag is no longer needed.
 
 ## [2.11.0] — 2026-12-04
 
