@@ -48,15 +48,18 @@ export function closestSpokenStation(alternatives,pool){
 // an exact name/alias/code, a single station whose name the speech contains or starts, or a
 // sound-alike match that is clearly closer than any other station.
 export function pickSpokenStation(alternatives,pool){
- const list=(Array.isArray(alternatives)?alternatives:[alternatives]).filter(t=>typeof t==='string'&&t.trim());
+ const all=(Array.isArray(alternatives)?alternatives:[alternatives]).filter(t=>typeof t==='string'&&t.trim());
+ // Speech that is a station code ("N S one") only matches a code, never a name by sound, so where
+ // codes are off (Line run) a spoken code is not mistaken for a station such as Eunos.
+ const codeLike=t=>/^[a-z]{1,3}\d{1,2}$/.test(spokenCode(t)),list=all.filter(t=>!codeLike(t));
  const names=pool.map(s=>({s,keys:[s.name,...(s.aliases??[])].map(clean)}));
- for(const text of list){const name=spokenName(text),code=spokenCode(text);
+ for(const text of all){const name=spokenName(text),code=spokenCode(text);
   const exact=names.find(n=>n.keys.includes(name))??names.find(n=>n.s.codes.some(c=>c.toLowerCase()===code));if(exact)return {station:exact.s,text};}
  for(const text of list){const name=spokenName(text);if(name.length<3)continue;
   const inside=names.filter(n=>n.keys.some(k=>` ${name} `.includes(` ${k} `)));if(inside.length){const longest=Math.max(...inside.map(n=>Math.max(...n.keys.map(k=>k.length)))),best=inside.filter(n=>n.keys.some(k=>k.length===longest&&` ${name} `.includes(` ${k} `)));if(best.length===1)return {station:best[0].s,text};}
   const starts=names.filter(n=>n.keys.some(k=>k.startsWith(name)));if(starts.length===1)return {station:starts[0].s,text};}
  const near=closestSpokenStation(list,pool);if(near)return {station:near,text:list[0]};
- return {station:null,text:list[0]??''};
+ return {station:null,text:all[0]??''};
 }
 
 const errors={'not-allowed':'Microphone access is blocked. Allow the microphone for this site in your browser settings, then tap the mic again.','service-not-allowed':'Speech recognition is turned off or unavailable in this browser.','no-speech':'No speech heard. Tap the mic and say a station name.','audio-capture':'No microphone found. Check that one is connected and allowed.','network':'Speech recognition needs an internet connection in this browser.','phrases-not-supported':'Speech recognition could not start. Tap the mic and try again.'};

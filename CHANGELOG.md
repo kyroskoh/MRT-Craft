@@ -8,6 +8,7 @@ All notable changes are documented here, following Keep a Changelog and Semantic
 
 ### Fixed
 - Tapping the microphone could end silently on Android Chrome with no word filled in and no message. Dictation no longer sends station-name phrase hints (unsupported without on-device recognition), shows your words in the box while you speak, uses the last words heard when the browser ends without a final result, stops after 8 seconds if the session never ends, and falls back from Singapore English to British then US English when a device lacks it.
+- Spoken station codes ("N S one") match only codes, never a station name by sound, so in Line run (where codes are off) a code such as "en es one" is no longer mistaken for Eunos.
 - Every tap now gets feedback: "Listening… say a station name" (also in the box), "Heard “…”: Station" when it guesses, a prompt to pick from the suggestions when unclear, "Didn’t hear a station name" when nothing was heard, and a specific message for blocked microphones, missing microphones or no connection.
 
 ## [2.15.0] — 2026-12-04
