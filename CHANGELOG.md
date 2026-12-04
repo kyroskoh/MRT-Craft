@@ -1,8 +1,14 @@
 # Changelog
 
-All notable changes are documented here, following Keep a Changelog and Semantic Versioning. The app/package version is v2.15.3; no GitHub tagged release has been published. Deployment tracks `main`.
+All notable changes are documented here, following Keep a Changelog and Semantic Versioning. The app/package version is v2.15.4; no GitHub tagged release has been published. Deployment tracks `main`.
 
 ## [Unreleased]
+
+## [2.15.4] — 2026-12-04
+
+### Added
+- Full active-station microphone reference with source/evidence labels, explicit unreviewed coverage and a regeneration script.
+- Local transcript-alias dictionary, source-informed Tampines examples and regression checks for every alias, pool restrictions and East/West confusion.
 
 ## [2.15.3] — 2026-12-04
 

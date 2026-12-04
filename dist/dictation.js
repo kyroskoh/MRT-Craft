@@ -1,3 +1,4 @@
+import {pronunciationAliases} from './pronunciations.js';
 // Speech dictation for station fields. Uses the browser's own speech recognition
 // (Web Speech API); the button is not added where the browser lacks it.
 const Recognition=()=>globalThis.SpeechRecognition??globalThis.webkitSpeechRecognition;
@@ -58,9 +59,9 @@ export function pickSpokenStation(alternatives,pool){
  // Ignore spoken codes in every mode, including phonetic matching, so "en es one"
  // cannot become either a code guess or a similar-sounding name such as Eunos.
  const codeLike=t=>/^[a-z]{1,3}\d{1,2}$/.test(spokenCode(t)),list=all.filter(t=>!codeLike(t));
- const names=pool.map(s=>({s,keys:[s.name,...(s.aliases??[]).filter(a=>!/\d/.test(a))].map(clean)}));
+ const names=pool.map(s=>({s,keys:[s.name,...(s.aliases??[]).filter(a=>!/\d/.test(a)),...(pronunciationAliases[s.id]?.variants??[])].map(clean)}));
  for(const text of list){const name=spokenName(text);
-  const exact=names.find(n=>n.keys.includes(name));if(exact)return {station:exact.s,text};}
+  const exact=names.filter(n=>n.keys.includes(name));if(exact.length===1)return {station:exact[0].s,text};if(exact.length>1)return {station:null,text};}
  for(const text of list){const name=spokenName(text);if(name.length<3)continue;
   const inside=names.filter(n=>n.keys.some(k=>` ${name} `.includes(` ${k} `)));if(inside.length){const longest=Math.max(...inside.map(n=>Math.max(...n.keys.map(k=>k.length)))),best=inside.filter(n=>n.keys.some(k=>k.length===longest&&` ${name} `.includes(` ${k} `)));if(best.length===1)return {station:best[0].s,text};}
   const starts=names.filter(n=>n.keys.some(k=>k.startsWith(name)));if(starts.length===1)return {station:starts[0].s,text};}

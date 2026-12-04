@@ -7,7 +7,7 @@
 [![Play MRT Craft](https://img.shields.io/badge/Play-MRT_Craft-98c379)](https://kyroskoh.github.io/MRT-Craft/)
 [![Code license: MIT](https://img.shields.io/badge/Code_license-MIT-blue)](LICENSE)
 
-**Status:** Playable · **Release:** v2.15.3 · **Author:** [Kyros Koh](https://github.com/kyroskoh) · **Repository:** [kyroskoh/MRT-Craft](https://github.com/kyroskoh/MRT-Craft) · **Changelog:** [CHANGELOG.md](CHANGELOG.md)
+**Status:** Playable · **Release:** v2.15.4 · **Author:** [Kyros Koh](https://github.com/kyroskoh) · **Repository:** [kyroskoh/MRT-Craft](https://github.com/kyroskoh/MRT-Craft) · **Changelog:** [CHANGELOG.md](CHANGELOG.md)
 
 Find the missing connections. A search-based Singapore MRT/LRT map guessing game by Kyros Koh.
 
@@ -78,6 +78,8 @@ Win automatically when the guessed stations contain a complete best route. Corre
 Choose the difficulty under **Next puzzle**, then generate a random puzzle. Changing the preference leaves the current attempt intact. Your allowance is the target count plus four; ordinary unnamed route stops are free and stay hidden. See the [Line Run guide](docs/LINE_RUN.md) for rules, generation and sharing limitations.
 
 The generator first estimates each line's length: a straight line can fit its station count minus two between endpoints, and a loop (Circle) at most half its length minus one, because beyond that the other way round is shorter. A requested count is only tried on lines long enough for it, weighted by how many endpoint pairs fit. Multi-line runs walk along a line to an interchange and continue on another, then are checked to be the shortest journey on those lines with one change per extra line. Share links use `?from=…&to=…&lines=EW,DT&difficulty=expert&guess=…` (the blank stations).
+
+See the [station pronunciation reference](docs/PRONUNCIATIONS.md) for all active station names, transcript examples, evidence status and source limitations. These aliases improve local transcript matching; browser speech recognition is not trained by the app.
 
 ## Map and hints
 
