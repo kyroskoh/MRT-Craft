@@ -7,7 +7,7 @@
 [![Play MRT Craft](https://img.shields.io/badge/Play-MRT_Craft-98c379)](https://kyroskoh.github.io/MRT-Craft/)
 [![Code license: MIT](https://img.shields.io/badge/Code_license-MIT-blue)](LICENSE)
 
-**Status:** Playable · **Release:** v2.15.1 · **Author:** [Kyros Koh](https://github.com/kyroskoh) · **Repository:** [kyroskoh/MRT-Craft](https://github.com/kyroskoh/MRT-Craft) · **Changelog:** [CHANGELOG.md](CHANGELOG.md)
+**Status:** Playable · **Release:** v2.15.2 · **Author:** [Kyros Koh](https://github.com/kyroskoh) · **Repository:** [kyroskoh/MRT-Craft](https://github.com/kyroskoh/MRT-Craft) · **Changelog:** [CHANGELOG.md](CHANGELOG.md)
 
 Find the missing connections. A search-based Singapore MRT/LRT map guessing game by Kyros Koh.
 
@@ -178,6 +178,8 @@ Open **Experimental** in the navigation for a separate [future / 2050+ sandbox](
 Set your own endpoints and objective, search/guess in any order, use hints, reveal the solution and share an experimental puzzle link. Download the adapted reference map as SVG, or save the network JSON separately. Offline pack removal retains saved attempts. The official LTA map, active station pool, daily data and `mrtcraft-v2` progress remain separate.
 
 Future-model data: [alvations/future-mrt-stations](https://github.com/alvations/future-mrt-stations), MIT licensed and pinned to source commit `c63cbec99fbc35c402fb7ea9802ec817b0d0ce51`. Locations, proposed station codes and connections are illustrative and may differ from official announcements. Read [EXPERIMENTAL_NETWORK.md](docs/EXPERIMENTAL_NETWORK.md) for attribution, adaptations and rebuilding. This is not real journey-planning advice.
+
+In the Custom puzzle dialog, **Random stations** fills Start and Destination with a new pair and keeps the dialog open, so you can draw again or press Start puzzle.
 
 Custom, Unlimited and experimental puzzles offer **Exclude LRT** for MRT-only endpoints, guesses, hints, routes and random pairs. MRT/LRT interchanges remain available through their MRT services. Share links preserve the option; saved experimental attempts are separate for each setting. Daily puzzles and the journey planner retain the full active network. Custom setup includes **Random puzzle**. In Custom and Unlimited, the **Next puzzle** panel lets you opt LRT in/out for the next generated puzzle without altering the current attempt; each mode remembers its own choice.
 

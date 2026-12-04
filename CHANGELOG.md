@@ -1,11 +1,16 @@
 # Changelog
 
-All notable changes are documented here, following Keep a Changelog and Semantic Versioning. The app/package version is v2.15.1; no GitHub tagged release has been published. Deployment tracks `main`.
+All notable changes are documented here, following Keep a Changelog and Semantic Versioning. The app/package version is v2.15.2; no GitHub tagged release has been published. Deployment tracks `main`.
 
 ## [Unreleased]
 
+## [2.15.2] — 2026-12-04
+
 ### Added
 - Screenshots of the main screens in `docs/screenshots/` (desktop and phone), shown in the README and the experimental-network guide, with `scripts/capture-screenshots.cjs` to regenerate them from `dist/`.
+
+### Changed
+- In the Custom puzzle dialog, Random stations (formerly Random puzzle) fills Start and Destination with a new solvable pair and keeps the dialog open. Tap again for another pair, or Start puzzle when you like one. It respects Exclude LRT and the selected goal, never repeats the pair already shown, and leaves the current puzzle unchanged until you start.
 
 ## [2.15.1] — 2026-12-04
 
