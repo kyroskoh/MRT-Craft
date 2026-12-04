@@ -11,6 +11,10 @@ https://www.lta.gov.sg/content/dam/ltagov/getting_around/public_transport/rail_n
 
 URA Amendment to Master Plan 2019 Rail Station layer (2025), dataset `d_9a6bdc9d93bd041eb0cfbb6a8cb3248f`, and LTA MRT Station Exit (GEOJSON), dataset `d_b39d3a0871985372d7e1637193335da5`, retrieved from data.gov.sg on 3 December 2026. Representative geographic points are derived from polygons/exits. Data is available under the Singapore Open Data Licence: https://data.gov.sg/open-data-licence
 
+## Source Sans 3
+
+Source Sans 3 (Latin subset, weights 600 and 700, from the `@fontsource/source-sans-3` 5.3.1 package) © 2010–2020 Adobe, licensed under the SIL Open Font License 1.1; full licence in `dist/vendor/fonts/source-sans-3/LICENSE`. Font files are unchanged. It is used as the open stand-in for station names. LTA Identity, the Land Transport Authority's own typeface, is proprietary and is not distributed; the stylesheet names it first so devices that already have it installed use it.
+
 ## Leaflet
 
 Leaflet 1.9.4 © 2010–2023 Vladimir Agafonkin and contributors. BSD 2-Clause licence in `dist/vendor/leaflet/LICENSE`. Vendored JavaScript/CSS are unchanged. https://leafletjs.com
