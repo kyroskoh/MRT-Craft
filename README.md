@@ -7,7 +7,7 @@
 [![Play MRT Craft](https://img.shields.io/badge/Play-MRT_Craft-98c379)](https://kyroskoh.github.io/MRT-Craft/)
 [![Code license: MIT](https://img.shields.io/badge/Code_license-MIT-blue)](LICENSE)
 
-**Status:** Playable · **Release:** v2.11.0 · **Author:** [Kyros Koh](https://github.com/kyroskoh) · **Repository:** [kyroskoh/MRT-Craft](https://github.com/kyroskoh/MRT-Craft) · **Changelog:** [CHANGELOG.md](CHANGELOG.md)
+**Status:** Playable · **Release:** v2.12.0 · **Author:** [Kyros Koh](https://github.com/kyroskoh) · **Repository:** [kyroskoh/MRT-Craft](https://github.com/kyroskoh/MRT-Craft) · **Changelog:** [CHANGELOG.md](CHANGELOG.md)
 
 Find the missing connections. A search-based Singapore MRT/LRT map guessing game by Kyros Koh.
 
@@ -160,4 +160,4 @@ Future-model data: [alvations/future-mrt-stations](https://github.com/alvations/
 
 Custom, Unlimited and experimental puzzles offer **Exclude LRT** for MRT-only endpoints, guesses, hints, routes and random pairs. MRT/LRT interchanges remain available through their MRT services. Share links preserve the option; saved experimental attempts are separate for each setting. Daily puzzles and the journey planner retain the full active network. Custom setup includes **Random puzzle**. In Custom and Unlimited, the **Next puzzle** panel lets you opt LRT in/out for the next generated puzzle without altering the current attempt; each mode remembers its own choice.
 
-Daily records use `shared-endpoints-v1`. Existing dates retain their original shortest-stations pair for all objectives. New dates select one pair and validate its three solutions. Endpoint-aware saves preserve matching attempts and keep legacy different-pair attempts separate. To align an older manifest explicitly, use `node scripts/generate-daily-puzzles.mjs --share-endpoints`; ordinary generation preserves existing dates.
+Daily records use schema v2: each date stores one `from`/`to` pair, and every objective plays that same pair. The validator rejects per-objective pairs, so objectives cannot drift apart. New dates select one pair and validate its three solutions. Running the generator on an older v1 manifest (three pairs per date) upgrades it automatically, keeping each date's shortest-stations pair. Endpoint-aware saves preserve matching attempts and keep legacy different-pair attempts separate; ordinary generation preserves existing dates.
