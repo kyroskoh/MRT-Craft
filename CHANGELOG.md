@@ -1,8 +1,17 @@
 # Changelog
 
-All notable changes are documented here, following Keep a Changelog and Semantic Versioning. The app/package version is v2.3.0; no GitHub tagged release has been published. Deployment tracks `main`.
+All notable changes are documented here, following Keep a Changelog and Semantic Versioning. The app/package version is v2.4.0; no GitHub tagged release has been published. Deployment tracks `main`.
 
 ## [Unreleased]
+
+## [2.4.0] — 2026-12-04
+
+### Added
+- Separate experimental future / 2050+ custom-puzzle section with an optional, integrity-checked network download.
+- Adapted MIT-licensed model data with 240 stations, 292 connections, source credit and clear study/speculation labels.
+- Custom endpoints, three objectives, unordered guesses, hints, map pan/zoom, solution reveals, separate saves and experimental share links.
+- Separate SVG reference-map and JSON pack downloads; removing the offline pack preserves official data/progress.
+
 
 ## [2.3.0] — 2026-12-04
 

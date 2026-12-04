@@ -1,0 +1,51 @@
+# Experimental future-network custom puzzles
+
+## Purpose
+
+A separate what-if game, not an update to the official active network. The **Future / 2050+ sandbox** can include unconfirmed station names, codes, alignments, studied corridors and entirely speculative connections. “2050+” is a scenario label, not an opening-date prediction. Cross Island and Jurong Region are announced projects; the scenario's individual details and service patterns are not treated as official.
+
+## Optional downloads and play
+
+1. Open Experimental from MRT Craft's navigation.
+2. Choose Download & load pack (about 86 KB). The official game does not fetch or precache this pack.
+3. Pick start/destination stations and one of the three objectives. All intermediate stations must be guessed in any order, using the same core game rules.
+4. Share the experimental puzzle URL, download the adapted reference SVG, or save the JSON pack. These are separate from the official LTA map.
+
+Line styles distinguish existing/planned scenario edges, studied/guessed layouts and fully speculative links. Search/route cards identify station tiers. Locations are approximate schematic positions; straight map links do not claim real track alignments. Future movements assume 2.5 minutes, initial wait 3 minutes and service changes 7 minutes; existing context uses the existing game timing model. Branches, infills and service families are simplified. No live fares, operations or future travel advice is supplied.
+
+## Provenance and adaptations
+
+- Source model: https://github.com/alvations/future-mrt-stations
+- Source map: https://alvations.github.io/future-mrt-stations/
+- Pinned source commit: `c63cbec99fbc35c402fb7ea9802ec817b0d0ce51`.
+- License: MIT, copyright (c) 2026 alvations. Full notice retained in source files, downloadable JSON and SVG metadata.
+- Raw model files: `scripts/sources/future-network/{network,future,lrt,sources}.cjs`.
+
+The builder copies the 184-station official game context into namespaced scenario records, then overlays future project routes. It preserves current canonical codes for existing station families, resolves source aliases by place name, groups modeled service families and joins source-indicated interchanges by normalized names. It does not infer interchange access from coordinate proximity. Explicit source infill paths replace their modeled direct bypasses. Source references and adaptation notes stay in the pack. Some future codes reflect an older author snapshot and can differ from newer LTA announcements; they remain illustrative rather than silently becoming official facts.
+
+The SVG is MRT Craft's adapted visualization of this data, not a copy of LTA's official PDF and not an original source-author artwork file. The source map remains linked for comparison. The raw data modules are evaluated only by the developer build script in a bounded VM; the browser downloads JSON and never executes external data scripts. Do not replace those files with unreviewed code.
+
+## Rebuild and update
+
+```sh
+npm run build:experimental
+npm test
+npm run validate:map
+```
+
+Review the source revision/license and all model changes before updating raw files. Update the pinned commit and revision in the builder. The builder writes `dist/experimental/packs/future-2050.json` and its byte-count/SHA-256 manifest. The download loader verifies the digest before use. Keep official activation rules in `docs/STATION_MAINTENANCE.md`; an experimental station must never be promoted into the active graph merely because it appears here.
+
+## Isolation and offline storage
+
+- Station IDs start with `xp:`; graph and solver instances are independent.
+- Experimental attempts: browser key `mrtcraft-experimental-v1`, keyed by pack/revision/endpoints/objective.
+- Optional offline cache: `transitcraft-optional-packs-v1`.
+- Official progress remains under `mrtcraft-v2`.
+- Daily puzzle JSON/generation never imports the experimental pack.
+- Experimental links use the experimental page and pack/revision parameters.
+
+Removing the offline pack keeps both official and experimental progress. The package can be redownloaded later. Cache shells for offline use are stored only after opting in; usual browser storage availability/eviction rules apply. The app does not accept arbitrary imported JSON or SVG files.
+
+## Verification
+
+Tests cover pack integrity, source/license metadata, tier separation, whole-network connectivity, reversible edges, all three objectives, unordered solution completion, save/resume, corrupt-state rejection, SVG attribution/line styles and a functional download/play/reveal/remove/export flow. Browser layout and actual touch behavior still require a functioning interactive browser connection.

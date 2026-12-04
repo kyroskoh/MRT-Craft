@@ -7,7 +7,7 @@
 [![Play MRT Craft](https://img.shields.io/badge/Play-MRT_Craft-98c379)](https://kyroskoh.github.io/MRT-Craft/)
 [![Code license: MIT](https://img.shields.io/badge/Code_license-MIT-blue)](LICENSE)
 
-**Status:** Playable · **Release:** v2.3.0 · **Author:** [Kyros Koh](https://github.com/kyroskoh) · **Repository:** [kyroskoh/MRT-Craft](https://github.com/kyroskoh/MRT-Craft) · **Changelog:** [CHANGELOG.md](CHANGELOG.md)
+**Status:** Playable · **Release:** v2.4.0 · **Author:** [Kyros Koh](https://github.com/kyroskoh) · **Repository:** [kyroskoh/MRT-Craft](https://github.com/kyroskoh/MRT-Craft) · **Changelog:** [CHANGELOG.md](CHANGELOG.md)
 
 Find the missing connections. A search-based Singapore MRT/LRT map guessing game by Kyros Koh.
 
@@ -75,7 +75,7 @@ Open http://localhost:8000. Static paths also work under the GitHub Pages projec
 
 No dependencies or build step. Serve `dist` over HTTP, e.g. `python3 -m http.server 8080 --directory dist`. Run `npm test` with Node 22+. GitHub Actions runs tests and can deploy `dist` through Pages.
 
-The 54 automated tests cover routing, non-adjacent guesses, reverse-order completion, alternative optimal routes, no automatic filling, duplicate/endpoint handling, attempt exhaustion, winning on the last guess, hint sequencing, saved-state replay and hidden-name map rendering. Desktop and 390px iframe layout/search were checked in a browser.
+The 61 automated tests cover routing, non-adjacent guesses, reverse-order completion, alternative optimal routes, no automatic filling, duplicate/endpoint handling, attempt exhaustion, winning on the last guess, hint sequencing, saved-state replay and hidden-name map rendering. Desktop and 390px iframe layout/search were checked in a browser.
 
 ## Accuracy and limits
 
@@ -147,3 +147,11 @@ Newton, Tampines and Bukit Panjang use separated badge connectors for their out-
 ## Future map designs
 
 Unannounced, unconfirmed and future station names, codes, alignments, connections and map layouts are **subject to change**. They are not invented or activated by date alone. Reviewed public LTA map revisions and verified public opening evidence are required before adding stations. Unsupported new layouts may require updating the vector importer and redesigning the displayed map to match LTA. Network/map/location updates are validated together and rolled back on failure. Run `npm run validate:map`; see the maintenance guide for review fields and atomic update commands.
+
+## Experimental future-network custom puzzles
+
+Open **Experimental** in the navigation for a separate [future / 2050+ sandbox](https://kyroskoh.github.io/MRT-Craft/experimental/). Choose **Download & load pack** to fetch the optional 86 KB model. It includes 240 stations and 292 scenario connections, with Cross Island/Jurong Region project overlays plus study and speculative corridors. Announced projects are distinguished from guessed details; **2050+ is a scenario horizon, not an opening forecast**.
+
+Set your own endpoints and objective, search/guess in any order, use hints, reveal the solution and share an experimental puzzle link. Download the adapted reference map as SVG, or save the network JSON separately. Offline pack removal retains saved attempts. The official LTA map, active station pool, daily data and `mrtcraft-v2` progress remain separate.
+
+Future-model data: [alvations/future-mrt-stations](https://github.com/alvations/future-mrt-stations), MIT licensed and pinned to source commit `c63cbec99fbc35c402fb7ea9802ec817b0d0ce51`. Locations, proposed station codes and connections are illustrative and may differ from official announcements. Read [EXPERIMENTAL_NETWORK.md](docs/EXPERIMENTAL_NETWORK.md) for attribution, adaptations and rebuilding. This is not real journey-planning advice.

@@ -18,3 +18,9 @@ Leaflet 1.9.4 © 2010–2023 Vladimir Agafonkin and contributors. BSD 2-Clause l
 ## Geographic tiles
 
 Geographic view requests standard OpenStreetMap tiles. © OpenStreetMap contributors, https://www.openstreetmap.org/copyright . Geographic tiles require an internet connection; the official schematic assets are local.
+
+## Optional unofficial future-network data
+
+The experimental scenario adapts MIT-licensed data from [alvations/future-mrt-stations](https://github.com/alvations/future-mrt-stations), pinned to commit `c63cbec99fbc35c402fb7ea9802ec817b0d0ce51`. Copyright (c) 2026 alvations. Its full MIT notice is preserved at `scripts/sources/future-network/LICENSE`, inside the separately downloaded JSON pack and in the exported SVG's metadata.
+
+Source data files are retained under `scripts/sources/future-network/` for reproducibility. The browser loads a derived JSON pack, never executes these external UMD files. MRT Craft retains its current active network as isolated scenario context and adapts source project names, line links and approximate locations for game play. This unofficial, hypothetical map is not an LTA map, endorsement, operational promise or 2050 opening forecast. Source references remain the property of their publishers. No third-party prose articles or original app UI are copied into the game.

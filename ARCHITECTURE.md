@@ -15,3 +15,7 @@ The v2 storage namespace deliberately separates old route-crafting state from th
 - `dist/leaflet-map.js`: Leaflet CRS.Simple official vectors and EPSG3857 geographic view; redraws decluttered labels at screen scale.
 - `dist/daily.js`, `dist/daily-generator.js`: calendar manifest validation and deterministic full-pool pair generation with automatic solutions.
 - `data/` and `scripts/`: reviewable active network sources, official station-opening verification and reproducible map/data imports.
+
+## Experimental isolation
+
+`dist/experimental/` is a separate static section, reached by an ordinary link. Its engine validates a namespaced JSON scenario and builds its own stations, adjacency and solver; it injects those into the shared DOM-free guessing engine. It never mutates official modules or feeds daily generation. The optional pack is excluded from the default service-worker precache and is integrity checked/cached only on request. The reference SVG is regenerated from validated model data and embeds its license notice. `scripts/build-experimental-pack.mjs` rebuilds the derived data/manifest from pinned source files and a copy of the official context graph.

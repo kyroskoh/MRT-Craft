@@ -21,3 +21,7 @@ The station maintenance script verifies official HTTPS notices before activation
 ## Scope and accuracy
 
 This is an independent game, not official travel advice or a live service-status tool. Timings are model estimates; disruptions, operating hours and accessibility routing are not supplied. Date unlocking follows the device clock and is not a trusted server-side embargo.
+
+## Experimental future-network sandbox
+
+The optional model is downloaded only after user action and checked against its SHA-256 manifest. It is stored in a separate `transitcraft-optional-packs-v1` cache; experimental attempts use `mrtcraft-experimental-v1`, not the official save key. Removing the offline pack does not clear either set of attempts. Experimental URLs identify the pack/revision and endpoints, with no guesses or hints. No user-supplied JavaScript is executed, and the app has no arbitrary pack-import feature. The downloaded model and reference SVG are publicly inspectable and do not enforce an embargo on hidden station names.

@@ -30,3 +30,5 @@
 dialog .journey-stations{margin:14px 0 20px}dialog details>summary{min-height:44px;padding:12px 0;cursor:pointer}dialog .journey-station{max-width:100%}dialog .journey-change{line-height:1.5}
 
 .journey-transfer-link{display:inline-block;align-self:center;width:12px;height:4px;flex:0 0 12px;background:linear-gradient(to right,var(--transfer-first) 50%,var(--transfer-second) 50%);margin:0 -3px}.journey-unpaid-note{display:block;max-width:30ch;margin-top:6px;font-size:12px;line-height:1.5;color:var(--accent)}.transfer-popup-note{display:inline-block;margin-top:6px;font-size:12px;color:#53635c}
+
+.site-header nav{overflow-x:auto;max-width:100%;scrollbar-width:thin}.mode-button{flex-shrink:0}.experimental-nav{display:flex;align-items:center;gap:6px;padding:10px 12px;color:#d8c1ee;font-size:13px;white-space:nowrap;text-decoration:none;border-radius:8px;flex-shrink:0}.experimental-nav:hover{background:var(--card)}.experimental-nav>span{font-size:9px;border:1px solid #9272aa;border-radius:3px;padding:2px 4px}.light .experimental-nav{color:#684589}
