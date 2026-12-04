@@ -13,7 +13,7 @@ export function createGuessEngine(network={stations,edges,solve}) {
  function create(from,to,objective='stops',options={}) {
   if(!network.stations[from]||!network.stations[to]||!['stops','transfers','time'].includes(objective))throw Error('Invalid puzzle');
   if(!allowsStation(network.stations[from],options.excludeLRT)||!allowsStation(network.stations[to],options.excludeLRT))throw Error('Choose MRT stations when LRT is excluded.');
-  const g={from,to,objective,excludeLRT:!!options.excludeLRT,...(options.lines?.length||options.line?{lines:options.lines?.length?[...options.lines]:[options.line]}:{}),...(options.difficulty?{difficulty:options.difficulty}:{}),guesses:[],hints:0,hintStation:null,initials:[],status:'playing',reason:null};const opt=optimum(g);
+  const g={from,to,objective,excludeLRT:!!options.excludeLRT,...(options.lines?.length||options.line?{lines:options.lines?.length?[...options.lines]:[options.line]}:{}),...(options.difficulty?{difficulty:options.difficulty}:{}),...(options.randomized?{randomized:true}:{}),guesses:[],hints:0,hintStation:null,initials:[],status:'playing',reason:null};const opt=optimum(g);
   if(!opt)throw Error('Unreachable destination');g.budget=Math.max(0,opt.path.length-2)+4;
   if(opt.path.length<=2)g.status='won';return g;
  }
