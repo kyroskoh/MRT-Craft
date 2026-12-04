@@ -8,5 +8,6 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - run: npm run validate:map
       - run: npm test
       - run: node --check dist/app.js && node --check dist/map.js

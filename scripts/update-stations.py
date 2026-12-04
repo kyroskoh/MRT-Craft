@@ -2,7 +2,7 @@
 """Review official station openings and refresh map/location data without premature activation.
 See docs/STATION_MAINTENANCE.md. Does not commit, push or deploy.
 """
-import argparse,copy,datetime,hashlib,html,json,re,subprocess,tempfile,urllib.parse,urllib.request
+import argparse,copy,datetime,hashlib,html,json,re,subprocess,tempfile,urllib.parse,urllib.request,contextlib
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
 ALLOWED={'www.lta.gov.sg','lta.gov.sg','www.smrt.com.sg','smrt.com.sg','www.sbstransit.com.sg','sbstransit.com.sg'}
@@ -16,7 +16,24 @@ def official_text(url):
   raw=response.read(4_000_000).decode('utf-8','replace')
  return normalize(raw),hashlib.sha256(raw.encode()).hexdigest()
 def eligible(update,as_of,verified=False):
- return update.get('status')=='opened' and date(update['openingDate'])<=date(as_of) and verified
+ try:return update.get('status')=='opened' and date(update['openingDate'])<=date(as_of) and verified
+ except (ValueError,TypeError,KeyError):return False
+
+def map_review_ready(update,map_url,as_of):
+ review=update.get('mapReview') or {};url=urllib.parse.urlparse(review.get('officialMapUrl',''))
+ try:return review.get('status')=='confirmed' and url.scheme=='https' and url.hostname in {'www.lta.gov.sg','lta.gov.sg'} and review.get('officialMapUrl')==map_url and bool(review.get('revision')) and bool(re.fullmatch('[a-f0-9]{64}',review.get('sha256',''))) and date(review.get('reviewedOn',''))<=date(as_of)
+ except (ValueError,TypeError):return False
+
+@contextlib.contextmanager
+def atomic_outputs(root=ROOT):
+ paths=['data/network.json','dist/network-data.js','dist/lta-map-data.js','dist/geo-stations.js','dist/assets/official-lta-base.svg']
+ previous={root/p:(root/p).read_bytes() if (root/p).exists() else None for p in paths}
+ try:yield
+ except BaseException:
+  for path,content in previous.items():
+   if content is None:path.unlink(missing_ok=True)
+   else:path.parent.mkdir(parents=True,exist_ok=True);path.write_bytes(content)
+  raise
 
 def apply_update(network,update):
  for station in update['stations']:
@@ -50,32 +67,39 @@ def main():
  if args.offline and (args.apply or args.refresh_map or args.refresh_geodata):parser.error('--offline is read-only; activation/refresh requires source verification')
  catalog=json.loads(args.catalog.read_text());network=json.loads((ROOT/'data/network.json').read_text());report={'asOf':args.as_of,'networkVersion':network['version'],'checks':[]};approved=[]
  for update in catalog['announcements']:
-  verified=False;entry={'id':update['id'],'status':update['status'],'openingDate':update['openingDate'],'officialSource':update['announcementUrl']}
+  verified=False;entry={'id':update['id'],'status':update['status'],'openingDate':update.get('openingDate'),'officialSource':update.get('announcementUrl')}
   if not args.offline:
    try:
     announcement,sha=official_text(update['announcementUrl']);entry['announcementSha256']=sha;entry['announcementStationMentions']={s['name']:normalize(s['name']) in announcement for s in update['stations']}
     if update.get('status')=='opened' and update.get('confirmationUrl') and update.get('confirmationExcerpt'):
      body,sha=official_text(update['confirmationUrl']);excerpt=normalize(update['confirmationExcerpt']);verified=excerpt in body and bool(re.search(r'\b(opened|commenced|began|started)\b',excerpt)) and all(normalize(s['name']) in body for s in update['stations']);entry['confirmationSha256']=sha
    except Exception as error:entry['error']=str(error)
-  entry['eligible']=eligible(update,args.as_of,verified);entry['reason']='Confirmed public opening; effective date reached' if entry['eligible'] else 'Planned/announced, future-dated, offline, or missing verified opened-for-service confirmation'
+  entry['openingConfirmed']=eligible(update,args.as_of,verified);entry['mapDesignReviewed']=map_review_ready(update,catalog['officialMapUrl'],args.as_of);entry['eligible']=entry['openingConfirmed'] and entry['mapDesignReviewed'];entry['reason']='Public opening and official map redesign reviewed; effective date reached' if entry['eligible'] else 'Not activated: opening evidence/date or confirmed official map review is missing; future designs are subject to change'
   report['checks'].append(entry)
   if entry['eligible']:approved.append(update)
- if args.apply and approved:
-  proposed=copy.deepcopy(network)
-  for update in sorted(approved,key=lambda u:u['openingDate']):apply_update(proposed,update)
-  proposed['version']='SG-'+max(u['openingDate'] for u in approved)
-  if proposed!=network:
-   (ROOT/'data/network.json').write_text(json.dumps(proposed,indent=2)+'\n');subprocess.run(['node','scripts/build-network.mjs'],cwd=ROOT,check=True)
-  report['appliedNetworkVersion']=proposed['version']
- if args.refresh_geodata or args.refresh_map:
-  with tempfile.TemporaryDirectory(prefix='mrt-craft-data-') as tmp:
-   temp=Path(tmp)
-   if args.refresh_geodata:
-    download_dataset(catalog['geodata']['footprints'],temp/'footprints.geojson');download_dataset(catalog['geodata']['exits'],temp/'exits.geojson');subprocess.run(['python',str(ROOT/'scripts/import_geo_stations.py'),str(temp/'footprints.geojson'),str(temp/'exits.geojson')],cwd=ROOT,check=True)
-   if args.refresh_map:
-    url=catalog['officialMapUrl']
-    if urllib.parse.urlparse(url).hostname not in {'www.lta.gov.sg','lta.gov.sg'}:raise ValueError('Vector PDF must come from LTA')
-    (temp/'map.pdf').write_bytes(urllib.request.urlopen(url,timeout=60).read());subprocess.run(['python',str(ROOT/'scripts/import_lta_map.py'),str(temp/'map.pdf')],cwd=ROOT,check=True)
+ with atomic_outputs():
+  if args.apply and approved and len({u['mapReview']['sha256'] for u in approved})!=1:raise ValueError('All station updates must reference the same reviewed official map revision')
+  if args.apply and approved:
+   proposed=copy.deepcopy(network)
+   for update in sorted(approved,key=lambda u:u['openingDate']):apply_update(proposed,update)
+   proposed['version']='SG-'+max([network['version'].removeprefix('SG-')]+[u['openingDate'] for u in approved])
+   if proposed!=network:
+    if not(args.refresh_map and args.refresh_geodata):raise ValueError('Network changes require --refresh-map --refresh-geodata in the same transaction; incomplete map designs cannot activate')
+    (ROOT/'data/network.json').write_text(json.dumps(proposed,indent=2)+'\n');subprocess.run(['node','scripts/build-network.mjs'],cwd=ROOT,check=True)
+   report['appliedNetworkVersion']=proposed['version']
+  if args.refresh_geodata or args.refresh_map:
+   with tempfile.TemporaryDirectory(prefix='mrt-craft-data-') as tmp:
+    temp=Path(tmp)
+    if args.refresh_geodata:
+     download_dataset(catalog['geodata']['footprints'],temp/'footprints.geojson');download_dataset(catalog['geodata']['exits'],temp/'exits.geojson');subprocess.run(['python',str(ROOT/'scripts/import_geo_stations.py'),str(temp/'footprints.geojson'),str(temp/'exits.geojson')],cwd=ROOT,check=True)
+    if args.refresh_map:
+     url=catalog['officialMapUrl']
+     if urllib.parse.urlparse(url).scheme!='https' or urllib.parse.urlparse(url).hostname not in {'www.lta.gov.sg','lta.gov.sg'}:raise ValueError('Vector PDF must come from LTA')
+     (temp/'map.pdf').write_bytes(urllib.request.urlopen(url,timeout=60).read());subprocess.run(['python',str(ROOT/'scripts/import_lta_map.py'),str(temp/'map.pdf'),'--source-url',url,'--map-id',approved[-1]['mapReview']['revision'] if approved else 'SM-26-01-EN'],cwd=ROOT,check=True)
+  if args.apply and approved or args.refresh_map or args.refresh_geodata:
+   command=['node','scripts/validate-map.mjs']
+   if args.apply and approved:command+=['--expected-map-sha',approved[-1]['mapReview']['sha256']]
+   subprocess.run(command,cwd=ROOT,check=True)
  print(json.dumps(report,indent=2))
- if args.apply:print('No commit or deployment performed. Refresh map/geodata after network changes, preserve published daily records, run npm test, and review the diff.')
+ if args.apply:print('No commit or deployment performed. Network, map and location coverage were validated together. Preserve published daily records, run npm test and visually review the updated official map before publishing.')
 if __name__=='__main__':main()

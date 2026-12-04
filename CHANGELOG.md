@@ -1,8 +1,23 @@
 # Changelog
 
-All notable changes are documented here, following Keep a Changelog and Semantic Versioning. The app/package version is v2.2.1; no GitHub tagged release has been published. Deployment tracks `main`.
+All notable changes are documented here, following Keep a Changelog and Semantic Versioning. The app/package version is v2.3.0; no GitHub tagged release has been published. Deployment tracks `main`.
 
 ## [Unreleased]
+
+## [2.3.0] — 2026-12-04
+
+### Added
+- Subject-to-change notices and an explicit confirmed-map review gate for future station activation.
+- Official PDF checksum, dimensions and individual station-code anchors; whole-map coverage validation in CI.
+- Atomic network/map/geodata maintenance with rollback for unsupported or incomplete future designs.
+
+
+## [2.2.2] — 2026-12-04
+
+### Fixed
+- Separate code badges with a two-color connector at Newton, Tampines and Bukit Panjang, following the official out-of-paid-area transfer distinction.
+- Add tap-out/tap-in notes to station popups and affected line changes in planner and revealed route cards.
+
 
 ## [2.2.1] — 2026-12-04
 

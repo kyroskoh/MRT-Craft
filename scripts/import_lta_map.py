@@ -2,9 +2,11 @@
 Usage: python scripts/import_lta_map.py /path/to/official.pdf
 Requires PyMuPDF. Download URL and third-party notice are in DATA_SOURCES.md.
 """
-import fitz,json,re,math,heapq,subprocess,sys
+import fitz,json,re,math,heapq,subprocess,sys,hashlib,argparse
 from pathlib import Path
-pdf=fitz.open(sys.argv[1]);page=pdf[0];drawings=page.get_drawings();factor=.25
+parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('pdf');parser.add_argument('--source-url',default='https://www.lta.gov.sg/content/dam/ltagov/getting_around/public_transport/rail_network/pdf/SM_EN_(Ver210726)_CCL6.pdf');parser.add_argument('--map-id',default='SM-26-01-EN');args=parser.parse_args()
+pdf=fitz.open(args.pdf);page=pdf[0];drawings=page.get_drawings();factor=.25
+page_size=[round(page.rect.width*factor,3),round(page.rect.height*factor,3)]
 repo=Path(__file__).resolve().parents[1]
 network=json.loads(subprocess.check_output(['node','--input-type=module','-e',"import {stations,edges} from './dist/network.js';console.log(JSON.stringify({stations,edges}))"],cwd=repo,text=True))
 stations=network['stations'];edges=network['edges']
@@ -31,6 +33,8 @@ for block in page.get_text('rawdict')['blocks']:
 station_codes={i:[('CC33' if c=='CE2' else 'CC34' if c=='CE1' else c) for c in s['codes']] for i,s in stations.items()}
 coords={}
 for id,codes in station_codes.items():
+ missing_codes=[c for c in codes if c not in code_positions]
+ if missing_codes:raise RuntimeError(f'Official map design lacks active station codes: {id}, {missing_codes}. Review the latest LTA map/extractor before publishing.')
  points=[code_positions[c] for c in codes if c in code_positions]
  if not points:raise RuntimeError(f'No official vector station anchor: {id}, {codes}')
  coords[id]=[round(sum(p[k] for p in points)/len(points)*factor,3) for k in [0,1]]
@@ -54,7 +58,7 @@ for i in [0,1,3,22]:
  d=drawings[i];background+=f'<path d="{d_path(d)}" fill="{colour(d["fill"])}" fill-rule="{"evenodd" if d.get("even_odd") else "nonzero"}"/>'
 background+='</g>'
 (repo/'dist/assets').mkdir(exist_ok=True)
-(repo/'dist/assets/official-lta-base.svg').write_text('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1403.688 1404.083"><title>LTA system map SM-26-01-EN base geometry, adapted for station guessing</title><rect width="1404" height="1405" fill="white"/>'+background+'</svg>')
+(repo/'dist/assets/official-lta-base.svg').write_text(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {page_size[0]} {page_size[1]}"><title>LTA vector base geometry, adapted for station guessing</title><rect width="{page_size[0]}" height="{page_size[1]}" fill="white"/>'+background+'</svg>')
 # Sample each original Bezier densely, keeping all points in the correct PDF coordinate space.
 graphs={};paths=[]
 def node(p):return(round(p[0],2),round(p[1],2))
@@ -118,8 +122,8 @@ for a,es in edges.items():
    prev=kept[-1];nxt=pts[j+1];area=abs((p[0]-prev[0])*(nxt[1]-p[1])-(p[1]-prev[1])*(nxt[0]-p[0]));length=math.dist(prev,nxt)
    if length and area/length>.7:kept.append(p)
   kept.append(pts[-1]);segments[key]='M'+' L'.join(f'{x*factor:.2f},{y*factor:.2f}' for x,y in kept)
-if missing:print('Missing source curves:',missing)
-source={'url':'https://www.lta.gov.sg/content/dam/ltagov/getting_around/public_transport/rail_network/pdf/SM_EN_(Ver210726)_CCL6.pdf','map':'SM-26-01-EN','copyright':'© 2026 Land Transport Authority, Singapore','crs':'Simple image coordinates, NOT WGS84','factor':factor}
-result={'source':source,'bounds':[0,225,1403.688,915],'coords':coords,'segments':segments,'networkPaths':paths,'background':background}
+if missing:raise RuntimeError('Official map lacks active route curves; redesign/import review required: '+str(missing))
+source={'url':args.source_url,'map':args.map_id,'sha256':hashlib.sha256(Path(args.pdf).read_bytes()).hexdigest(),'copyright':'© 2026 Land Transport Authority, Singapore','crs':'Simple image coordinates, NOT WGS84','factor':factor}
+result={'source':source,'pageSize':page_size,'codeAnchors':{c:[round(x*factor,3),round(y*factor,3)] for c,(x,y) in code_positions.items()},'bounds':[0,225,1403.688,915],'coords':coords,'segments':segments,'networkPaths':paths,'background':background}
 (repo/'dist/lta-map-data.js').write_text('// Extracted vector geometry. LTA copyright; see THIRD_PARTY_NOTICES.md.\nexport const ltaMap='+json.dumps(result,separators=(',',':'))+';\n')
 print('Official map:',len(coords),'station anchors,',len(segments),'route segments,',len(paths),'native line paths')

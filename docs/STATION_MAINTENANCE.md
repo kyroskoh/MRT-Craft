@@ -23,8 +23,8 @@ The online command reads only official LTA/operator notices and reports their ha
 Edit the catalog entry to `status: opened`, add the official `confirmationUrl`, and copy a short exact `confirmationExcerpt` that explicitly says service opened/commenced. Check the announced station names, order, codes and actual opening date. Confirmations must match the fetched official page and mention all listed stations. If an opening is postponed, keep `announced` and update its date/source.
 
 ```sh
-python scripts/update-stations.py --as-of 2026-12-26 --apply
-python scripts/update-stations.py --refresh-map --refresh-geodata
+python scripts/update-stations.py --as-of 2026-12-26 --apply --refresh-map --refresh-geodata
+npm run validate:map
 npm test
 ```
 
@@ -41,3 +41,31 @@ The archive uses the active release's fixed network snapshot. Supporting differe
 The official vector map is a schematic, rendered by Leaflet with `CRS.Simple`. It is never assigned fake WGS84 coordinates. The optional Geographic view supplies genuine WGS84 station inputs to Leaflet's Web Mercator display. Geographic route lines are connection diagrams, not surveyed rail alignments. Attribution stays visible in both views.
 
 Daily availability is gated in the browser by 00:00:00 Asia/Singapore, independent of workflow execution. Puzzles are prepared/deployed ahead of time; the open app switches at the boundary and rechecks after device resume. Archive attempts remain accessible. Browser execution may be suspended while a device sleeps, and date selection depends on its clock.
+
+## Transfer-symbol audit
+
+When updating an official map, recheck SimplyGo and operator transfer guidance and `dist/transfers.js`. Keep out-of-paid-area connectors limited to verified station/service pairs, with guidance only for actual line changes. The 15-minute fare-transfer window must not become a walking-time estimate or an extra puzzle stop. See DATA_SOURCES.md for the current audit.
+
+## Confirmed LTA map redesigns and incomplete future designs
+
+Unannounced and unconfirmed station names, numbers, locations, line connections, interchange layouts and proposed map designs are **subject to change**. Keep them inactive and do not fabricate geometry or promise a final layout. The public opening date alone is insufficient.
+
+For each opened entry in `data/station-updates.json`, complete `mapReview` only after reviewing the latest public LTA map:
+
+```json
+{
+  "status": "confirmed",
+  "officialMapUrl": "https://www.lta.gov.sg/path/to/reviewed-map.pdf",
+  "revision": "official map revision identifier",
+  "sha256": "64 lowercase hexadecimal characters from the reviewed PDF",
+  "reviewedOn": "YYYY-MM-DD"
+}
+```
+
+Use the actual LTA URL and revision; the example is not a real map. Match `officialMapUrl` to the catalog's top-level source URL. Keep `status: pending` and null review fields until checked. If a new station has no public official map design, leave its map review pending even if other announcements exist.
+
+After recording confirmed opening evidence and reviewing the map, run the atomic `--apply --refresh-map --refresh-geodata` command above. It backs up active network JSON and generated network/vector/location/base-SVG outputs, rebuilds them, checks every station code, anchor, edge and WGS84 point, and verifies the imported PDF checksum against the reviewed source. Any import or coverage failure restores the prior outputs. Published daily records are not rewritten.
+
+A changed LTA design may require adapting `scripts/import_lta_map.py` (its current PDF text/shape extraction profile), map bounds, coastline selection, badge placement and transfer metadata. Changing the URL alone is not sufficient. Never substitute guessed coordinates or straight schematic rail segments when source geometry is absent. The importer rejects missing codes/curves, and `npm run validate:map` rejects incomplete generated data. Page dimensions are carried from the PDF into the Leaflet overlay rather than assumed constant.
+
+Visually compare the refreshed official and geographic views at phone and desktop widths before publication. Re-audit out-of-paid-area transfer symbols, line crossings, code ordering, label collisions and route highlighting. Review any intentional layout adaptations, run `npm test`, update the release/cache version and then publish. Scripts do not commit or deploy automatically.

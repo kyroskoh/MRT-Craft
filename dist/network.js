@@ -1,4 +1,4 @@
-import {networkData} from './network-data.js?v=2.2.1';
+import {networkData} from './network-data.js?v=2.3.0';
 export const version=networkData.version;
 export const lines=structuredClone(networkData.lines);
 export const stations={};export const edges={};

@@ -9,16 +9,52 @@
       "confirmationUrl": null,
       "confirmationExcerpt": null,
       "stations": [
-        {"name": "Bedok South", "line": "TE", "code": 30, "after": "Bayshore"},
-        {"name": "Sungei Bedok", "line": "TE", "code": 31, "after": "Bedok South"},
-        {"name": "Xilin", "line": "DT", "code": 36, "after": "Expo"},
-        {"name": "Sungei Bedok", "line": "DT", "code": 37, "after": "Xilin"}
-      ]
+        {
+          "name": "Bedok South",
+          "line": "TE",
+          "code": 30,
+          "after": "Bayshore"
+        },
+        {
+          "name": "Sungei Bedok",
+          "line": "TE",
+          "code": 31,
+          "after": "Bedok South"
+        },
+        {
+          "name": "Xilin",
+          "line": "DT",
+          "code": 36,
+          "after": "Expo"
+        },
+        {
+          "name": "Sungei Bedok",
+          "line": "DT",
+          "code": 37,
+          "after": "Xilin"
+        }
+      ],
+      "mapReview": {
+        "status": "pending",
+        "officialMapUrl": "https://www.lta.gov.sg/content/dam/ltagov/getting_around/public_transport/rail_network/pdf/SM_EN_(Ver210726)_CCL6.pdf",
+        "revision": null,
+        "sha256": null,
+        "reviewedOn": null
+      }
     }
   ],
   "geodata": {
     "footprints": "d_9a6bdc9d93bd041eb0cfbb6a8cb3248f",
     "exits": "d_b39d3a0871985372d7e1637193335da5"
   },
-  "officialMapUrl": "https://www.lta.gov.sg/content/dam/ltagov/getting_around/public_transport/rail_network/pdf/SM_EN_(Ver210726)_CCL6.pdf"
+  "officialMapUrl": "https://www.lta.gov.sg/content/dam/ltagov/getting_around/public_transport/rail_network/pdf/SM_EN_(Ver210726)_CCL6.pdf",
+  "designPolicy": {
+    "notice": "Unannounced, unconfirmed and future station/map designs are subject to change. Do not infer station names, codes, alignments, interchanges or opening dates.",
+    "activationRequirements": [
+      "Official public-opening confirmation and reached effective date",
+      "Reviewed public LTA map revision, URL, SHA-256 and review date",
+      "Complete official badge/geometry and WGS84 coverage",
+      "Visual review; adapt the map importer/layout if the official design changes"
+    ]
+  }
 }

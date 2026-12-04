@@ -36,3 +36,11 @@ Before a network update, check operator/LTA opening and closure notices, update 
 ## Vector and geographic data
 
 Official vector source: https://www.lta.gov.sg/content/dam/ltagov/getting_around/public_transport/rail_network/pdf/SM_EN_(Ver210726)_CCL6.pdf (SM-26-01-EN). Schematic anchors and source curves use CRS.Simple. Geographic points derive from URA footprint dataset d_9a6bdc9d93bd041eb0cfbb6a8cb3248f and LTA exits d_b39d3a0871985372d7e1637193335da5 on data.gov.sg. Footprint centroids / exit means represent stations, not surveyed platforms or track geometry. See docs/STATION_MAINTENANCE.md for reproduction.
+
+## Out-of-paid-area interchange audit — 4 December 2026
+
+SimplyGo https://www.simplygo.com.sg/transfer-fare-rules/ and SBS Transit https://www.sbstransit.com.sg/fares-and-concessions identify Newton (NSL/DTL), Tampines (EWL/DTL) and Bukit Panjang (BPLRT/DTL) as tap-out/tap-in interchange exceptions. These correspond to separated badges in the official LTA map. `dist/transfers.js` keeps the station/service pairs explicit; route guidance applies only to actual changes between those lines, in either direction. Other interchanges are not marked this way. The 15-minute fare-transfer limit is not used as a walking-time estimate. Stations remain single puzzle stations and existing transfer-time estimates are unchanged. This does not introduce optional walks between distinct stations.
+
+## Future-design provenance
+
+The vector import records the source URL, map revision, PDF SHA-256, page dimensions and per-code anchors. Future activation requires matching confirmed map-review metadata and complete geometry/location coverage. Announced or speculative layouts remain subject to change, and a new LTA design may require adapting the importer/cartographic layout after public confirmation. No speculative station geometry or additional walking routes are generated.

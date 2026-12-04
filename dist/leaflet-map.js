@@ -1,7 +1,8 @@
-import {stations,edges} from './network.js?v=2.2.1';
-import {gameMap,coords,stationAtIndex} from './map.js?v=2.2.1';
-import {ltaMap} from './lta-map-data.js?v=2.2.1';
-import {geographicStations} from './geo-stations.js?v=2.2.1';
+import {unpaidTransfers,unpaidTransferNote} from './transfers.js?v=2.3.0';
+import {stations,edges} from './network.js?v=2.3.0';
+import {gameMap,coords,stationAtIndex} from './map.js?v=2.3.0';
+import {ltaMap} from './lta-map-data.js?v=2.3.0';
+import {geographicStations} from './geo-stations.js?v=2.3.0';
 const L=window.L;
 const escapeText=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 // Web Mercator is only used for the geographic view. Its inputs remain WGS84 lon/lat.
@@ -16,7 +17,7 @@ export class PuzzleMap {
  create(){
   this.host.replaceChildren();this.map=L.map(this.host,{crs:this.mode==='official'?L.CRS.Simple:L.CRS.EPSG3857,minZoom:this.mode==='official'?-5:10,maxZoom:this.mode==='official'?4:19,zoomControl:false,zoomSnap:.25,zoomDelta:.5,dragging:true,touchZoom:true,scrollWheelZoom:true,doubleClickZoom:true,boxZoom:true,keyboard:true,inertia:true,attributionControl:true});
   this.map.attributionControl.setPrefix('<a href="https://leafletjs.com" target="_blank" rel="noreferrer">Leaflet</a>');L.control.zoom({position:'topright'}).addTo(this.map);
-  const world=this.mode==='official'?[0,0,1403.688,1404.083]:geoWorld;this.world=world;this.positions=this.mode==='official'?coords:geoPositions;
+  const world=this.mode==='official'?[0,0,...ltaMap.pageSize]:geoWorld;this.world=world;this.positions=this.mode==='official'?coords:geoPositions;
   this.overlayBounds=L.latLngBounds(this.worldToLatLng([world[0],world[1]+world[3]]),this.worldToLatLng([world[0]+world[2],world[1]]));
   if(this.mode==='official'){L.imageOverlay('./assets/official-lta-base.svg',this.overlayBounds,{interactive:false,attribution:'Base © 2026 LTA · adapted for puzzle'}).addTo(this.map);}
   else{L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">OpenStreetMap</a> · points: URA / LTA'}).addTo(this.map);}
@@ -36,7 +37,7 @@ export class PuzzleMap {
   if(!this.data||!this.map._loaded)return;const bounds=this.map.getBounds(),nw=this.latLngToWorld(bounds.getNorthWest()),se=this.latLngToWorld(bounds.getSouthEast()),layoutBounds=[nw[0],nw[1],se[0]-nw[0],se[1]-nw[1]],size=this.map.getSize(),unit=layoutBounds[2]/Math.max(1,size.x);
   const markup=gameMap({...this.data,bounds:this.world,layoutBounds,positions:this.positions,renderUnit:unit,includeBackground:false,canvasWidth:size.x,canvasHeight:size.y});const svg=new DOMParser().parseFromString(markup,'image/svg+xml').documentElement;
   if(this.overlay)this.map.removeLayer(this.overlay);this.overlay=L.svgOverlay(svg,this.overlayBounds,{interactive:true}).addTo(this.map);
-  svg.querySelectorAll('[data-known-index]').forEach(el=>{const select=e=>{if(this.map.dragging.moved())return;L.DomEvent.stopPropagation(e);const id=stationAtIndex(el.dataset.knownIndex);this.onKnown(id);const pos=this.positions[id];L.popup({autoPan:false}).setLatLng(this.worldToLatLng(pos)).setContent(`<strong>${escapeText(stations[id].name)}</strong><br>${escapeText(stations[id].codes.join(' / '))}`).openOn(this.map);};L.DomEvent.on(el,'click',select);el.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();select(e);}};});
+  svg.querySelectorAll('[data-known-index]').forEach(el=>{const select=e=>{if(this.map.dragging.moved())return;L.DomEvent.stopPropagation(e);const id=stationAtIndex(el.dataset.knownIndex);this.onKnown(id);const pos=this.positions[id];L.popup({autoPan:false}).setLatLng(this.worldToLatLng(pos)).setContent(`<strong>${escapeText(stations[id].name)}</strong><br>${escapeText(stations[id].codes.join(' / '))}${unpaidTransfers[id]?'<br><span class="transfer-popup-note">'+unpaidTransferNote+'</span>':''}`).openOn(this.map);};L.DomEvent.on(el,'click',select);el.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();select(e);}};});
   svg.querySelectorAll('[data-hidden-index]').forEach(el=>{const reveal=e=>{if(this.map.dragging.moved())return;L.DomEvent.stopPropagation(e);this.onInitials(stationAtIndex(el.dataset.hiddenIndex));};L.DomEvent.on(el,'click',reveal);el.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();reveal(e);}};});
   this.onLabelCount(Number(svg.querySelector('[data-deferred-labels]')?.dataset.deferredLabels??0));
  }

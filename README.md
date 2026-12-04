@@ -7,7 +7,7 @@
 [![Play MRT Craft](https://img.shields.io/badge/Play-MRT_Craft-98c379)](https://kyroskoh.github.io/MRT-Craft/)
 [![Code license: MIT](https://img.shields.io/badge/Code_license-MIT-blue)](LICENSE)
 
-**Status:** Playable · **Release:** v2.2.1 · **Author:** [Kyros Koh](https://github.com/kyroskoh) · **Repository:** [kyroskoh/MRT-Craft](https://github.com/kyroskoh/MRT-Craft) · **Changelog:** [CHANGELOG.md](CHANGELOG.md)
+**Status:** Playable · **Release:** v2.3.0 · **Author:** [Kyros Koh](https://github.com/kyroskoh) · **Repository:** [kyroskoh/MRT-Craft](https://github.com/kyroskoh/MRT-Craft) · **Changelog:** [CHANGELOG.md](CHANGELOG.md)
 
 Find the missing connections. A search-based Singapore MRT/LRT map guessing game by Kyros Koh.
 
@@ -75,7 +75,7 @@ Open http://localhost:8000. Static paths also work under the GitHub Pages projec
 
 No dependencies or build step. Serve `dist` over HTTP, e.g. `python3 -m http.server 8080 --directory dist`. Run `npm test` with Node 22+. GitHub Actions runs tests and can deploy `dist` through Pages.
 
-The 47 automated tests cover routing, non-adjacent guesses, reverse-order completion, alternative optimal routes, no automatic filling, duplicate/endpoint handling, attempt exhaustion, winning on the last guess, hint sequencing, saved-state replay and hidden-name map rendering. Desktop and 390px iframe layout/search were checked in a browser.
+The 54 automated tests cover routing, non-adjacent guesses, reverse-order completion, alternative optimal routes, no automatic filling, duplicate/endpoint handling, attempt exhaustion, winning on the last guess, hint sequencing, saved-state replay and hidden-name map rendering. Desktop and 390px iframe layout/search were checked in a browser.
 
 ## Accuracy and limits
 
@@ -141,3 +141,9 @@ Made with ❤️ by [Kyros Koh](https://github.com/kyroskoh)
 Hints and Reveal route sit below station search. Revealing an answer requires explicit confirmation, with Keep playing focused first. Custom puzzle opens the endpoint picker and provides visible Edit stations, Copy puzzle link and a selectable URL beside its endpoints. Shared URLs contain only the station pair and objective; guesses and hints stay private to the browser.
 
 Complete-route reveals use the planner’s shared colored station-code/name cards and transfer notes for wins, give-ups and exhausted attempts, including restored progress. Completed maps highlight the actual solution and grey other track segments.
+
+Newton, Tampines and Bukit Panjang use separated badge connectors for their out-of-paid-area transfers. Journey cards show the 15-minute tap-out/tap-in rule only when actually changing the affected lines. Source: [SimplyGo transfer rules](https://www.simplygo.com.sg/transfer-fare-rules/).
+
+## Future map designs
+
+Unannounced, unconfirmed and future station names, codes, alignments, connections and map layouts are **subject to change**. They are not invented or activated by date alone. Reviewed public LTA map revisions and verified public opening evidence are required before adding stations. Unsupported new layouts may require updating the vector importer and redesigning the displayed map to match LTA. Network/map/location updates are validated together and rolled back on failure. Run `npm run validate:map`; see the maintenance guide for review fields and atomic update commands.
