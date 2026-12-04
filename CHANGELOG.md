@@ -1,8 +1,18 @@
 # Changelog
 
-All notable changes are documented here, following Keep a Changelog and Semantic Versioning. The app/package version is v2.14.0; no GitHub tagged release has been published. Deployment tracks `main`.
+All notable changes are documented here, following Keep a Changelog and Semantic Versioning. The app/package version is v2.15.0; no GitHub tagged release has been published. Deployment tracks `main`.
 
 ## [Unreleased]
+
+## [2.15.0] — 2026-12-04
+
+### Changed
+- Line run now shows the whole route from the start: every station node and the line(s) between the endpoints are drawn. Most stations are named (without codes); the difficulty picks how many are left blank as "?" nodes to guess (Easy 1–3, Medium 4–6, Hard 7–10, Expert 10–15), chosen at random along a route that is a few stations longer. Guessing a named station costs nothing; the round is won when every blank is named.
+- A route strip under the map lists the stops in order (names, "?" for blanks, the endpoints with their codes), so every named station stays readable on a phone even when map labels are crowded. Map labels in Line run may also sit left, above or below a station.
+- Share links include the blank stations (`guess=…`) so a shared puzzle opens with the same blanks.
+
+### Fixed
+- Line run maps could render empty in the live map because a blank-node attribute was not valid XML.
 
 ## [2.14.0] — 2026-12-04
 

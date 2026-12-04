@@ -1,5 +1,5 @@
 import {allowsStation} from './transit-filter.js';
-import {stations,edges,solve,family} from './network.js?v=2.14.0';
+import {stations,edges,solve,family} from './network.js?v=2.15.0';
 
 // Core rules have no dependency on the DOM or storage. Inject tiny graphs in tests.
 export function createGuessEngine(network={stations,edges,solve}) {
@@ -13,11 +13,12 @@ export function createGuessEngine(network={stations,edges,solve}) {
  function create(from,to,objective='stops',options={}) {
   if(!network.stations[from]||!network.stations[to]||!['stops','transfers','time'].includes(objective))throw Error('Invalid puzzle');
   if(!allowsStation(network.stations[from],options.excludeLRT)||!allowsStation(network.stations[to],options.excludeLRT))throw Error('Choose MRT stations when LRT is excluded.');
-  const g={from,to,objective,excludeLRT:!!options.excludeLRT,...(options.lines?.length||options.line?{lines:options.lines?.length?[...options.lines]:[options.line]}:{}),...(options.difficulty?{difficulty:options.difficulty}:{}),guesses:[],hints:0,hintStation:null,initials:[],status:'playing',reason:null};const opt=optimum(g);
-  if(!opt)throw Error('Unreachable destination');g.budget=Math.max(0,opt.path.length-2)+4;
+  const g={from,to,objective,excludeLRT:!!options.excludeLRT,...(options.lines?.length||options.line?{lines:options.lines?.length?[...options.lines]:[options.line]}:{}),...(options.difficulty?{difficulty:options.difficulty}:{}),...(options.given?.length?{given:[...options.given]}:{}),guesses:[],hints:0,hintStation:null,initials:[],status:'playing',reason:null};const opt=optimum(g);
+  if(!opt)throw Error('Unreachable destination');g.budget=Math.max(0,opt.path.length-2-(g.given?.length??0))+4;
   if(opt.path.length<=2)g.status='won';return g;
  }
- function revealed(g){return new Set([g.from,g.to,...g.guesses.map(x=>x.id)]);}
+ // Line-run puzzles may show some route stations up front (g.given); only the rest are guessed.
+ function revealed(g){return new Set([g.from,g.to,...(g.given??[]),...g.guesses.map(x=>x.id)]);}
  function connectedRoute(g){return solution(g,null,{allowed:revealed(g)});}
  function isOptimal(g,route){return sameScore(route,optimum(g),g.objective);}
  function guess(g,id) {
@@ -25,6 +26,7 @@ export function createGuessEngine(network={stations,edges,solve}) {
   if(!allowsStation(network.stations[id],g.excludeLRT))return {accepted:false,reason:'unknown'};
   if(id===g.from||id===g.to)return {accepted:false,reason:'endpoint'};
   if(g.guesses.some(x=>x.id===id))return {accepted:false,reason:'duplicate'};
+  if(g.given?.includes(id))return {accepted:false,reason:'given'};
   const via=solution(g,id),onRoute=isOptimal(g,via);let status;
   if(onRoute){const prefixAllowed=revealed(g);prefixAllowed.add(id);status=isOptimal(g,solution(g,id,{beforeViaAllowed:prefixAllowed}))?'perfect':'good';}
   else {
@@ -41,7 +43,7 @@ export function createGuessEngine(network={stations,edges,solve}) {
  function nextMissing(g){const opt=optimum(g),known=revealed(g);return opt.path.slice(1,-1).find(id=>!known.has(id))??null;}
  function hint(g){if(g.status!=='playing'||g.hints>=3)return false;g.hints++;if(g.hints===1)g.hintStation=nextMissing(g);return true;}
  function giveUp(g){if(g.status!=='playing')return false;g.status='lost';g.reason='gave-up';return true;}
- function result(g){const route=g.status==='won'?connectedRoute(g):optimum(g);const minimum=Math.max(0,optimum(g).path.length-2);return {route,minimum,extra:Math.max(0,g.guesses.length-minimum),wrong:wrongAttempts(g),correct:g.guesses.length-wrongAttempts(g),perfect:g.status==='won'&&g.hints===0&&g.guesses.every(x=>x.status==='perfect'),feedback:g.guesses.map(x=>({perfect:'✅',good:'🟩',near:'🟧',off:'🟥'})[x.status]).join('')};}
+ function result(g){const route=g.status==='won'?connectedRoute(g):optimum(g);const minimum=Math.max(0,optimum(g).path.length-2-(g.given?.length??0));return {route,minimum,extra:Math.max(0,g.guesses.length-minimum),wrong:wrongAttempts(g),correct:g.guesses.length-wrongAttempts(g),perfect:g.status==='won'&&g.hints===0&&g.guesses.every(x=>x.status==='perfect'),feedback:g.guesses.map(x=>({perfect:'✅',good:'🟩',near:'🟧',off:'🟥'})[x.status]).join('')};}
  return {create,guess,hint,giveUp,optimum,revealed,connectedRoute,isOptimal,nextMissing,result};
 }
 // Nearby detour and off course guesses are kept on the board and use an attempt; they are tallied as wrong attempts.

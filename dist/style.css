@@ -89,3 +89,9 @@ dialog .journey-stations{margin:14px 0 20px}dialog details>summary{min-height:44
 .endpoint h2,.guess-row strong,.suggestion-option>span:first-child,.journey-station,.reveal-journey,.exp-history li,.exp-suggestion>span:first-child{font-family:var(--station-font);font-weight:600}
 .line-difficulty-choice{display:block;margin:16px 0;font-size:13px;color:var(--muted)}.line-difficulty-choice select{display:block;width:100%;margin-top:6px;min-height:44px;padding:10px;background:var(--panel);color:var(--text);border:1px solid var(--border);border-radius:8px;font:inherit;font-size:15px}
 .lrt-choice.hidden,.line-difficulty-choice.hidden{display:none!important}
+
+.line-route{list-style:none;margin:4px 0 14px;padding:0;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.line-route-stop{display:flex;flex-direction:column;justify-content:center;min-height:32px;padding:5px 10px;border:1px solid var(--border);border-left:3px solid var(--line);border-radius:6px;background:var(--panel);font-family:var(--station-font);font-weight:600;font-size:14px}
+.line-route-stop small{font-family:'DM Sans',sans-serif;font-weight:500;font-size:10px;color:var(--muted)}
+.line-route-stop.blank{border-style:dashed;border-left-style:solid;color:var(--line);min-width:38px;align-items:center}
+.line-route-stop.guessed{background:var(--accent-bg)}
