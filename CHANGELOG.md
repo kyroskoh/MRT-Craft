@@ -1,8 +1,14 @@
 # Changelog
 
-All notable changes are documented here, following Keep a Changelog and Semantic Versioning. The app/package version is v2.15.4; no GitHub tagged release has been published. Deployment tracks `main`.
+All notable changes are documented here, following Keep a Changelog and Semantic Versioning. The app/package version is v2.15.5; no GitHub tagged release has been published. Deployment tracks `main`.
 
 ## [Unreleased]
+
+## [2.15.5] — 2026-12-04
+
+### Fixed
+- Station name placement avoids visible tracks with screen-scaled clearance in official/geographic and experimental maps, including completed routes. Labels can move above/below tracks or defer when crowded.
+- Service-worker activation no longer forces open pages to navigate, avoiding update-triggered reload indicators and interruptions. New assets apply on the next normal page load.
 
 ## [2.15.4] — 2026-12-04
 

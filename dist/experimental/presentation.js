@@ -1,3 +1,4 @@
+import {touchesTrack} from '../label-clearance.js';
 import {stationCodes} from '../transit-filter.js';
 import {separatesBadges,unpaidTransfer,unpaidTransferNote} from '../transfers.js';
 import {ltaMap} from '../lta-map-data.js';
@@ -26,7 +27,7 @@ export function lineBadgeLabel(id){return id==='CGL'?'EWL':id==='BPLRT'?'BPLRT':
 export function coordinateDetails(station){const estimated=station.coordinateStatus==='estimated'||station.tier!=='existing';return `WGS84 (EPSG:4326) · latitude ${Number(station.lat).toFixed(estimated?3:5)}, longitude ${Number(station.lon).toFixed(estimated?3:5)} · ${estimated?'Estimated model location, not officially confirmed; subject to change':'Representative station point'}`;}
 
 const overlap=(a,b)=>a[0]<b[0]+b[2]&&a[0]+a[2]>b[0]&&a[1]<b[1]+b[3]&&a[1]+a[3]>b[1];
-export function layoutScenarioLabels({stations,positions,ports,known,hintIds,from,to,unit,view}){
+export function layoutScenarioLabels({stations,positions,ports,known,hintIds,from,to,unit,view,trackSegments=[]}){
  const rows=stations.map(s=>{const endpoint=s.id===from?'START':s.id===to?'END':null,shown=known.has(s.id),hint=hintIds.has(s.id),p=positions[s.id],badges=ports[s.id].map(port=>{const w=(port.codes.join('/').length*6.2+7)*unit;return[port.point[0]-w/2,port.point[1]-8*unit,w,16*unit];});return{s,endpoint,shown,hint,p,badges,compact:false};});
  for(const r of rows)for(const q of rows)for(let i=0;i<r.badges.length;i++)for(let j=0;j<q.badges.length;j++)if((r!==q||i!==j)&&overlap(r.badges[i],q.badges[j]))r.compact=true;
  const occupied=[];for(const r of rows){r.badgeBoxes=ports[r.s.id].map((p,i)=>r.shown&&!r.compact?r.badges[i]:[p.point[0]-4*unit,p.point[1]-4*unit,8*unit,8*unit]);occupied.push(...r.badgeBoxes);}
@@ -35,7 +36,7 @@ export function layoutScenarioLabels({stations,positions,ports,known,hintIds,fro
  for(const r of ordered){if(!r.shown&&!r.hint)continue;const raw=r.shown?r.s.name:r.s.name.split(/[\s-]+/).map(w=>w[0]).join(''),words=raw.split(' '),textLines=[];for(const word of words){if(textLines.length&&textLines.at(-1).length+word.length+1<=19)textLines[textLines.length-1]+=' '+word;else if(word.length>19){for(let i=0;i<word.length;i+=19)textLines.push(word.slice(i,i+19));}else textLines.push(word);}const textWidth=Math.max(...textLines.map(s=>s.length))*7.4*unit+4*unit,codeWidth=r.shown&&r.compact?(r.s.codes.join(' / ').length*6.2+6)*unit:0,width=Math.max(textWidth,codeWidth,r.endpoint?44*unit:0),height=(textLines.length*14+(codeWidth?13:0)+(r.endpoint?14:0)+4)*unit;
  const left=Math.min(...r.badgeBoxes.map(b=>b[0])),right=Math.max(...r.badgeBoxes.map(b=>b[0]+b[2])),top=Math.min(...r.badgeBoxes.map(b=>b[1])),bottom=Math.max(...r.badgeBoxes.map(b=>b[1]+b[3])),cx=r.p[0],cy=r.p[1];const candidates=[];
  for(let ring=0;ring<5;ring++){const gap=(6+ring*16)*unit;candidates.push([right+gap,cy-height/2,width,height],[left-gap-width,cy-height/2,width,height],[cx-width/2,top-gap-height,width,height],[cx-width/2,bottom+gap,width,height],[right+gap,top-height-gap,width,height],[left-width-gap,top-height-gap,width,height],[right+gap,bottom+gap,width,height],[left-width-gap,bottom+gap,width,height]);}
- const box=candidates.find(b=>inside(b)&&!occupied.some(o=>overlap(b,o)));r.textLines=textLines;r.labelBox=box??null;r.codeRow=!!codeWidth;if(box){occupied.push(box);let y=box[1];if(r.endpoint){r.endpointBox=[box[0],y,width,13*unit];y+=14*unit;}if(codeWidth){r.codeBox=[box[0],y,width,12*unit];y+=13*unit;}r.nameBox=[box[0],y,width,textLines.length*14*unit];}
+ const box=candidates.find(b=>inside(b)&&!touchesTrack(b,trackSegments,5*unit)&&!occupied.some(o=>overlap(b,o)));r.textLines=textLines;r.labelBox=box??null;r.codeRow=!!codeWidth;if(box){occupied.push(box);let y=box[1];if(r.endpoint){r.endpointBox=[box[0],y,width,13*unit];y+=14*unit;}if(codeWidth){r.codeBox=[box[0],y,width,12*unit];y+=13*unit;}r.nameBox=[box[0],y,width,textLines.length*14*unit];}
  }return rows;
 }
 
