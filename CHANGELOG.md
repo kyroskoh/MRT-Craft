@@ -7,8 +7,8 @@ All notable changes are documented here, following Keep a Changelog and Semantic
 ## [2.15.0] — 2026-12-04
 
 ### Changed
-- Line run now shows the whole route from the start: every station node and the line(s) between the endpoints are drawn. Most stations are named (without codes); the difficulty picks how many are left blank as "?" nodes to guess (Easy 1–3, Medium 4–6, Hard 7–10, Expert 10–15), chosen at random along a route that is a few stations longer. Guessing a named station costs nothing; the round is won when every blank is named.
-- A route strip under the map lists the stops in order (names, "?" for blanks, the endpoints with their codes), so every named station stays readable on a phone even when map labels are crowded. Map labels in Line run may also sit left, above or below a station.
+- Line run now shows the whole route from the start: every station node and the line(s) between the endpoints are drawn, but only Start and End are named. The difficulty picks how many stops are "?" stations to guess (Easy 1–3, Medium 4–6, Hard 7–10, Expert 10–15), chosen at random along a route that is a few stations longer; the other stops are plain unnamed nodes. Guessing one of those unnamed stops costs nothing and does not reveal it; the round is won when every "?" station is named.
+- A route strip under the map lists the stops in order (Start and End with their codes, "?" for stations to guess, "·" for other stops, and names as you find them), so the route stays readable on a phone even when map labels are crowded. Map labels in Line run may also sit left, above or below a station.
 - Share links include the blank stations (`guess=…`) so a shared puzzle opens with the same blanks.
 
 ### Fixed
