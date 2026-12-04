@@ -1,8 +1,14 @@
 # Changelog
 
-All notable changes are documented here, following Keep a Changelog and Semantic Versioning. The app/package version is v2.12.0; no GitHub tagged release has been published. Deployment tracks `main`.
+All notable changes are documented here, following Keep a Changelog and Semantic Versioning. The app/package version is v2.13.0; no GitHub tagged release has been published. Deployment tracks `main`.
 
 ## [Unreleased]
+
+## [2.13.0] — 2026-12-04
+
+### Changed
+- Station names on the map, code badges, journey lists, endpoints, guess history and suggestions use a station typeface stack: LTA Identity (LTA's proprietary typeface, used only if installed), then the self-hosted open humanist Source Sans 3, then Frutiger/Myriad/Arial. Experimental map labels and the exported scenario SVG use the same stack. The fonts are cached for offline play.
+- Speech auto-guess tolerates Singapore English and recogniser mis-transcriptions of Malay, Hokkien and Tamil names ("tower pie oh" → Toa Payoh, "passer rees" → Pasir Ris, "hoe gang" → Hougang), using a sound-alike key (non-rhotic r, ch/j/tj, ng/n, dh/th/gh, merged vowels, silent final e) plus a spelling check. It only auto-guesses when one station is clearly closest; otherwise the field is filled for you to choose. Singlish particles (lah, leh, lor…) are ignored, and browsers that support phrase hints are given the station names.
 
 ## [2.12.0] — 2026-12-04
 
