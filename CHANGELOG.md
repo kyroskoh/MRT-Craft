@@ -4,6 +4,9 @@ All notable changes are documented here, following Keep a Changelog and Semantic
 
 ## [Unreleased]
 
+### Added
+- Screenshots of the main screens in `docs/screenshots/` (desktop and phone), shown in the README and the experimental-network guide, with `scripts/capture-screenshots.cjs` to regenerate them from `dist/`.
+
 ## [2.15.1] — 2026-12-04
 
 ### Fixed

@@ -13,6 +13,8 @@ A separate what-if game, not an update to the official active network. The **Fut
 
 Line styles distinguish existing/planned scenario edges, studied/guessed layouts and fully speculative links. Search/route cards identify station tiers. Existing positions and curves match the LTA vector map; future positions and schematic overlays are approximate and do not claim real track alignments. Future movements assume 2.5 minutes, initial wait 3 minutes and service changes 7 minutes; existing context uses the existing game timing model. Branches, infills and service families are simplified. No live fares, operations or future travel advice is supplied.
 
+![Experimental future-network page with a random puzzle loaded](screenshots/experimental-desktop.png)
+
 ## Provenance and adaptations
 
 - Source model: https://github.com/alvations/future-mrt-stations
