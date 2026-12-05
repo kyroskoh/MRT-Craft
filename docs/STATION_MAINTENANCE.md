@@ -69,3 +69,7 @@ After recording confirmed opening evidence and reviewing the map, run the atomic
 A changed LTA design may require adapting `scripts/import_lta_map.py` (its current PDF text/shape extraction profile), map bounds, coastline selection, badge placement and transfer metadata. Changing the URL alone is not sufficient. Never substitute guessed coordinates or straight schematic rail segments when source geometry is absent. The importer rejects missing codes/curves, and `npm run validate:map` rejects incomplete generated data. Page dimensions are carried from the PDF into the Leaflet overlay rather than assumed constant.
 
 Visually compare the refreshed official and geographic views at phone and desktop widths before publication. Re-audit out-of-paid-area transfer symbols, line crossings, code ordering, label collisions and route highlighting. Review any intentional layout adaptations, run `npm test`, update the release/cache version and then publish. Scripts do not commit or deploy automatically.
+
+### Official station-name layout
+
+After a reviewed PDF/map import, run `python scripts/import-lta-labels.py /path/to/official.pdf` with the same PDF used for tracks. This regenerates `dist/lta-labels.js` and fails if any active name cannot be matched near its station. Run `npm test` to verify complete name coverage and close-zoom placement. Commit the label data with the corresponding map revision; do not reuse label positions from another map design.

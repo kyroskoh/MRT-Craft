@@ -1,10 +1,11 @@
+import {ltaLabels} from './lta-labels.js';
 import {roundedTrack} from './rounded-track.js';
 import {pathSegments,touchesTrack} from './label-clearance.js';
 import {isLRTLine,allowsStation,stationCodes} from './transit-filter.js';
-import {separatesBadges,unpaidTransfers,unpaidTransferNote} from './transfers.js?v=2.16.1';
-import {feedback,initials,hidesStationCode,puzzleCodes,puzzleLines} from './puzzle.js?v=2.16.1';
-import {stations,lines,idOf,edges,family} from './network.js?v=2.16.1';
-import {ltaMap} from './lta-map-data.js?v=2.16.1';
+import {separatesBadges,unpaidTransfers,unpaidTransferNote} from './transfers.js?v=2.16.2';
+import {feedback,initials,hidesStationCode,puzzleCodes,puzzleLines} from './puzzle.js?v=2.16.2';
+import {stations,lines,idOf,edges,family} from './network.js?v=2.16.2';
+import {ltaMap} from './lta-map-data.js?v=2.16.2';
 export const coords=ltaMap.coords;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const stationIds=Object.keys(stations);
@@ -22,7 +23,7 @@ export function rectanglesOverlap(a,b,padding=0){return a[0]<b[0]+b[2]+padding&&
 function textWidth(text,font){return[...text].reduce((w,c)=>w+(/[MW@]/.test(c)?.97:/[A-Z]/.test(c)?.78:/[mw]/.test(c)?.86:/[ilI.,' ]/.test(c)?.34:.65)*font,0);}
 export function layoutStations(ids,{from,to,selected=null,hintIds=new Set(),unit=1,view,positions=coords,emphasisIds=new Set(),excludeLRT=false,codesOf=id=>stationCodes(stations[id],excludeLRT),obstacles=[],trackSegments=[],labelPlacements=null,sourceBadges=false,flexibleLabels=false}){
  const font=12*unit,badgeHeight=13*unit,gap=4*unit,padding=2*unit;
- const records=ids.map(id=>{const s={...stations[id],codes:codesOf(id)},[x,y]=positions[id],hintOnly=hintIds.has(id),endpoint=id===from?'START':id===to?'END':'',textLines=hintOnly?[initials(s.name)]:nameLines(s.name),codeWidths=s.codes.map(c=>(c.length*4.1+6)*unit),codeGaps=s.codes.map((c,i)=>separatesBadges(id,c,s.codes[i+1])?10*unit:0),barWidth=hintOnly?18*unit:codeWidths.reduce((a,b)=>a+b,0)+codeGaps.reduce((a,b)=>a+b,0),priority=(endpoint?1000:0)+(id===selected?500:0)+(hintOnly?200:0)+(emphasisIds.has(id)?300:0)+(s.lines.length>1?100:0);
+ const records=ids.map(id=>{const s={...stations[id],codes:codesOf(id)},[x,y]=positions[id],hintOnly=hintIds.has(id),endpoint=id===from?'START':id===to?'END':'',textLines=hintOnly?[initials(s.name)]:sourceBadges&&ltaLabels[id]?ltaLabels[id].lines:nameLines(s.name),codeWidths=s.codes.map(c=>(c.length*4.1+6)*unit),codeGaps=s.codes.map((c,i)=>separatesBadges(id,c,s.codes[i+1])?10*unit:0),barWidth=hintOnly?18*unit:codeWidths.reduce((a,b)=>a+b,0)+codeGaps.reduce((a,b)=>a+b,0),priority=(endpoint?1000:0)+(id===selected?500:0)+(hintOnly?200:0)+(emphasisIds.has(id)?300:0)+(s.lines.length>1?100:0);
  return{id,x,y,codeLabels:s.codes,hintOnly,endpoint,textLines,codeWidths,codeGaps,barWidth,priority,badgeBox:[x-barWidth/2,y-badgeHeight/2,barWidth,badgeHeight],nameBox:null,compact:false,inView:x>=view[0]&&x<=view[0]+view[2]&&y>=view[1]&&y<=view[1]+view[3]};}).sort((a,b)=>b.priority-a.priority||a.y-b.y||a.x-b.x||a.id.localeCompare(b.id));
  if(sourceBadges)for(const r of records){if(r.hintOnly)continue;r.codePoints=r.codeLabels.map(c=>ltaMap.codeAnchors[c]??[r.x,r.y]);const boxes=r.codePoints.map((p,i)=>[p[0]-r.codeWidths[i]/2,p[1]-badgeHeight/2,r.codeWidths[i],badgeHeight]);const left=Math.min(...boxes.map(b=>b[0])),top=Math.min(...boxes.map(b=>b[1])),right=Math.max(...boxes.map(b=>b[0]+b[2])),bottom=Math.max(...boxes.map(b=>b[1]+b[3]));r.badgeBox=[left,top,right-left,bottom-top];r.internalCollision=boxes.some((b,i)=>boxes.some((c,j)=>i!==j&&rectanglesOverlap(b,c)));}
  const anchors=records.map(r=>({id:r.id,box:[r.x-2.5*unit,r.y-2.5*unit,5*unit,5*unit]}));const occupied=[];
@@ -50,7 +51,8 @@ export function layoutStations(ids,{from,to,selected=null,hintIds=new Set(),unit
  {side:'left',box:[r.x-half-gap-width-offset,r.y-height/2-offset,width,height]},
  {side:'right',box:[r.x+half+gap+offset,r.y-height/2+offset,width,height]},
  {side:'left',box:[r.x-half-gap-width-offset,r.y-height/2+offset,width,height]});}
- const saved=labelPlacements?.get(r.id);if(saved)candidates.splice(0,candidates.length,{side:saved.side,box:[r.x+saved.dx,r.y+saved.dy,width,height]});
+ if(sourceBadges&&ltaLabels[r.id]){const [sx,sy,sw,sh]=ltaLabels[r.id].box,cx=sx+sw/2,cy=sy+sh/2,side=sx+sw<r.x?'left':sx>r.x?'right':'center',left=side==='left'?sx+sw-width:side==='right'?sx:cx-width/2;candidates.splice(0,candidates.length,{side,box:[left,cy-height/2,width,height]});}
+ const saved=!sourceBadges&&labelPlacements?.get(r.id);if(saved)candidates.splice(0,candidates.length,{side:saved.side,box:[r.x+saved.dx,r.y+saved.dy,width,height]});
  const placement=candidates.find(c=>inside(c.box)&&!touchesTrack(c.box,trackSegments,5*unit)&&occupied.every(b=>!rectanglesOverlap(c.box,b,padding)));
  if(placement){r.nameBox=placement.box;r.side=placement.side;if(labelPlacements&&!saved)labelPlacements.set(r.id,{side:r.side,dx:r.nameBox[0]-r.x,dy:r.nameBox[1]-r.y});occupied.push(placement.box);}
  }

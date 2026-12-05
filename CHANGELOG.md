@@ -1,8 +1,14 @@
 # Changelog
 
-All notable changes are documented here, following Keep a Changelog and Semantic Versioning. The app/package version is v2.16.1; no GitHub tagged release has been published. Deployment tracks `main`.
+All notable changes are documented here, following Keep a Changelog and Semantic Versioning. The app/package version is v2.16.2; no GitHub tagged release has been published. Deployment tracks `main`.
 
 ## [Unreleased]
+
+## [2.16.2] — 2026-12-05
+
+### Changed
+- Official schematic station names use positions, sides and line breaks extracted from the LTA source PDF for all 184 active stations. Crowded labels defer rather than relocating; geographic and future-model layouts retain their separate placement rules.
+- Add a reproducible station-label extractor that rejects incomplete PDF coverage.
 
 ## [2.16.1] — 2026-12-05
 
