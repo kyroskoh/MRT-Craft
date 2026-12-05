@@ -2,10 +2,10 @@ import {ltaLabels} from './lta-labels.js';
 import {roundedTrack} from './rounded-track.js';
 import {pathSegments,touchesTrack} from './label-clearance.js';
 import {isLRTLine,allowsStation,stationCodes} from './transit-filter.js';
-import {separatesBadges,unpaidTransfers,unpaidTransferNote} from './transfers.js?v=2.16.2';
-import {feedback,initials,hidesStationCode,puzzleCodes,puzzleLines} from './puzzle.js?v=2.16.2';
-import {stations,lines,idOf,edges,family} from './network.js?v=2.16.2';
-import {ltaMap} from './lta-map-data.js?v=2.16.2';
+import {separatesBadges,unpaidTransfers,unpaidTransferNote} from './transfers.js?v=2.16.3';
+import {feedback,initials,hidesStationCode,puzzleCodes,puzzleLines} from './puzzle.js?v=2.16.3';
+import {stations,lines,idOf,edges,family} from './network.js?v=2.16.3';
+import {ltaMap} from './lta-map-data.js?v=2.16.3';
 export const coords=ltaMap.coords;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const stationIds=Object.keys(stations);
@@ -92,7 +92,10 @@ export function gameMap({game,solution=null,connected=null,planner=false,selecte
  if(compact){html+=`<circle class="compact-station" cx="${x}" cy="${y}" r="${2.3*unit}" fill="${muted?'#bfc4c2':hintOnly?'#dba53d':railColours[[...(highlight?.services.get(id)??[])][0]??s.lines[0]]}" stroke="#fff" stroke-width="${unit}"/>`;}
  else if(hintOnly){html+=`<rect x="${x-barWidth/2}" y="${y-badgeHeight/2}" width="${barWidth}" height="${badgeHeight}" rx="${3*unit}" fill="#e9ba59"/><text class="map-code" x="${x}" y="${y+3*unit}" text-anchor="middle" fill="#34270c" font-size="${9*unit}">?</text>`;}
  else{let bx=x-barWidth/2;for(let i=0;i<s.codes.length;i++){if(r.codePoints)bx=r.codePoints[i][0]-codeWidths[i]/2;const c=s.codes[i],prefix=c.match(/^[A-Z]+/)[0],badgeActive=!highlight||highlight.ids.has(id),colour=badgeActive?(railColours[prefix]??'#718472'):'#bfc4c2';html+=`<rect data-code="${c}" data-journey="${highlight?(badgeActive?'active':'muted'):'none'}" class="station-code-block" x="${bx}" y="${y-badgeHeight/2}" width="${codeWidths[i]+.2*unit}" height="${badgeHeight}" rx="${2.4*unit}" fill="${colour}"/><text class="map-code" x="${bx+codeWidths[i]/2}" y="${y+3*unit}" text-anchor="middle" font-size="${8.7*unit}" fill="${!badgeActive?'#f8f9f8':prefix==='CC'||prefix==='CE'?'#272212':'#fff'}">${hidden(id)?'':esc(c)}</text>`;bx+=codeWidths[i];if(codeGaps[i]){const end=bx+codeGaps[i],middle=(bx+end)/2,nextPrefix=s.codes[i+1].match(/^[A-Z]+/)[0],rightColour=badgeActive?railColours[nextPrefix]:'#bfc4c2';html+=`<g class="unpaid-transfer-connector" data-transfer-station="${id}" aria-hidden="true"><path d="M${bx},${y} H${end}" fill="none" stroke="#fff" stroke-width="${5*unit}"/><path d="M${bx},${y} H${middle}" fill="none" stroke="${colour}" stroke-width="${3*unit}"/><path d="M${middle},${y} H${end}" fill="none" stroke="${rightColour}" stroke-width="${3*unit}"/></g>`;bx=end;}}}
- if(nameBox){const tx=Math.max(nameBox[0],Math.min(x,nameBox[0]+nameBox[2])),ty=Math.max(nameBox[1],Math.min(y,nameBox[1]+nameBox[3]));if(Math.hypot(tx-x,ty-y)>18*unit)html+=`<path class="station-label-guide" data-label-guide="${id}" d="M${x},${y} L${tx},${ty}" fill="none" stroke="#909b96" stroke-width="${.65*unit}" stroke-dasharray="${2*unit} ${2*unit}" pointer-events="none"/>`;}
+ // LTA's official label placement needs no invented dotted leaders.
+ // Geographic labels may use a short guide starting outside the badge, never a long tether.
+ if(nameBox&&positions!==coords){const cx=badgeBox[0]+badgeBox[2]/2,cy=badgeBox[1]+badgeBox[3]/2,tx=Math.max(nameBox[0],Math.min(cx,nameBox[0]+nameBox[2])),ty=Math.max(nameBox[1],Math.min(cy,nameBox[1]+nameBox[3])),dx=tx-cx,dy=ty-cy,d=Math.hypot(dx,dy),edge=Math.min(dx?badgeBox[2]/2/Math.abs(dx):Infinity,dy?badgeBox[3]/2/Math.abs(dy):Infinity)*d,start=edge+2*unit,length=Math.min(8*unit,d-start-2*unit);if(length>2*unit)html+=`<path class="station-label-guide" data-label-guide="${id}" d="M${cx+dx/d*start},${cy+dy/d*start} L${cx+dx/d*(start+length)},${cy+dy/d*(start+length)}" fill="none" stroke="#909b96" stroke-width="${.6*unit}" stroke-dasharray="${unit} ${2*unit}" pointer-events="none"/>`;}
+
  if(nameBox){const lx=side==='left'?nameBox[0]+nameBox[2]:side==='center'?nameBox[0]+nameBox[2]/2:nameBox[0],ly=nameBox[1]+font*.83;html+=`<text class="station-label" data-label-id="${id}" x="${lx}" y="${ly}" text-anchor="${side==='left'?'end':side==='center'?'middle':'start'}" font-size="${font}" fill="${muted?'#929a96':'#242521'}">${textLines.map((line,i)=>`<tspan x="${lx}" dy="${i?font*1.12:0}">${esc(line)}</tspan>`).join('')}</text>`;}
  if(r.endpointBox)html+=`<text class="endpoint-label" x="${x}" y="${r.endpointBox[1]+7*unit}" font-size="${8*unit}" text-anchor="middle" fill="${endpoint==='START'?'#ce5684':'#10877e'}">${endpoint}</text>`;
  html+='</g>';

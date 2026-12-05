@@ -1,8 +1,13 @@
 # Changelog
 
-All notable changes are documented here, following Keep a Changelog and Semantic Versioning. The app/package version is v2.16.2; no GitHub tagged release has been published. Deployment tracks `main`.
+All notable changes are documented here, following Keep a Changelog and Semantic Versioning. The app/package version is v2.16.3; no GitHub tagged release has been published. Deployment tracks `main`.
 
 ## [Unreleased]
+
+## [2.16.3] — 2026-12-05
+
+### Fixed
+- Remove invented dotted name leaders from the official schematic, retaining the extracted LTA label positions. Geographic guides start outside the badge and are limited to eight screen pixels with shorter dots.
 
 ## [2.16.2] — 2026-12-05
 
