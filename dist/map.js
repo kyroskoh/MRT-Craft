@@ -1,15 +1,17 @@
 import {pathSegments,touchesTrack} from './label-clearance.js';
 import {isLRTLine,allowsStation,stationCodes} from './transit-filter.js';
-import {separatesBadges,unpaidTransfers,unpaidTransferNote} from './transfers.js?v=2.15.11';
-import {feedback,initials,hidesStationCode,puzzleCodes,puzzleLines} from './puzzle.js?v=2.15.11';
-import {stations,lines,idOf,edges,family} from './network.js?v=2.15.11';
-import {ltaMap} from './lta-map-data.js?v=2.15.11';
+import {separatesBadges,unpaidTransfers,unpaidTransferNote} from './transfers.js?v=2.15.12';
+import {feedback,initials,hidesStationCode,puzzleCodes,puzzleLines} from './puzzle.js?v=2.15.12';
+import {stations,lines,idOf,edges,family} from './network.js?v=2.15.12';
+import {ltaMap} from './lta-map-data.js?v=2.15.12';
 export const coords=ltaMap.coords;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const stationIds=Object.keys(stations);
 export const stationAtIndex=i=>stationIds[Number(i)];
+// Keep each service on its own official badge anchor instead of the interchange centroid.
+export function serviceAnchor(id,line){const codes=stations[id].codes,own=codes.find(c=>c.match(/^[A-Z]+/)[0]===line)??codes.find(c=>family(c.match(/^[A-Z]+/)[0])===family(line));return ltaMap.codeAnchors[own]??coords[id];}
 const joinedPaths=new Map();
-export function edgePath(a,b,line,positions=coords){const key=[a,b].sort().join(':')+':'+line;if(positions!==coords)return `M${positions[a].join(',')} L${positions[b].join(',')}`;if(joinedPaths.has(key))return joinedPaths.get(key);const path=ltaMap.segments[key];if(!path)return null;const segments=pathSegments(path);if(!segments.length)return null;const start=segments[0].slice(0,2),end=segments.at(-1).slice(2),pa=positions[a],pb=positions[b],distance=(p,q)=>Math.hypot(p[0]-q[0],p[1]-q[1]),forward=distance(start,pa)+distance(end,pb)<=distance(start,pb)+distance(end,pa),first=forward?pa:pb,last=forward?pb:pa;const joined=`M${first.join(',')} L${start.join(',')} ${path.replace(/^M[^L]+/,'')} L${last.join(',')}`;joinedPaths.set(key,joined);return joined;}
+export function edgePath(a,b,line,positions=coords){const key=[a,b].sort().join(':')+':'+line;if(positions!==coords)return `M${positions[a].join(',')} L${positions[b].join(',')}`;if(joinedPaths.has(key))return joinedPaths.get(key);const path=ltaMap.segments[key];if(!path)return null;const segments=pathSegments(path);if(!segments.length)return null;const start=segments[0].slice(0,2),end=segments.at(-1).slice(2),pa=serviceAnchor(a,line),pb=serviceAnchor(b,line),distance=(p,q)=>Math.hypot(p[0]-q[0],p[1]-q[1]),forward=distance(start,pa)+distance(end,pb)<=distance(start,pb)+distance(end,pa),first=forward?pa:pb,last=forward?pb:pa;const joined=`M${first.join(',')} L${start.join(',')} ${path.replace(/^M[^L]+/,'')} L${last.join(',')}`;joinedPaths.set(key,joined);return joined;}
 
 export function fitBounds(ids,full=false){if(full)return[...ltaMap.bounds];const points=[...ids].map(id=>coords[id]).filter(Boolean);if(!points.length)return[...ltaMap.bounds];const xs=points.map(p=>p[0]),ys=points.map(p=>p[1]);let width=Math.max(220,Math.max(...xs)-Math.min(...xs)+180),height=Math.max(200,Math.max(...ys)-Math.min(...ys)+150);if(width/height<1.25)width=height*1.25;else height=width/1.25;return[(Math.min(...xs)+Math.max(...xs)-width)/2,(Math.min(...ys)+Math.max(...ys)-height)/2,width,height];}
 // Map-only palette and label metrics; game feedback colours stay in the guess history.

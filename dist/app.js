@@ -1,12 +1,12 @@
 import {generationPreference,configureNextPuzzle,randomPuzzlePair,linePuzzle,lineDifficulties,sameLineKeys} from './puzzle-generation.js';
 import {allowsStation,isLRTLine,stationCodes} from './transit-filter.js';
-import {challengeLink} from './challenge-link.js?v=2.15.11';
-import {renderJourneyRoute,renderStationCollection} from './journey-route.js?v=2.15.11';
-import {validateDailyData,dailyPair,dailyForDate,dailyAttempt,calendarCells,singaporeDate,untilSingaporeMidnight,currentDailyDate} from './daily.js?v=2.15.11';
-import {stations,lines,edges,search,solve,version,idOf,stationLines} from './network.js?v=2.15.11';
-import {engine,feedback,initials,wrongAttempts,puzzleCodes,puzzleLines} from './puzzle.js?v=2.15.11';
-import {PuzzleMap} from './leaflet-map.js?v=2.15.11';
-import {attachDictation,dictationExample} from './dictation.js?v=2.15.11';
+import {challengeLink} from './challenge-link.js?v=2.15.12';
+import {renderJourneyRoute,renderStationCollection} from './journey-route.js?v=2.15.12';
+import {validateDailyData,dailyPair,dailyForDate,dailyAttempt,calendarCells,singaporeDate,untilSingaporeMidnight,currentDailyDate} from './daily.js?v=2.15.12';
+import {stations,lines,edges,search,solve,version,idOf,stationLines} from './network.js?v=2.15.12';
+import {engine,feedback,initials,wrongAttempts,puzzleCodes,puzzleLines} from './puzzle.js?v=2.15.12';
+import {PuzzleMap} from './leaflet-map.js?v=2.15.12';
+import {attachDictation,dictationExample} from './dictation.js?v=2.15.12';
 // Example station for search and dictation hints. Change the id to use another station; its code
 // and spoken form come from the network data, so the example is never a made-up number.
 const exampleStation='bishan';

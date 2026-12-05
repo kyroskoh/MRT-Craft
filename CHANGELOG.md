@@ -1,8 +1,14 @@
 # Changelog
 
-All notable changes are documented here, following Keep a Changelog and Semantic Versioning. The app/package version is v2.15.11; no GitHub tagged release has been published. Deployment tracks `main`.
+All notable changes are documented here, following Keep a Changelog and Semantic Versioning. The app/package version is v2.15.12; no GitHub tagged release has been published. Deployment tracks `main`.
 
 ## [Unreleased]
+
+## [2.15.12] — 2026-12-05
+
+### Fixed
+- Preserve official service-specific interchange geometry instead of pulling all tracks to a shared station centre. This removes the CCL spur/kink at Marina Bay and applies to every official schematic edge.
+- Verify all track ends against their own service anchors, including Marina Bay NS27/TE20/CC33, with the official LTA SM-26-01-EN reference.
 
 ## [2.15.11] — 2026-12-04
 
