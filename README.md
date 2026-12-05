@@ -7,7 +7,7 @@
 [![Play MRT Craft](https://img.shields.io/badge/Play-MRT_Craft-98c379)](https://kyroskoh.github.io/MRT-Craft/)
 [![Code license: MIT](https://img.shields.io/badge/Code_license-MIT-blue)](LICENSE)
 
-**Status:** Playable · **Release:** v2.15.12 · **Author:** [Kyros Koh](https://github.com/kyroskoh) · **Repository:** [kyroskoh/MRT-Craft](https://github.com/kyroskoh/MRT-Craft) · **Changelog:** [CHANGELOG.md](CHANGELOG.md)
+**Status:** Playable · **Release:** v2.16.0 · **Author:** [Kyros Koh](https://github.com/kyroskoh) · **Repository:** [kyroskoh/MRT-Craft](https://github.com/kyroskoh/MRT-Craft) · **Changelog:** [CHANGELOG.md](CHANGELOG.md)
 
 Find the missing connections. A search-based Singapore MRT/LRT map guessing game by Kyros Koh.
 
@@ -83,7 +83,7 @@ See the [station pronunciation reference](docs/PRONUNCIATIONS.md) for all active
 
 ## Map and hints
 
-Station names use LTA Identity, LTA's own typeface, where it is installed; otherwise the bundled open humanist Source Sans 3 stands in (LTA Identity is proprietary and not distributed). The official LTA vector schematic supplies station anchors, rail curves and the coastal base, with progressive puzzle labels. Leaflet provides pinch zoom and drag pan. The schematic uses CRS.Simple; Geographic view uses verified WGS84 representative station points. In standard puzzles, initially only endpoints appear. Individual guesses reveal their station, and edges appear only between revealed neighbours. Fragments can exist at either end until gaps are guessed.
+Station names use the bundled [jglim/IdentityFont](https://github.com/jglim/IdentityFont) reconstruction of LTA-Identity, with Source Sans 3 as fallback. It is a reconstruction with different spacing, not an official LTA font release. The official LTA vector schematic supplies station anchors, rail curves and the coastal base, with progressive puzzle labels. Leaflet provides pinch zoom and drag pan. The schematic uses CRS.Simple; Geographic view uses verified WGS84 representative station points. In standard puzzles, initially only endpoints appear. Individual guesses reveal their station, and edges appear only between revealed neighbours. Fragments can exist at either end until gaps are guessed.
 
 Three hints unlock in sequence:
 

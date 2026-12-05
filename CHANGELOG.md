@@ -1,8 +1,16 @@
 # Changelog
 
-All notable changes are documented here, following Keep a Changelog and Semantic Versioning. The app/package version is v2.15.12; no GitHub tagged release has been published. Deployment tracks `main`.
+All notable changes are documented here, following Keep a Changelog and Semantic Versioning. The app/package version is v2.16.0; no GitHub tagged release has been published. Deployment tracks `main`.
 
 ## [Unreleased]
+
+## [2.16.0] — 2026-12-05
+
+### Changed
+- Round track bends with bounded quadratic curves in official and experimental schematics while retaining station endpoints; collision checks sample the curves.
+- Replace truncated track ends with service anchors instead of drawing spur-like tethers. Place code badges on their official anchors with interchange links.
+- Keep label offsets stable across pan/zoom; crowded labels defer rather than switching sides.
+- Bundle jglim/IdentityFont reconstructed LTA-Identity WOFF2 for station typography, with attribution and Source Sans 3 fallback.
 
 ## [2.15.12] — 2026-12-05
 

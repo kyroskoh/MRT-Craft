@@ -13,7 +13,7 @@ URA Amendment to Master Plan 2019 Rail Station layer (2025), dataset `d_9a6bdc9d
 
 ## Source Sans 3
 
-Source Sans 3 (Latin subset, weights 600 and 700, from the `@fontsource/source-sans-3` 5.3.1 package) © 2010–2020 Adobe, licensed under the SIL Open Font License 1.1; full licence in `dist/vendor/fonts/source-sans-3/LICENSE`. Font files are unchanged. It is used as the open stand-in for station names. LTA Identity, the Land Transport Authority's own typeface, is proprietary and is not distributed; the stylesheet names it first so devices that already have it installed use it.
+Source Sans 3 (Latin subset, weights 600 and 700, from the `@fontsource/source-sans-3` 5.3.1 package) © 2010–2020 Adobe, licensed under the SIL Open Font License 1.1; full licence in `dist/vendor/fonts/source-sans-3/LICENSE`. Font files are unchanged. It is the station-name fallback. The original proprietary LTA font is not distributed; the separately credited jglim reconstruction below is bundled and takes precedence.
 
 ## Leaflet
 
@@ -28,3 +28,7 @@ Geographic view requests standard OpenStreetMap tiles. © OpenStreetMap contribu
 The experimental scenario adapts MIT-licensed data from [alvations/future-mrt-stations](https://github.com/alvations/future-mrt-stations), pinned to commit `c63cbec99fbc35c402fb7ea9802ec817b0d0ce51`. Copyright (c) 2026 alvations. Its full MIT notice is preserved at `scripts/sources/future-network/LICENSE`, inside the separately downloaded JSON pack and in the exported SVG's metadata.
 
 Source data files are retained under `scripts/sources/future-network/` for reproducibility. The browser loads a derived JSON pack, never executes these external UMD files. MRT Craft retains its current active network as isolated scenario context and adapts source project names, line links and approximate locations for game play. This unofficial, hypothetical map is not an LTA map, endorsement, operational promise or 2050 opening forecast. Source references remain the property of their publishers. No third-party prose articles or original app UI are copied into the game.
+
+## IdentityFont reconstruction
+
+Station typography uses jglim/IdentityFont, pinned at 338379a5ed6403ba10b590ba00ac5c99808609a2. See [font notice](dist/vendor/fonts/identity/NOTICE.md) for provenance and upstream licensing status. It is a reconstruction rather than an official LTA distribution.
