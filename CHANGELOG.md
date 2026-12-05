@@ -1,8 +1,13 @@
 # Changelog
 
-All notable changes are documented here, following Keep a Changelog and Semantic Versioning. The app/package version is v2.17.0; no GitHub tagged release has been published. Deployment tracks `main`.
+All notable changes are documented here, following Keep a Changelog and Semantic Versioning. The app/package version is v2.17.1; no GitHub tagged release has been published. Deployment tracks `main`.
 
 ## [Unreleased]
+
+## [2.17.1] — 2026-12-05
+
+### Changed
+- Map instructions show Scroll to zoom at desktop widths and Pinch to zoom at mobile widths (900px and below), updating automatically on resize. Applies to normal/crowded official hints and experimental maps.
 
 ## [2.17.0] — 2026-12-05
 

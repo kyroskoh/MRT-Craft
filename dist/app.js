@@ -1,12 +1,13 @@
+const zoomInstruction=(crowded=false)=>`<span class="map-gesture-desktop">${crowded?'Scroll to zoom in for crowded labels':'Scroll to zoom'}</span><span class="map-gesture-mobile">${crowded?'Pinch to zoom in for crowded labels':'Pinch to zoom'}</span> · drag to pan`;
 import {generationPreference,configureNextPuzzle,randomPuzzlePair,linePuzzle,lineDifficulties,sameLineKeys} from './puzzle-generation.js';
 import {allowsStation,isLRTLine,stationCodes} from './transit-filter.js';
-import {challengeLink} from './challenge-link.js?v=2.17.0';
-import {renderJourneyRoute,renderStationCollection} from './journey-route.js?v=2.17.0';
-import {validateDailyData,dailyPair,dailyForDate,dailyAttempt,calendarCells,singaporeDate,untilSingaporeMidnight,currentDailyDate} from './daily.js?v=2.17.0';
-import {stations,lines,edges,search,solve,version,idOf,stationLines} from './network.js?v=2.17.0';
-import {engine,feedback,initials,wrongAttempts,puzzleCodes,puzzleLines} from './puzzle.js?v=2.17.0';
-import {PuzzleMap} from './leaflet-map.js?v=2.17.0';
-import {attachDictation,dictationExample} from './dictation.js?v=2.17.0';
+import {challengeLink} from './challenge-link.js?v=2.17.1';
+import {renderJourneyRoute,renderStationCollection} from './journey-route.js?v=2.17.1';
+import {validateDailyData,dailyPair,dailyForDate,dailyAttempt,calendarCells,singaporeDate,untilSingaporeMidnight,currentDailyDate} from './daily.js?v=2.17.1';
+import {stations,lines,edges,search,solve,version,idOf,stationLines} from './network.js?v=2.17.1';
+import {engine,feedback,initials,wrongAttempts,puzzleCodes,puzzleLines} from './puzzle.js?v=2.17.1';
+import {PuzzleMap} from './leaflet-map.js?v=2.17.1';
+import {attachDictation,dictationExample} from './dictation.js?v=2.17.1';
 // Example station for search and dictation hints. Change the id to use another station; its code
 // and spoken form come from the network data, so the example is never a made-up number.
 const exampleStation='bishan';
@@ -61,7 +62,7 @@ function render(){
  $('#game-controls').classList.toggle('hidden',planner);$('#planner-controls').classList.toggle('hidden',!planner);$('#map-key-text').textContent=planner?'Select a route to compare':'Stations appear as you guess';
  if(!planner){const ended=game.status!=='playing';$('#guess-counter').textContent=`${game.guesses.length} / ${game.budget} guesses · ${wrongAttempts(game)} wrong`;$('#history-count').textContent=game.guesses.length;$('#station-search').disabled=ended;$('#guess-button').disabled=ended||!query.trim();$('#guess-button').textContent='Guess station';$('#guess-form').classList.toggle('hidden',ended);$('#search-help').classList.toggle('hidden',ended);$('#hint-count').textContent=`${game.hints} / 3`;
  for(let i=1;i<=3;i++){const b=$('#hint-'+i);b.disabled=ended||game.hints!==i-1;b.classList.toggle('used',game.hints>=i);}
- $('#give-up').disabled=ended;$('#puzzle-tools').classList.toggle('hidden',ended);$('#map-instruction').textContent=game.hints>=3&&!ended?'Tap an unnamed station for initials · drag to pan':'Drag to explore · scroll or pinch to zoom';renderHistory();renderLineRoute();renderFinish();renderSuggestions();}
+ $('#give-up').disabled=ended;$('#puzzle-tools').classList.toggle('hidden',ended);$('#map-instruction').innerHTML=game.hints>=3&&!ended?'Tap an unnamed station for initials · drag to pan':zoomInstruction();renderHistory();renderLineRoute();renderFinish();renderSuggestions();}
  renderMap();save();
 }
 // Line run: the route in order, so every named station is readable even when map labels are crowded.
@@ -83,7 +84,7 @@ function mapGame(){if(state.mode!=='planner')return game;const route=plannerRout
 let mapController;
 function renderMap(){
  const g=mapGame(),planner=state.mode==='planner',solution=planner?g.plannerRoute:game.status==='won'?engine.connectedRoute(game):engine.optimum(game);
- if(!mapController){mapController=new PuzzleMap($('#map-container'),{mode:state.mapMode??'official',onKnown:id=>{selected=id;},onInitials:id=>{if(!game.initials.includes(id))game.initials.push(id);toast(`Station initials: ${initials(stations[id].name)}`);renderMap();save();},onLabelCount:n=>{$('#map-instruction').textContent=n?'Pinch or zoom in for crowded labels · drag to pan':'Pinch to zoom · drag to pan';}});}
+ if(!mapController){mapController=new PuzzleMap($('#map-container'),{mode:state.mapMode??'official',onKnown:id=>{selected=id;},onInitials:id=>{if(!game.initials.includes(id))game.initials.push(id);toast(`Station initials: ${initials(stations[id].name)}`);renderMap();save();},onLabelCount:n=>{$('#map-instruction').innerHTML=zoomInstruction(!!n);}});}
  mapController.update({game:g,solution,planner,selected,contextKey:`${gameKey}:${state.mode}:${g.from}:${g.to}:${planner?g.objective+':'+solution?.path.join(','):''}`});
 }
 function zoomMap(k){mapController?.zoom(k<1?.5:-.5);}
