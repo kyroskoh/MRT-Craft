@@ -72,4 +72,4 @@ Visually compare the refreshed official and geographic views at phone and deskto
 
 ### Official station-name layout
 
-After a reviewed PDF/map import, run `python scripts/import-lta-labels.py /path/to/official.pdf` with the same PDF used for tracks. This regenerates `dist/lta-labels.js` and fails if any active name cannot be matched near its station. Run `npm test` to verify complete name coverage and close-zoom placement. Commit the label data with the corresponding map revision; do not reuse label positions from another map design.
+After a reviewed PDF/map import, run `python scripts/import-lta-labels.py /path/to/official.pdf` with the same PDF used for tracks. This regenerates `dist/lta-labels.js` (name text runs/baselines and code-badge rectangles) and fails if any active name cannot be matched near its station. Run `npm test` to verify complete name coverage and close-zoom placement. Commit the label data with the corresponding map revision; do not reuse label positions from another map design.

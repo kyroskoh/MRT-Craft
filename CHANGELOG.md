@@ -1,8 +1,15 @@
 # Changelog
 
-All notable changes are documented here, following Keep a Changelog and Semantic Versioning. The app/package version is v2.16.3; no GitHub tagged release has been published. Deployment tracks `main`.
+All notable changes are documented here, following Keep a Changelog and Semantic Versioning. The app/package version is v2.17.0; no GitHub tagged release has been published. Deployment tracks `main`.
 
 ## [Unreleased]
+
+## [2.17.0] — 2026-12-05
+
+### Changed
+- Render the official schematic using extracted LTA badge rectangles, label/code baselines, font sizes and line breaks. Text and badges scale in the same coordinate system as the tracks, preserving contiguous interchange markers.
+- Bypass generic distance, track-clearance and overlap suppression for authored official labels; known station names stay visible in their source positions. Progressive guessing still omits hidden station names.
+- Extend the reproducible PDF extractor and validate every active station label and badge, with visual review of Paya Lebar’s layout.
 
 ## [2.16.3] — 2026-12-05
 
