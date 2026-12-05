@@ -1,8 +1,13 @@
 # Changelog
 
-All notable changes are documented here, following Keep a Changelog and Semantic Versioning. The app/package version is v2.17.1; no GitHub tagged release has been published. Deployment tracks `main`.
+All notable changes are documented here, following Keep a Changelog and Semantic Versioning. The app/package version is v2.17.2; no GitHub tagged release has been published. Deployment tracks `main`.
 
 ## [Unreleased]
+
+## [2.17.2] — 2026-12-05
+
+### Fixed
+- Restore the daily countdown in the mobile challenge header, with a compact two-column layout and explicit 00:00 SGT reset label. It appears in Daily mode through the sidebar-collapse breakpoint and updates every second without screen-reader announcements on each tick.
 
 ## [2.17.1] — 2026-12-05
 

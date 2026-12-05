@@ -107,3 +107,11 @@ dialog .journey-stations{margin:14px 0 20px}dialog details>summary{min-height:44
 /* Follow the mobile layout breakpoint, including desktop-mode viewport changes. */
 .map-gesture-mobile{display:none}
 @media(max-width:900px){.map-gesture-desktop{display:none}.map-gesture-mobile{display:inline}}
+
+/* Keep the daily reset visible when the sidebar becomes the mobile challenge header. */
+@media(max-width:980px){
+.body-daily .challenge-panel>.countdown-panel{display:grid;grid-column:1/-1;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:3px 12px;margin:10px 0 4px;padding:11px 13px;border:1px solid var(--border);border-radius:9px;background:var(--bg)}
+.body-daily .countdown-panel small{grid-column:1;grid-row:1;font-size:10px;letter-spacing:.8px}
+.body-daily .countdown-panel strong{grid-column:2;grid-row:1/3;margin:0;font-size:20px;letter-spacing:1px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.body-daily .countdown-panel>span{grid-column:1;grid-row:2;font-size:11px;line-height:1.4}
+}

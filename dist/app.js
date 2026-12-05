@@ -1,13 +1,13 @@
 const zoomInstruction=(crowded=false)=>`<span class="map-gesture-desktop">${crowded?'Scroll to zoom in for crowded labels':'Scroll to zoom'}</span><span class="map-gesture-mobile">${crowded?'Pinch to zoom in for crowded labels':'Pinch to zoom'}</span> · drag to pan`;
 import {generationPreference,configureNextPuzzle,randomPuzzlePair,linePuzzle,lineDifficulties,sameLineKeys} from './puzzle-generation.js';
 import {allowsStation,isLRTLine,stationCodes} from './transit-filter.js';
-import {challengeLink} from './challenge-link.js?v=2.17.1';
-import {renderJourneyRoute,renderStationCollection} from './journey-route.js?v=2.17.1';
-import {validateDailyData,dailyPair,dailyForDate,dailyAttempt,calendarCells,singaporeDate,untilSingaporeMidnight,currentDailyDate} from './daily.js?v=2.17.1';
-import {stations,lines,edges,search,solve,version,idOf,stationLines} from './network.js?v=2.17.1';
-import {engine,feedback,initials,wrongAttempts,puzzleCodes,puzzleLines} from './puzzle.js?v=2.17.1';
-import {PuzzleMap} from './leaflet-map.js?v=2.17.1';
-import {attachDictation,dictationExample} from './dictation.js?v=2.17.1';
+import {challengeLink} from './challenge-link.js?v=2.17.2';
+import {renderJourneyRoute,renderStationCollection} from './journey-route.js?v=2.17.2';
+import {validateDailyData,dailyPair,dailyForDate,dailyAttempt,calendarCells,singaporeDate,untilSingaporeMidnight,currentDailyDate} from './daily.js?v=2.17.2';
+import {stations,lines,edges,search,solve,version,idOf,stationLines} from './network.js?v=2.17.2';
+import {engine,feedback,initials,wrongAttempts,puzzleCodes,puzzleLines} from './puzzle.js?v=2.17.2';
+import {PuzzleMap} from './leaflet-map.js?v=2.17.2';
+import {attachDictation,dictationExample} from './dictation.js?v=2.17.2';
 // Example station for search and dictation hints. Change the id to use another station; its code
 // and spoken form come from the network data, so the example is never a made-up number.
 const exampleStation='bishan';
@@ -46,7 +46,7 @@ function startGame(pair=null,newRandom=false,excludeLRT=pair?!!game?.excludeLRT:
 }
 function recordResult(){if(!game||game.status==='playing')return;if(!state.records[gameKey]){const r=engine.result(game);state.records[gameKey]={date:sgDate(),won:game.status==='won',perfect:r.perfect,guesses:game.guesses.length,hints:game.hints};}}
 function render(){
- document.body.classList.toggle('light',state.theme==='light');document.body.classList.toggle('body-planner',state.mode==='planner');
+ document.body.classList.toggle('light',state.theme==='light');document.body.classList.toggle('body-planner',state.mode==='planner');document.body.classList.toggle('body-daily',state.mode==='daily');
  $$('.mode-button').forEach(b=>{const active=b.dataset.mode===state.mode;b.classList.toggle('active',active);b.setAttribute('aria-pressed',String(active));});$$('.objective').forEach(b=>{b.classList.toggle('active',b.dataset.objective===state.objective);b.disabled=state.mode==='planner'||state.mode==='line';});$('#objectives').classList.toggle('hidden',state.mode==='line');
  const planner=state.mode==='planner',from=planner?plannerFrom:game.from,to=planner?plannerTo:game.to;
  $('#from-name').textContent=stations[from].name;$('#to-name').textContent=stations[to].name;$('#from-codes').innerHTML=codes(from);$('#to-codes').innerHTML=codes(to);
