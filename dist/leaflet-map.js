@@ -1,10 +1,10 @@
 import {allowsStation} from './transit-filter.js';
-import {unpaidTransfers,unpaidTransferNote} from './transfers.js?v=2.16.0';
-import {stations,edges} from './network.js?v=2.16.0';
-import {gameMap,coords,stationAtIndex} from './map.js?v=2.16.0';
-import {hidesStationCode,puzzleCodes} from './puzzle.js?v=2.16.0';
-import {ltaMap} from './lta-map-data.js?v=2.16.0';
-import {geographicStations} from './geo-stations.js?v=2.16.0';
+import {unpaidTransfers,unpaidTransferNote} from './transfers.js?v=2.16.1';
+import {stations,edges} from './network.js?v=2.16.1';
+import {gameMap,coords,stationAtIndex} from './map.js?v=2.16.1';
+import {hidesStationCode,puzzleCodes} from './puzzle.js?v=2.16.1';
+import {ltaMap} from './lta-map-data.js?v=2.16.1';
+import {geographicStations} from './geo-stations.js?v=2.16.1';
 const L=window.L;
 const escapeText=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 // Web Mercator is only used for the geographic view. Its inputs remain WGS84 lon/lat.
@@ -17,7 +17,7 @@ const geoWorld=[0,0,Math.max(...Object.values(geoPositions).map(p=>p[0])),Math.m
 export class PuzzleMap {
  constructor(host,{mode='official',onKnown=()=>{},onInitials=()=>{},onLabelCount=()=>{}}={}){this.host=host;this.onKnown=onKnown;this.onInitials=onInitials;this.onLabelCount=onLabelCount;this.manual=false;this.context='';this.labelPlacements=new Map();this.mode=mode;this.create();}
  create(){
-  this.host.replaceChildren();this.map=L.map(this.host,{crs:this.mode==='official'?L.CRS.Simple:L.CRS.EPSG3857,minZoom:this.mode==='official'?-5:10,maxZoom:this.mode==='official'?4:19,zoomControl:false,zoomSnap:.25,zoomDelta:.5,dragging:true,touchZoom:true,scrollWheelZoom:true,doubleClickZoom:true,boxZoom:true,keyboard:true,inertia:true,attributionControl:true});
+  this.host.replaceChildren();this.map=L.map(this.host,{crs:this.mode==='official'?L.CRS.Simple:L.CRS.EPSG3857,minZoom:this.mode==='official'?0:10,maxZoom:this.mode==='official'?1.5:19,zoomControl:false,zoomSnap:.25,zoomDelta:this.mode==='official'?.25:.5,dragging:true,touchZoom:true,scrollWheelZoom:true,doubleClickZoom:true,boxZoom:true,keyboard:true,inertia:true,attributionControl:true});
   this.map.attributionControl.setPrefix('<a href="https://leafletjs.com" target="_blank" rel="noreferrer">Leaflet</a>');L.control.zoom({position:'topright'}).addTo(this.map);
   const world=this.mode==='official'?[0,0,...ltaMap.pageSize]:geoWorld;this.world=world;this.positions=this.mode==='official'?coords:geoPositions;
   this.overlayBounds=L.latLngBounds(this.worldToLatLng([world[0],world[1]+world[3]]),this.worldToLatLng([world[0]+world[2],world[1]]));

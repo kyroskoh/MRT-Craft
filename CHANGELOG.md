@@ -1,8 +1,13 @@
 # Changelog
 
-All notable changes are documented here, following Keep a Changelog and Semantic Versioning. The app/package version is v2.16.0; no GitHub tagged release has been published. Deployment tracks `main`.
+All notable changes are documented here, following Keep a Changelog and Semantic Versioning. The app/package version is v2.16.1; no GitHub tagged release has been published. Deployment tracks `main`.
 
 ## [Unreleased]
+
+## [2.16.1] — 2026-12-05
+
+### Changed
+- Constrain official and experimental schematic zoom to Leaflet CRS.Simple levels 0–1.5, in quarter-level steps, preserving panning and limiting the view to roughly 1–2.83 times native schematic scale. Fit/reset also obey these bounds; Geographic retains its separate range.
 
 ## [2.16.0] — 2026-12-05
 
