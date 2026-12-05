@@ -1,8 +1,14 @@
 # Changelog
 
-All notable changes are documented here, following Keep a Changelog and Semantic Versioning. The app/package version is v2.17.2; no GitHub tagged release has been published. Deployment tracks `main`.
+All notable changes are documented here, following Keep a Changelog and Semantic Versioning. The app/package version is v2.17.3; no GitHub tagged release has been published. Deployment tracks `main`.
 
 ## [Unreleased]
+
+## [2.17.3] — 2026-12-05
+
+### Changed
+- Start/reset official schematics at the full LTA network overview. Compute minimum zoom from the available viewport and refit on resize when the user has not manually zoomed/panned. Retain the close-up limit and hidden-answer mechanics.
+- Experimental Fit map shows the entire scenario network and allows zooming out beyond native scale.
 
 ## [2.17.2] — 2026-12-05
 
