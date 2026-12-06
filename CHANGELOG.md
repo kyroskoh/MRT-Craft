@@ -4,6 +4,10 @@ All notable changes are documented here, following Keep a Changelog and Semantic
 
 ## [Unreleased]
 
+### Added
+- Source-verified TEL5/DTL3e preparation workflow scheduled for 26 December 2026 at 00:00 SGT, with an isolated build and validated artifact. Activation timing remains pending; production data stays unchanged.
+- Record official noon passenger-service time and the reviewed source map hash; preparation fails closed on missing official geodata.
+
 ## [2.17.3] — 2026-12-05
 
 ### Changed

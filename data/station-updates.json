@@ -35,12 +35,14 @@
         }
       ],
       "mapReview": {
-        "status": "pending",
+        "status": "confirmed",
         "officialMapUrl": "https://www.lta.gov.sg/content/dam/ltagov/getting_around/public_transport/rail_network/pdf/SM_EN_(Ver210726)_CCL6.pdf",
-        "revision": null,
-        "sha256": null,
-        "reviewedOn": null
-      }
+        "revision": "SM-26-01-EN",
+        "sha256": "ef985c8df9c8adea0c25119336a1974ed167b092e78fb1497ab91523f4f376e4",
+        "reviewedOn": "2026-12-06"
+      },
+      "passengerServiceStarts": "2026-12-26T12:00:00+08:00",
+      "openingTimeSource": "https://t.me/s/LTASingapore"
     }
   ],
   "geodata": {

@@ -73,3 +73,13 @@ Visually compare the refreshed official and geographic views at phone and deskto
 ### Official station-name layout
 
 After a reviewed PDF/map import, run `python scripts/import-lta-labels.py /path/to/official.pdf` with the same PDF used for tracks. This regenerates `dist/lta-labels.js` (name text runs/baselines and code-badge rectangles) and fails if any active name cannot be matched near its station. Run `npm test` to verify complete name coverage and close-zoom placement. Commit the label data with the corresponding map revision; do not reuse label positions from another map design.
+
+## 26 December 2026: TEL5 / DTL3e release preparation
+
+LTA announced DT36 Xilin, DT37/TE31 Sungei Bedok and TE30 Bedok South on 4 November 2026. Its official channel specifies passenger service from **12:00 SGT on 26 December**, not midnight. Sources are recorded in `data/station-updates.json`.
+
+`station-release.yml` schedules isolated preparation for **00:00 SGT on 26 December 2026** (`0 16 25 12 *` UTC), with an explicit year guard and manual dispatch for rehearsal. GitHub schedules can be delayed: this is not a guaranteed on-the-dot publication mechanism.
+
+The job verifies the official announcement, checks the reviewed PDF hash, inserts both DTL and TEL stations into a temporary checkout, rebuilds vector/name/badge/WGS84 data, validates coverage and runs tests. It uploads an artifact only after success. Published daily JSON and the active app are not changed. A missing source, changed PDF or incomplete coordinate dataset fails the job; no guessed location is used. The initial local rehearsal encountered HTTP 403 downloading official geodata and therefore did not produce a validated artifact.
+
+Activation is deliberately separate and pending the maintainer's choice between a game-only midnight release and the official noon opening. This preparation workflow does **not** commit or deploy the staged network. Do not describe it as automatic station activation until the activation job is configured and validated. Existing daily records remain unchanged; solutions must be checked with the intended network snapshot before publication.

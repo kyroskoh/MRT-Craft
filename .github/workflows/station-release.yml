@@ -1,0 +1,48 @@
+name: Prepare 26 December station release
+on:
+  schedule:
+    - cron: '0 16 25 12 *' # 26 December 00:00 SGT (25 December 16:00 UTC)
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: station-release-preparation
+  cancel-in-progress: false
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Guard the intended year
+        id: date
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] || [ "$(date -u +%F)" = "2026-12-25" ]; then
+            echo "run=true" >> "$GITHUB_OUTPUT"
+          fi
+      - uses: actions/checkout@v4
+        if: steps.date.outputs.run == 'true'
+      - uses: actions/setup-node@v4
+        if: steps.date.outputs.run == 'true'
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        if: steps.date.outputs.run == 'true'
+        with:
+          python-version: '3.12'
+      - name: Install PDF importer dependency
+        if: steps.date.outputs.run == 'true'
+        run: python -m pip install PyMuPDF==1.26.6
+      - name: Verify sources and build isolated release
+        if: steps.date.outputs.run == 'true'
+        run: python scripts/prepare-station-release.py --output prepared-release
+      - uses: actions/upload-artifact@v4
+        if: steps.date.outputs.run == 'true'
+        with:
+          name: tel5-dtl3e-prepared-release
+          path: prepared-release
+          retention-days: 30
+      - name: Preparation summary
+        if: steps.date.outputs.run == 'true'
+        run: |
+          echo "### TEL5 / DTL3e release prepared" >> "$GITHUB_STEP_SUMMARY"
+          echo "Artifact passed source, map, WGS84 and test validation. This workflow does not activate, commit or deploy stations." >> "$GITHUB_STEP_SUMMARY"
+          echo "LTA passenger service: 26 December 2026, 12:00 SGT. Activation timing awaits the maintainer's choice." >> "$GITHUB_STEP_SUMMARY"
