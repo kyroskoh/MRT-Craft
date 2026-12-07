@@ -1,12 +1,23 @@
 # Changelog
 
-All notable changes are documented here, following Keep a Changelog and Semantic Versioning. The app/package version is v2.17.3; no GitHub tagged release has been published. Deployment tracks `main`.
+All notable changes are documented here, following Keep a Changelog and Semantic Versioning. The app/package version is v2.18.0; no GitHub tagged release has been published. Deployment tracks `main`.
 
 ## [Unreleased]
 
 ### Added
 - Source-verified TEL5/DTL3e preparation workflow scheduled for 26 December 2026 at 00:00 SGT, with an isolated build and validated artifact. Activation timing remains pending; production data stays unchanged.
 - Record official noon passenger-service time and the reviewed source map hash; preparation fails closed on missing official geodata.
+
+## [2.18.0] — 2026-12-07
+
+### Added
+
+- Journey Planner option to include future lines and stations from the verified optional scenario pack, with station search, dictation, waypoints, three route comparisons and a highlighted future map.
+
+### Fixed
+
+- Official geodata requests, bounded retries and signed-link renewal after HTTP failures; the station-release rehearsal includes required documentation and tests the selected network snapshot.
+- Markdown grammar, unclear station-preparation wording and stale descriptions of planner and future-network behavior.
 
 ## [2.17.3] — 2026-12-05
 

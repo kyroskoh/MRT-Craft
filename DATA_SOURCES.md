@@ -43,6 +43,6 @@ SimplyGo https://www.simplygo.com.sg/transfer-fare-rules/ and SBS Transit https:
 
 ## Future-design provenance
 
-The vector import records the source URL, map revision, PDF SHA-256, page dimensions and per-code anchors. Future activation requires matching confirmed map-review metadata and complete geometry/location coverage. Announced or speculative layouts remain subject to change, and a new LTA design may require adapting the importer/cartographic layout after public confirmation. No speculative station geometry or additional walking routes are generated.
+The vector import records the source URL, map revision, PDF SHA-256, page dimensions and per-code anchors. Future activation requires matching confirmed map-review metadata and complete geometry/location coverage. Announced or speculative layouts remain subject to change, and a new LTA design may require adapting the importer/cartographic layout after public confirmation. No speculative station geometry or additional walking routes are generated for the active network. Journey Planner can separately load the explicitly labelled future scenario; its approximate locations and connections do not activate official stations.
 
 Official schematic track endpoints use the source code anchor for their own service (for example Marina Bay NS27, TE20 and CC33), rather than the mean physical-station coordinate. Where a branch shares a code, the service family supplies the fallback. This preserves interchange geometry while the routing graph continues to use canonical physical stations.

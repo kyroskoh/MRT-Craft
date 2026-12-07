@@ -18,7 +18,11 @@ The v2 storage namespace deliberately separates old route-crafting state from th
 
 ## Experimental isolation
 
-`dist/experimental/` is a separate static section, reached by an ordinary link. Its engine validates a namespaced JSON scenario and builds its own stations, adjacency and solver; it injects those into the shared DOM-free guessing engine. It never mutates official modules or feeds daily generation. The optional pack is excluded from the default service-worker precache and is integrity checked/cached after explicit landing-page download or opening a valid shared challenge; matching cached packs restore on revisits. The reference SVG is regenerated from validated model data and embeds its license notice. `scripts/build-experimental-pack.mjs` rebuilds the derived data/manifest from pinned source files and a copy of the official context graph.
+`dist/experimental/` is a separate static section, reached by an ordinary link. Its engine validates a namespaced JSON scenario and builds its own stations, adjacency and solver; it injects those into the shared DOM-free guessing engine. It never mutates official modules or feeds daily generation. The optional pack is excluded from the default service-worker precache and is integrity checked/cached after explicit landing-page download or opening a valid shared challenge; matching cached packs restore on revisits. The reference SVG is regenerated from validated model data and embeds its licence notice. `scripts/build-experimental-pack.mjs` rebuilds the derived data/manifest from pinned source files and a copy of the official context graph.
+
+## Journey planner
+
+`dist/planner-network.js` loads and verifies the optional future pack only when **Include future lines and stations** is enabled. Planner search, dictation, waypoints and all three objectives use the selected graph. Existing endpoint IDs map between the active and namespaced scenario graphs; future-only endpoints reset to active defaults when the option is disabled. `dist/future-planner-map.js` draws the selected scenario route in colour and mutes other tracks. The official map and puzzle graph remain separate.
 
 ## Line Run and input
 

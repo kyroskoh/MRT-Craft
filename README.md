@@ -7,7 +7,7 @@
 [![Play MRT Craft](https://img.shields.io/badge/Play-MRT_Craft-98c379)](https://kyroskoh.github.io/MRT-Craft/)
 [![Code license: MIT](https://img.shields.io/badge/Code_license-MIT-blue)](LICENSE)
 
-**Status:** Playable · **Release:** v2.17.3 · **Author:** [Kyros Koh](https://github.com/kyroskoh) · **Repository:** [kyroskoh/MRT-Craft](https://github.com/kyroskoh/MRT-Craft) · **Changelog:** [CHANGELOG.md](CHANGELOG.md)
+**Status:** Playable · **Release:** v2.18.0 · **Author:** [Kyros Koh](https://github.com/kyroskoh) · **Repository:** [kyroskoh/MRT-Craft](https://github.com/kyroskoh/MRT-Craft) · **Changelog:** [CHANGELOG.md](CHANGELOG.md)
 
 Find the missing connections. A search-based Singapore MRT/LRT map guessing game by Kyros Koh.
 
@@ -41,7 +41,7 @@ More captures, and how to regenerate them, are in [docs/screenshots](docs/screen
 
 ## Features
 
-Daily, Unlimited, Custom, Line Run and Journey Planner use the active Singapore network. Line Run uses MRT lines only; Experimental has a separate optional future-network model. Search by station name or code; result badges show line names such as NSL, TEL and CCL. Puzzle guesses can be made in any order, while hints and results progressively reveal the network. Progress stays in this browser/device.
+Daily, Unlimited, Custom and Line Run use the active Singapore network. Journey Planner uses it by default and offers an optional future-network scenario. Line Run uses MRT lines only; Experimental provides separate future-network puzzles. Search by station name or code; result badges show line names such as NSL, TEL and CCL. Puzzle guesses can be made in any order, while hints and results progressively reveal the network. Progress stays in this browser/device.
 
 ## How to play standard puzzles
 
@@ -83,7 +83,7 @@ See the [station pronunciation reference](docs/PRONUNCIATIONS.md) for all active
 
 ## Map and hints
 
-Station names use the bundled [jglim/IdentityFont](https://github.com/jglim/IdentityFont) reconstruction of LTA-Identity, with Source Sans 3 as fallback. It is a reconstruction with different spacing, not an official LTA font release. The official LTA vector schematic supplies station anchors, rail curves and the coastal base, with progressive puzzle labels. Official-view station names and code badges use source-PDF rectangles, baselines, font sizes and line breaks, scaling together with the map. Generic overlap suppression does not hide or relocate official names. Leaflet provides pinch zoom and drag pan. Official maps start/reset at the full LTA network overview, with a responsive minimum zoom that fits the whole network on phones and desktops. Detail zoom remains capped at roughly 2.83× native scale. Experimental Fit map also shows its whole network. Hidden puzzle stations remain hidden until revealed. The schematic uses CRS.Simple; Geographic view uses verified WGS84 representative station points. In standard puzzles, initially only endpoints appear. Individual guesses reveal their station, and edges appear only between revealed neighbours. Fragments can exist at either end until gaps are guessed.
+Station names use the bundled [jglim/IdentityFont](https://github.com/jglim/IdentityFont) reconstruction of LTA-Identity, with Source Sans 3 as fallback. It is a reconstruction with different spacing, not an official LTA font release. The official LTA vector schematic supplies station anchors, rail curves and the coastal base, with progressive puzzle labels. Official-view station names and code badges use source-PDF rectangles, baselines, font sizes and line breaks, scaling together with the map. Generic overlap suppression does not hide or relocate official names. Leaflet provides scroll zoom on desktop, pinch zoom on mobile and drag pan. Official maps start/reset at the full LTA network overview, with a responsive minimum zoom that fits the whole network on phones and desktops. Detail zoom remains capped at roughly 2.83× native scale. Experimental Fit map also shows its whole network. Hidden puzzle stations remain hidden until revealed. The schematic uses CRS.Simple; Geographic view uses verified WGS84 representative station points. In standard puzzles, initially only endpoints appear. Individual guesses reveal their station, and edges appear only between revealed neighbours. Fragments can exist at either end until gaps are guessed.
 
 Three hints unlock in sequence:
 
@@ -101,10 +101,10 @@ The map supports drag pan, wheel/pinch zoom, zoom buttons, reset view, guess-his
 | Unlimited | Random station pairs; choose whether the next puzzle excludes LRT |
 | Custom puzzle | Editable endpoints, Random stations, optional LRT exclusion and share links |
 | Line Run | A visible MRT route with randomly selected `?` stations; four difficulty levels |
-| Journey planner | Complete routes, three objectives and an optional waypoint |
+| Journey planner | Complete routes, three objectives, an optional waypoint and an option to include future lines and stations |
 | Experimental | Separate unofficial future-network custom/random puzzles with an optional cached pack |
 
-Daily puzzles use Singapore dates and a fixed graph version. Each date has one shared start/destination across all three objectives, with separate solutions and per-objective saved attempts. Unlimited samples random nontrivial pairs. Custom puzzles have editable endpoints and shareable links. Journey Planner separately shows complete routes with an optional waypoint.
+Daily puzzles use Singapore dates and a fixed graph version. Each date has one shared start/destination across all three objectives, with separate solutions and per-objective saved attempts. Unlimited samples random nontrivial pairs. Custom puzzles have editable endpoints and shareable links. Journey Planner separately shows complete routes with an optional waypoint. Enable **Include future lines and stations** to search and compare the unofficial future / 2050+ network, including JRL and CRL scenario stations. The pack downloads on demand and is verified before use. Routes, connections and travel times are hypothetical, with planned, study and speculative details clearly identified. Disable the option to return to the active network; future-only endpoints reset to active defaults and a future-only waypoint is cleared.
 
 Fewest stops and fastest model time accept any route tied on their primary objective. Least transfers breaks ties by model time to avoid treating unbounded same-line detours as valid puzzle solutions. Timing remains a transparent model rather than live service information.
 
@@ -135,7 +135,7 @@ Inspired by [MRTle](https://mrtle.lol/), inspected through its public gameplay. 
 
 ## Daily generation and station updates
 
-The calendar reads `dist/data/daily-puzzles.json`. Existing dates remain unchanged. For a missing date, `node scripts/generate-daily-puzzles.mjs --date 2028-01-01 --solutions daily-solutions.json` selects nontrivial connected station pairs from the entire active station pool, validates the solver and saves the new date to JSON. Omit `--date` for today in Singapore. The daily GitHub workflow runs at 23:30 SGT and prepares today plus the next 32 days, preserves published dates, saves missing dates and deploys Pages. GitHub schedules can be delayed. Its solution artifact includes station names, service changes and estimated costs for all three objectives. The current archive already has dates through 2027; fresh dates use the full pool.
+The calendar reads `dist/data/daily-puzzles.json`. Existing dates remain unchanged. For a missing date, `node scripts/generate-daily-puzzles.mjs --date 2028-01-01 --solutions daily-solutions.json` selects nontrivial connected station pairs from the entire active station pool, validates the solver and saves the new date to JSON. Omit `--date` for today in Singapore. The daily GitHub workflow runs at 23:30 SGT and prepares today plus the next 32 days, preserves published dates, saves missing dates and deploys Pages. GitHub schedules can be delayed. The workflow's solution artifact includes station names, service changes and estimated costs for all three objectives. The current archive already has dates through 2027; fresh dates use the full pool.
 
 See [station maintenance](docs/STATION_MAINTENANCE.md) for official source checks, confirmed-opening activation and vector/WGS84 refresh scripts. The static browser does not write to repository files; shared daily records are written by the script/workflow. Sites deployments must be republished to receive newly generated repository dates.
 
@@ -191,7 +191,7 @@ Hints and Reveal route sit below station search. Revealing an answer requires ex
 
 In the Custom puzzle dialog, **Random stations** fills Start and Destination with a new pair and keeps the dialog open, so you can draw again or press Start puzzle.
 
-Custom, Unlimited and experimental puzzles offer **Exclude LRT** for MRT-only endpoints, guesses, hints, routes and random pairs. MRT/LRT interchanges remain available through their MRT services. Share links preserve the option; saved experimental attempts are separate for each setting. Daily puzzles and the journey planner retain the full active network. Custom setup uses **Random stations**, which fills the fields without starting a game. In Custom and Unlimited, the **Next puzzle** panel lets you opt LRT in/out for the next generated puzzle without altering the current attempt; each mode remembers its own choice.
+Custom, Unlimited and experimental puzzles offer **Exclude LRT** for MRT-only endpoints, guesses, hints, routes and random pairs. MRT/LRT interchanges remain available through their MRT services. Share links preserve the option; saved experimental attempts are separate for each setting. Daily puzzles retain the full active network. Journey Planner defaults to the active network and can optionally include the unofficial future scenario. Custom setup uses **Random stations**, which fills the fields without starting a game. In Custom and Unlimited, the **Next puzzle** panel lets you opt LRT in/out for the next generated puzzle without altering the current attempt; each mode remembers its own choice.
 
 
 Complete-route reveals use the planner’s shared colored station-code/name cards and transfer notes for wins, give-ups and exhausted attempts, including restored progress. Completed maps highlight the actual solution and grey other track segments.
@@ -200,13 +200,13 @@ Newton, Tampines and Bukit Panjang use separated badge connectors for their out-
 
 ## Future map designs
 
-Unannounced, unconfirmed and future station names, codes, alignments, connections and map layouts are **subject to change**. They are not invented or activated by date alone. Reviewed public LTA map revisions and verified public opening evidence are required before adding stations. Unsupported new layouts may require updating the vector importer and redesigning the displayed map to match LTA. Network/map/location updates are validated together and rolled back on failure. Run `npm run validate:map`; see the maintenance guide for review fields and atomic update commands.
+Unannounced, unconfirmed and future station names, codes, alignments, connections and map layouts are **subject to change**. They are not invented or activated by date alone. Reviewed public LTA map revisions and verified public opening evidence are required before adding stations to the active network. Unsupported new layouts may require updating the vector importer and redesigning the displayed map to match LTA. Network/map/location updates are validated together and rolled back on failure. Run `npm run validate:map`; see the maintenance guide for review fields and atomic update commands.
 
 ## Experimental future-network custom puzzles
 
 Open **Experimental** in the navigation for a separate [future / 2050+ sandbox](https://kyroskoh.github.io/MRT-Craft/experimental/). On a first visit, choose **Download & load pack** to fetch the optional model. A valid shared puzzle link loads its required pack automatically; later visits reuse the verified cached pack. It includes 240 stations and 292 scenario connections, with Cross Island/Jurong Region project overlays plus study and speculative corridors. Announced projects are distinguished from guessed details; **2050+ is a scenario horizon, not an opening forecast**.
 
-Set your own endpoints and objective, search/guess in any order, use hints, reveal the solution and share an experimental puzzle link. Download the adapted reference map as SVG, or save the network JSON separately. Offline pack removal retains saved attempts. The official LTA map, active station pool, daily data and `mrtcraft-v2` progress remain separate.
+Set your own endpoints and objective, search/guess in any order, use hints, reveal the solution and share an experimental puzzle link. Download the adapted reference map as SVG, or save the network JSON separately. Offline pack removal retains saved attempts. The official LTA map, active station pool and daily data remain separate from the future scenario; existing puzzle attempts are preserved.
 
 Future-model data: [alvations/future-mrt-stations](https://github.com/alvations/future-mrt-stations), MIT licensed and pinned to source commit `c63cbec99fbc35c402fb7ea9802ec817b0d0ce51`. Locations, proposed station codes and connections are illustrative and may differ from official announcements. Read [EXPERIMENTAL_NETWORK.md](docs/EXPERIMENTAL_NETWORK.md) for attribution, adaptations and rebuilding. This is not real journey-planning advice.
 

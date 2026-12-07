@@ -16,7 +16,11 @@ Map display connects any explicitly revealed graph neighbours, including isolate
 
 Budget = reference optimal route's interior count + 4. Endpoints are free. Extra guesses compare the total submissions with the reference interior count, capped below at zero. Perfect requires a win, every guess receiving connected feedback, and zero hints. Unordered correct guesses may win with zero extras.
 
-Hints are separate state and never add to the guess set. Give-up ends the attempt without fabricating guesses. All scores are local/unverified.
+Hints are separate state and never add to the guess set. Give-up ends the attempt without fabricating guesses. All scores are local and unverified.
+
+## Future journey planning
+
+The optional future planner uses the validated scenario graph and its own solver. It compares the same three objectives and supports a mandatory waypoint while carrying the previous service through it. Model edges, initial waits and transfer penalties supply hypothetical times. Switching graphs remaps shared station IDs without mutating the official graph or daily records.
 
 ## Line Run targets
 

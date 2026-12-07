@@ -20,4 +20,4 @@ python3 -m http.server 8132 --directory dist
 node scripts/capture-screenshots.cjs
 ```
 
-The map base in every capture is © 2026 Land Transport Authority, adapted for the puzzle; see `THIRD_PARTY_NOTICES.md`.
+The map base in every capture is © 2026 Land Transport Authority, adapted for the puzzle; see [THIRD_PARTY_NOTICES.md](../../THIRD_PARTY_NOTICES.md).
