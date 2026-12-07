@@ -2,7 +2,7 @@
 """Review official station openings and refresh map/location data without premature activation.
 See docs/STATION_MAINTENANCE.md. Does not commit, push or deploy.
 """
-import argparse,copy,datetime,hashlib,html,json,re,subprocess,tempfile,urllib.parse,urllib.request,contextlib
+import argparse,copy,datetime,hashlib,html,json,re,subprocess,tempfile,urllib.parse,urllib.request,urllib.error,contextlib,time,uuid
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
 ALLOWED={'www.lta.gov.sg','lta.gov.sg','www.smrt.com.sg','smrt.com.sg','www.sbstransit.com.sg','sbstransit.com.sg'}
@@ -46,14 +46,54 @@ def apply_update(network,update):
   index=names.index(station['after'])+1;names.insert(index,station['name']);codes.insert(index,station['code']);line['names']='|'.join(names);line['codes']=codes
  return network
 
-def download_dataset(dataset_id,destination):
+DATA_USER_AGENT='MRT-Craft/2.17 station-maintenance (+https://github.com/kyroskoh/MRT-Craft)'
+
+def dataset_request(url,accept):
+ return urllib.request.Request(url,headers={
+  'User-Agent':DATA_USER_AGENT,'Accept':accept,'Cache-Control':'no-cache'})
+
+def download_dataset(dataset_id,destination,attempts=3):
+ """Fetch official GeoJSON; renew signed links after a 403, never guess data.
+
+ Non-CSV datasets can use poll-download directly (data.gov.sg developer guide).
+ A fresh poll is required on retry: replaying an expired S3 URL cannot fix it.
+ """
  if not re.fullmatch('d_[a-f0-9]{32}',dataset_id):raise ValueError('Invalid official dataset ID')
+ if attempts<1:raise ValueError('At least one download attempt is required')
  endpoint='https://api-open.data.gov.sg/v1/public/api/datasets/'+dataset_id+'/poll-download'
- payload=json.load(urllib.request.urlopen(endpoint,timeout=30))
- if payload.get('code')!=0 or not payload.get('data',{}).get('url'):raise RuntimeError('Dataset download not ready; retry the command later')
- url=payload['data']['url'];parsed=urllib.parse.urlparse(url)
- if parsed.scheme!='https' or not (parsed.hostname.endswith('.amazonaws.com') or parsed.hostname.endswith('.data.gov.sg')):raise ValueError('Unexpected official download host')
- destination.write_bytes(urllib.request.urlopen(url,timeout=60).read())
+ last_error='download not ready'
+ for attempt in range(attempts):
+  phase='poll-download API'
+  try:
+   # Avoid a cached response containing an expired, temporary signed URL.
+   poll_url=endpoint if attempt==0 else endpoint+'?requestId='+uuid.uuid4().hex
+   with urllib.request.urlopen(dataset_request(poll_url,'application/json'),timeout=30) as response:
+    payload=json.load(response)
+   if payload.get('code')!=0:raise ValueError('Official dataset API reported an error for '+dataset_id)
+   url=payload.get('data',{}).get('url')
+   if not url:
+    last_error='download not ready'
+   else:
+    parsed=urllib.parse.urlparse(url);host=parsed.hostname or ''
+    if parsed.scheme!='https' or not (host.endswith('.amazonaws.com') or host.endswith('.data.gov.sg')):raise ValueError('Unexpected official download host')
+    phase='GeoJSON file'
+    with urllib.request.urlopen(dataset_request(url,'application/geo+json, application/json'),timeout=60) as response:
+     raw=response.read()
+    # A successful HTTP response can still be an HTML error/interstitial.
+    data=json.loads(raw)
+    if data.get('type')!='FeatureCollection' or not isinstance(data.get('features'),list) or not data['features']:
+     raise ValueError('Official dataset is not a non-empty GeoJSON FeatureCollection: '+dataset_id)
+    destination.write_bytes(raw)
+    return
+  except urllib.error.HTTPError as error:
+   # Do not include signed URLs or response bodies in logs.
+   last_error=f'{phase} returned HTTP {error.code}'
+   if error.code not in {403,408,429,500,502,503,504}:break
+  except (urllib.error.URLError,TimeoutError):
+   last_error=f'{phase} connection failed or timed out'
+  if attempt+1<attempts:time.sleep(15*(attempt+1))
+ raise RuntimeError(f'Official dataset {dataset_id}: {last_error} after download attempts. '
+                    'Check data.gov.sg availability and runner egress; no replacement coordinates were used.') from None
 
 def main():
  parser=argparse.ArgumentParser(description=__doc__)

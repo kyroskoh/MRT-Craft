@@ -16,6 +16,7 @@ def prepare(output):
   stage=Path(name)
   for folder in ['dist','data','scripts','tests','docs']:shutil.copytree(ROOT/folder,stage/folder,ignore=shutil.ignore_patterns('__pycache__'))
   shutil.copy(ROOT/'package.json',stage/'package.json')
+  for document in ROOT.glob('*.md'):shutil.copy(document,stage/document.name)
   network=json.loads((stage/'data/network.json').read_text());maintenance.apply_update(network,update);network['version']='SG-2026-12-26';(stage/'data/network.json').write_text(json.dumps(network,indent=2)+'\n')
   run(['node','scripts/build-network.mjs'],stage)
   (stage/'official.pdf').write_bytes(pdf)
