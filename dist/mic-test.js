@@ -1,6 +1,6 @@
 // Mic test: checks this browser and device step by step so a player can see why dictation does or
 // does not work. Runs entirely in the page; audio is only measured for a level meter, never stored.
-import {browserName,startTimeout} from './dictation.js?v=2.15.12';
+import {browserName,startTimeout} from './dictation.js?v=2.18.1';
 
 const Recognition=()=>globalThis.SpeechRecognition??globalThis.webkitSpeechRecognition;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));

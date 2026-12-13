@@ -4,9 +4,11 @@ The latest user requirements supersede sequential crafting instructions below. T
 
 ---
 
-# MRT Craft — AI Development Prompt
+# MRT Craft — original AI development brief
 
 > Connect. Discover. Optimize.
+
+> Historical design brief: the implementation override above and current README take precedence over the original crafting, scoring and mode proposals below. Daily puzzles now use one shared endpoint pair across all three objectives. Journey Planner can optionally use the isolated unofficial future network.
 
 ## 1. Product vision and branding
 

@@ -1,10 +1,14 @@
 # Changelog
 
-All notable changes are documented here, following Keep a Changelog and Semantic Versioning. The app/package version is v2.15.12; no GitHub tagged release has been published. Deployment tracks `main`.
+All notable changes are documented here, following Keep a Changelog and Semantic Versioning. The app/package version is v2.18.1; no GitHub tagged release has been published. Deployment tracks `main`.
 
 ## [Unreleased]
 
-## [2.15.12] — 2026-12-04
+### Added
+- Source-verified TEL5/DTL3e preparation workflow scheduled for 26 December 2026 at 00:00 SGT, with an isolated build and validated artifact. Activation timing remains pending; production data stays unchanged.
+- Record official noon passenger-service time and the reviewed source map hash; preparation fails closed on missing official geodata.
+
+## [2.18.1] — 2026-12-13
 
 ### Added
 - Mic test (below Network & data notes, and linked from Help): checks the browser, secure page, microphone permission, a live microphone level, and real speech recognition with each event shown, then says what to do. The speech check runs from its own tap because some browsers only start speech recognition from a tap.
@@ -12,6 +16,70 @@ All notable changes are documented here, following Keep a Changelog and Semantic
 ### Fixed
 - The microphone could appear to listen for 15 seconds while nothing was happening. Some browsers (often Chromium-based ones without Google's speech service) expose speech recognition but never start it: no start, error or end event fires. Dictation now treats no sign of life within 4 seconds as not started, checks the microphone to report a blocked or missing microphone, and otherwise names the browser and suggests Google Chrome, Safari (with Siri & Dictation on) or the keyboard's microphone key.
 - The mic button is shown in every browser; where speech recognition is missing (Firefox, some in-app browsers) a tap explains why instead of the button being hidden. Network and Siri & Dictation errors now say what to check.
+
+## [2.18.0] — 2026-12-07
+
+### Added
+
+- Journey Planner option to include future lines and stations from the verified optional scenario pack, with station search, dictation, waypoints, three route comparisons and a highlighted future map.
+
+### Fixed
+
+- Official geodata requests, bounded retries and signed-link renewal after HTTP failures; the station-release rehearsal includes required documentation and tests the selected network snapshot.
+- Markdown grammar, unclear station-preparation wording and stale descriptions of planner and future-network behavior.
+
+## [2.17.3] — 2026-12-05
+
+### Changed
+- Start/reset official schematics at the full LTA network overview. Compute minimum zoom from the available viewport and refit on resize when the user has not manually zoomed/panned. Retain the close-up limit and hidden-answer mechanics.
+- Experimental Fit map shows the entire scenario network and allows zooming out beyond native scale.
+
+## [2.17.2] — 2026-12-05
+
+### Fixed
+- Restore the daily countdown in the mobile challenge header, with a compact two-column layout and explicit 00:00 SGT reset label. It appears in Daily mode through the sidebar-collapse breakpoint and updates every second without screen-reader announcements on each tick.
+
+## [2.17.1] — 2026-12-05
+
+### Changed
+- Map instructions show Scroll to zoom at desktop widths and Pinch to zoom at mobile widths (900px and below), updating automatically on resize. Applies to normal/crowded official hints and experimental maps.
+
+## [2.17.0] — 2026-12-05
+
+### Changed
+- Render the official schematic using extracted LTA badge rectangles, label/code baselines, font sizes and line breaks. Text and badges scale in the same coordinate system as the tracks, preserving contiguous interchange markers.
+- Bypass generic distance, track-clearance and overlap suppression for authored official labels; known station names stay visible in their source positions. Progressive guessing still omits hidden station names.
+- Extend the reproducible PDF extractor and validate every active station label and badge, with visual review of Paya Lebar’s layout.
+
+## [2.16.3] — 2026-12-05
+
+### Fixed
+- Remove invented dotted name leaders from the official schematic, retaining the extracted LTA label positions. Geographic guides start outside the badge and are limited to eight screen pixels with shorter dots.
+
+## [2.16.2] — 2026-12-05
+
+### Changed
+- Official schematic station names use positions, sides and line breaks extracted from the LTA source PDF for all 184 active stations. Crowded labels defer rather than relocating; geographic and future-model layouts retain their separate placement rules.
+- Add a reproducible station-label extractor that rejects incomplete PDF coverage.
+
+## [2.16.1] — 2026-12-05
+
+### Changed
+- Constrain official and experimental schematic zoom to Leaflet CRS.Simple levels 0–1.5, in quarter-level steps, preserving panning and limiting the view to roughly 1–2.83 times native schematic scale. Fit/reset also obey these bounds; Geographic retains its separate range.
+
+## [2.16.0] — 2026-12-05
+
+### Changed
+- Round track bends with bounded quadratic curves in official and experimental schematics while retaining station endpoints; collision checks sample the curves.
+- Replace truncated track ends with service anchors instead of drawing spur-like tethers. Place code badges on their official anchors with interchange links.
+- Keep label offsets stable across pan/zoom; crowded labels defer rather than switching sides.
+- Bundle jglim/IdentityFont reconstructed LTA-Identity WOFF2 for station typography, with attribution and Source Sans 3 fallback.
+
+## [2.15.12] — 2026-12-05
+
+### Fixed
+- Preserve official service-specific interchange geometry instead of pulling all tracks to a shared station centre. This removes the CCL spur/kink at Marina Bay and applies to every official schematic edge.
+- Verify all track ends against their own service anchors, including Marina Bay NS27/TE20/CC33, with the official LTA SM-26-01-EN reference.
 
 ## [2.15.11] — 2026-12-04
 

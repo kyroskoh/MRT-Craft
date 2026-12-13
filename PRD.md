@@ -6,11 +6,11 @@ This document describes standard station-guessing puzzles. Current mode coverage
 
 A player sees a start station and destination on a mostly hidden map. Search/select any station by name/code to submit a guess. Valid station guesses are never restricted to adjacency or input sequence. Each unique intermediate station is revealed on the map; only known neighbouring stations connect. Guesses are permanent for that attempt.
 
-The player wins when revealed stations contain a complete optimal route. This is discovery of all intermediate stations, not choosing only interchanges or automatically expanding segments. Wrong guesses reveal their location and consume attempts. Duplicate guesses, endpoints and invalid names do not. Exhausted attempts or giving up ends the attempt and reveals the answer.
+The player wins when revealed stations contain a complete optimal route. This is discovery of all intermediate stations, not choosing only interchanges or automatically expanding segments. Wrong guesses reveal their location and consume attempts. Duplicate guesses, endpoints and invalid names do not. Exhausting attempts or giving up ends the attempt and reveals the answer.
 
 ## Feedback
 
-Connected, on-route-but-not-connected, nearby detour, off course. The two latter thresholds are original transparent rules; see ALGORITHMS.md. Out-of-order correct stations are retained and connect once gaps are found. Their original feedback stays in history.
+Connected, on-route-but-not-connected, nearby detour, off course. The latter two thresholds are original transparent rules; see ALGORITHMS.md. Out-of-order correct stations are retained and connect once gaps are found. Their original feedback stays in history.
 
 ## Map
 
@@ -18,7 +18,7 @@ Official LTA vector schematic, with interaction inspired by MRTle: coast, sea, s
 
 ## Other modes
 
-Daily/archived puzzles have isolated saved attempts; Unlimited chooses nontrivial random pairs; Custom supports endpoints/share links; Planner is separate and may reveal complete routes. Line Run draws a complete MRT route with difficulty-based random targets and names-only input. Experimental uses a separate optional future-network model.
+Daily/archived puzzles have isolated saved attempts; Unlimited chooses nontrivial random pairs; Custom supports endpoints/share links; Planner shows complete routes and can optionally include future lines and stations from the unofficial scenario. Line Run draws a complete MRT route with difficulty-based random targets and names-only input. Experimental uses a separate optional future-network model.
 
 ## Acceptance
 

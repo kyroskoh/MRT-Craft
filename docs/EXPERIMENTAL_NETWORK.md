@@ -7,13 +7,17 @@ A separate what-if game, not an update to the official active network. The **Fut
 ## Optional downloads and play
 
 1. Open Experimental from MRT Craft's navigation.
-2. Choose Download & load pack (about 120 KB). The official game does not fetch or precache this pack.
+2. Choose Download & load pack. The button shows the current download size. Standard puzzles do not fetch or precache this pack.
 3. Pick start/destination stations and one of the three objectives. All intermediate stations must be guessed in any order, using the same core game rules.
 4. Share the experimental puzzle URL, download the adapted reference SVG, or save the JSON pack. These are separate from the official LTA map.
 
 Line styles distinguish existing/planned scenario edges, studied/guessed layouts and fully speculative links. Search/route cards identify station tiers. Existing positions and curves match the LTA vector map; future positions and schematic overlays are approximate and do not claim real track alignments. Future movements assume 2.5 minutes, initial wait 3 minutes and service changes 7 minutes; existing context uses the existing game timing model. Branches, infills and service families are simplified. No live fares, operations or future travel advice is supplied.
 
 ![Experimental future-network page with a random puzzle loaded](screenshots/experimental-desktop.png)
+
+## Journey Planner option
+
+In the main app, open **Journey planner** and enable **Include future lines and stations**. The planner loads the same verified model on demand, then offers its stations in origin, destination, waypoint and speech searches. Compare all three objectives and select **Show this journey** to highlight the chosen future route. Results identify the model as unofficial and hypothetical. Disable the option to return to the active graph. Existing endpoints are preserved where possible; future-only endpoints reset and a future-only waypoint is cleared. Official daily data and puzzle attempts are unchanged.
 
 ## Provenance and adaptations
 
@@ -35,7 +39,7 @@ npm test
 npm run validate:map
 ```
 
-Review the source revision/license and all model changes before updating raw files. Update the pinned commit and revision in the builder. The builder writes `dist/experimental/packs/future-2050.json` and its byte-count/SHA-256 manifest. The download loader verifies the digest before use. Keep official activation rules in `docs/STATION_MAINTENANCE.md`; an experimental station must never be promoted into the active graph merely because it appears here.
+Review the source revision and licence and all model changes before updating raw files. Update the pinned commit and revision in the builder. The builder writes `dist/experimental/packs/future-2050.json` and its byte-count/SHA-256 manifest. The download loader verifies the digest before use. Keep official activation rules in `docs/STATION_MAINTENANCE.md`; an experimental station must never be promoted into the active graph merely because it appears here.
 
 ## Isolation and offline storage
 
