@@ -6,7 +6,16 @@ import fitz,json,re,subprocess,sys,math
 from pathlib import Path
 root=Path(__file__).resolve().parents[1]
 network=json.loads(subprocess.check_output(['node','--input-type=module','-e',"import{stations}from'./dist/network.js';import{ltaMap}from'./dist/lta-map-data.js';console.log(JSON.stringify({stations,coords:ltaMap.coords}))"],cwd=root,text=True))
-page=fitz.open(sys.argv[1])[0];words=page.get_text('words');spans=[s for b in page.get_text('dict')['blocks'] for l in b.get('lines',[]) for s in l['spans']];norm=lambda s:re.sub('[^a-z0-9]','',s.lower())
+# LTA publishes later system-map editions scaled down (SM-26-02-EN is 405.35 pt wide; SM-26-01-EN was the
+# 5614.75 pt authored size). Every threshold here is in authored units, so show a scaled-down page at the
+# authored size before reading it. The PDF file itself, and its SHA-256, are unchanged.
+AUTHORED_WIDTH=5614.75
+def authored_page(path):
+ source=fitz.open(path);page=source[0]
+ if abs(page.rect.width-AUTHORED_WIDTH)<1:return page
+ scale=AUTHORED_WIDTH/page.rect.width;design=fitz.open();target=design.new_page(width=page.rect.width*scale,height=page.rect.height*scale);target.show_pdf_page(target.rect,source,0)
+ authored_page.keep=(source,design);return target
+page=authored_page(sys.argv[1]);words=page.get_text('words');spans=[s for b in page.get_text('dict')['blocks'] for l in b.get('lines',[]) for s in l['spans']];norm=lambda s:re.sub('[^a-z0-9]','',s.lower())
 labels={}
 for id,station in network['stations'].items():
  target=norm(station['name']);matches=[]

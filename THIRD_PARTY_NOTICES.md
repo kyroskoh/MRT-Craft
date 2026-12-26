@@ -2,8 +2,10 @@
 
 ## Official LTA vector map
 
-The map base and extracted schematic line geometry are adapted from LTA's official Singapore system map **SM-26-01-EN**, English CCL6 edition (21 July 2026):
-https://www.lta.gov.sg/content/dam/ltagov/getting_around/public_transport/rail_network/pdf/SM_EN_(Ver210726)_CCL6.pdf
+The map base and extracted schematic line geometry are adapted from LTA's official Singapore system map **SM-26-02-EN**, English TEL-DTL3e edition (26 November 2026):
+https://www.lta.gov.sg/content/dam/ltagov/getting_around/public_transport/rail_network/pdf/SM_EN_(Ver251126)_TEL-DTL3e.pdf
+
+Earlier releases used SM-26-01-EN, English CCL6 edition (21 July 2026): https://www.lta.gov.sg/content/dam/ltagov/getting_around/public_transport/rail_network/pdf/SM_EN_(Ver210726)_CCL6.pdf
 
 © 2026 Land Transport Authority, Singapore. The source map and derived vector artwork are not covered by this repository's MIT software licence. The game removes unrevealed text, crops the title/legend, and adds interactive gameplay labels; it is an adaptation, not an unmodified official travel map. No LTA endorsement is claimed. Source terms: https://www.lta.gov.sg/content/ltagov/en/terms-of-use.html
 

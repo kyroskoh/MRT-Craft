@@ -22,7 +22,7 @@ def prepare(output):
   (stage/'official.pdf').write_bytes(pdf)
   maintenance.download_dataset(catalog['geodata']['footprints'],stage/'footprints.geojson');maintenance.download_dataset(catalog['geodata']['exits'],stage/'exits.geojson')
   run(['python3','scripts/import_geo_stations.py','footprints.geojson','exits.geojson'],stage)
-  run(['python3','scripts/import_lta_map.py','official.pdf','--source-url',url,'--map-id','SM-26-01-EN'],stage)
+  run(['python3','scripts/import_lta_map.py','official.pdf','--source-url',url,'--map-id',update['mapReview']['revision']],stage)
   run(['python3','scripts/import-lta-labels.py','official.pdf'],stage)
   run(['node','scripts/validate-map.mjs','--expected-map-sha',sha],stage)
   run(['node','scripts/generate-pronunciation-reference.mjs'],stage)

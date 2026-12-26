@@ -35,7 +35,7 @@ Before a network update, check operator/LTA opening and closure notices, update 
 
 ## Vector and geographic data
 
-Official vector source: https://www.lta.gov.sg/content/dam/ltagov/getting_around/public_transport/rail_network/pdf/SM_EN_(Ver210726)_CCL6.pdf (SM-26-01-EN). Schematic anchors and source curves use CRS.Simple. Geographic points derive from URA footprint dataset d_9a6bdc9d93bd041eb0cfbb6a8cb3248f and LTA exits d_b39d3a0871985372d7e1637193335da5 on data.gov.sg. Footprint centroids / exit means represent stations, not surveyed platforms or track geometry. See docs/STATION_MAINTENANCE.md for reproduction.
+Official vector source: https://www.lta.gov.sg/content/dam/ltagov/getting_around/public_transport/rail_network/pdf/SM_EN_(Ver251126)_TEL-DTL3e.pdf (SM-26-02-EN, 26 November 2026 TEL-DTL3e edition). It is the SM-26-01-EN design published at 1/13.85 scale; the importers read it at the authored 5614.75 pt size, so anchors match SM-26-01-EN within 0.19 map units. Schematic anchors and source curves use CRS.Simple. Geographic points derive from URA footprint dataset d_9a6bdc9d93bd041eb0cfbb6a8cb3248f and LTA exits d_b39d3a0871985372d7e1637193335da5 on data.gov.sg. Footprint centroids / exit means represent stations, not surveyed platforms or track geometry. See docs/STATION_MAINTENANCE.md for reproduction.
 
 ## Out-of-paid-area interchange audit — 4 December 2026
 

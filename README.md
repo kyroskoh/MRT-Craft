@@ -7,7 +7,7 @@
 [![Play MRT Craft](https://img.shields.io/badge/Play-MRT_Craft-98c379)](https://kyroskoh.github.io/MRT-Craft/)
 [![Code license: MIT](https://img.shields.io/badge/Code_license-MIT-blue)](LICENSE)
 
-**Status:** Playable · **Release:** v2.18.1 · **Author:** [Kyros Koh](https://github.com/kyroskoh) · **Repository:** [kyroskoh/MRT-Craft](https://github.com/kyroskoh/MRT-Craft) · **Changelog:** [CHANGELOG.md](CHANGELOG.md)
+**Status:** Playable · **Release:** v2.19.0 · **Author:** [Kyros Koh](https://github.com/kyroskoh) · **Repository:** [kyroskoh/MRT-Craft](https://github.com/kyroskoh/MRT-Craft) · **Changelog:** [CHANGELOG.md](CHANGELOG.md)
 
 Find the missing connections. A search-based Singapore MRT/LRT map guessing game by Kyros Koh.
 
@@ -126,7 +126,7 @@ The automated suite covers routing, unordered guesses, alternative optimal route
 
 ## Accuracy and limits
 
-Snapshot SG-2026-12-03, 184 canonical physical stations. See DATA_SOURCES.md for sources and explicit line/time assumptions. No live disruptions, service hours, first/last-train checks, accessibility routing or operator-level service-pattern fidelity. Original off-route colour thresholds are documented; MRTle's private thresholds have not been copied or inferred as fact.
+Snapshot SG-2026-12-26, 187 canonical physical stations, including TE30 Bedok South, TE31/DT37 Sungei Bedok and DT36 Xilin, which opened on 26 December 2026. See DATA_SOURCES.md for sources and explicit line/time assumptions. No live disruptions, service hours, first/last-train checks, accessibility routing or operator-level service-pattern fidelity. Original off-route colour thresholds are documented; MRTle's private thresholds have not been copied or inferred as fact.
 
 Local progress and scores only; no server-verified leaderboard. Archived puzzles use this release's fixed graph. The earlier sequential crafting implementation is superseded: no adjacency-only input, same-line automatic expansion, drag-based route construction, undoing guesses or suggested next-station buttons remain in puzzle modes.
 

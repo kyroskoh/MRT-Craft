@@ -35,6 +35,7 @@ Edit dist/pronunciations.js, add meaningful dictation tests, then run node scrip
 | Bedok | be dock | app-regression |
 | Bedok North | — | Not reviewed |
 | Bedok Reservoir | — | Not reviewed |
+| Bedok South | — | Not reviewed |
 | Bencoolen | — | Not reviewed |
 | Bendemeer | — | Not reviewed |
 | Bishan | I want to go bishan lah | app-regression |
@@ -177,6 +178,7 @@ Edit dist/pronunciations.js, add meaningful dictation tests, then run node scrip
 | Stadium | — | Not reviewed |
 | Stevens | — | Not reviewed |
 | Sumang | — | Not reviewed |
+| Sungei Bedok | — | Not reviewed |
 | Tai Seng | — | Not reviewed |
 | Tampines | tam pee nis; tam pee knees | source-informed-respelling |
 | Tampines East | — | Not reviewed |
@@ -204,6 +206,7 @@ Edit dist/pronunciations.js, add meaningful dictation tests, then run node scrip
 | Woodlands North | — | Not reviewed |
 | Woodlands South | — | Not reviewed |
 | Woodleigh | — | Not reviewed |
+| Xilin | — | Not reviewed |
 | Yew Tee | — | Not reviewed |
 | Yio Chu Kang | you chew kang | app-regression |
 | Yishun | ee soon | app-regression |
