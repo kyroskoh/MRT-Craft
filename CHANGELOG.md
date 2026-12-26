@@ -21,6 +21,7 @@ All notable changes are documented here, following Keep a Changelog and Semantic
 
 ### Fixed
 - Daily progress saved before a network update (such as the 26 December station opening) is found again, instead of looking unplayed.
+- Dates use one format everywhere ("Sat, 26 Dec 2026"), whatever the device's language or region. This covers the day bar, the challenge date, the calendar's Jump to a date field (previously the browser's own format, e.g. 12/26/2026) and shared results, which now read "Daily #725 · Sat, 26 Dec 2026".
 
 ## [2.19.0] — 2026-12-26
 

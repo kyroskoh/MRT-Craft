@@ -43,3 +43,4 @@ test('daily difficulty follows smooth noise and every future puzzle fits its lev
  const a=stationNoise('start','jurongeast','2027-01-01'),b=stationNoise('start','jurongeast','2027-01-02');assert.ok(a>=0&&a<=1&&Math.abs(a-b)<.35);
 });
 test('daily manifest rejects unknown difficulty levels',()=>{assert.throws(()=>validateDailyData({schemaVersion:2,timeZone:'Asia/Singapore',puzzles:[{date:'2027-01-01',from:'jurongeast',to:'expo',level:'impossible'}]},stations),/difficulty/);});
+test('every date is shown in one locale-independent format',async()=>{const {formatDay}=await import('../dist/daily.js');assert.equal(formatDay('2026-12-26'),'Sat, 26 Dec 2026');assert.equal(formatDay('2025-01-01'),'Wed, 1 Jan 2025');assert.equal(formatDay('2026-02-30'),'');assert.equal(formatDay(''),'');});
