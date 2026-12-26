@@ -140,3 +140,10 @@ dialog .journey-stations{margin:14px 0 20px}dialog details>summary{min-height:44
 .daily-nav,.back-to-today{grid-column:1/-1}
 .daily-nav .daily-nav-label strong,.daily-nav .daily-nav-label small{white-space:nowrap}
 .back-to-today{padding:10px 14px;font-size:13px}
+.calendar-day{position:relative}
+.calendar-level{display:block;position:absolute;left:22%;right:22%;bottom:5px;height:4px;border-radius:2px;background:var(--level)}
+.level-legend .calendar-level{position:static;display:inline-block;width:14px;margin:0 4px 0 6px;vertical-align:middle}
+.level-easy{--level:#e6e6e6}.level-medium{--level:#a6a6a6}.level-hard{--level:#666}.level-expert{--level:#262626;box-shadow:0 0 0 1px #8a8a8a}
+body.light .level-easy{--level:#d9d9d9;box-shadow:0 0 0 1px #bbb}body.light .level-expert{box-shadow:none}
+.level-legend{display:inline-block;margin-top:6px;font-size:11px}
+.calendar-day:disabled{opacity:1;color:color-mix(in srgb,var(--muted) 45%,transparent);border-color:color-mix(in srgb,var(--border) 45%,transparent)}
