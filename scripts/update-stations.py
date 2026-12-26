@@ -15,6 +15,21 @@ def official_text(url):
   if urllib.parse.urlparse(response.url).hostname not in ALLOWED:raise ValueError('Unexpected notice redirect')
   raw=response.read(4_000_000).decode('utf-8','replace')
  return normalize(raw),hashlib.sha256(raw.encode()).hexdigest()
+# Official wording that service has started: a past-tense verb, or LTA's "completes ... opening" phrasing.
+CONFIRMS=re.compile(r'\b(opened|commenced|began|started)\b|\bcompletes\b.*\bopening\b')
+def confirmations(update):
+ '''Official confirmations: each {url, excerpt, stations}. A legacy confirmationUrl/Excerpt pair must cover every station.'''
+ items=[dict(c) for c in update.get('confirmations') or []]
+ if update.get('confirmationUrl') and update.get('confirmationExcerpt'):items.append({'url':update['confirmationUrl'],'excerpt':update['confirmationExcerpt'],'stations':[s['name'] for s in update['stations']]})
+ return items
+def confirmation_verified(update,fetch=official_text):
+ '''True only if every station is covered by an official page that quotes the excerpt verbatim, names
+ that station, and states that service opened. Returns (verified, page hashes).'''
+ covered,hashes=set(),[]
+ for item in confirmations(update):
+  body,sha=fetch(item['url']);hashes.append(sha);excerpt=normalize(item['excerpt'])
+  if excerpt in body and CONFIRMS.search(excerpt) and item.get('stations') and all(normalize(n) in body for n in item['stations']):covered|=set(item['stations'])
+ return bool(hashes) and covered>={s['name'] for s in update['stations']},hashes
 def eligible(update,as_of,verified=False):
  try:return update.get('status')=='opened' and date(update['openingDate'])<=date(as_of) and verified
  except (ValueError,TypeError,KeyError):return False
@@ -111,8 +126,8 @@ def main():
   if not args.offline:
    try:
     announcement,sha=official_text(update['announcementUrl']);entry['announcementSha256']=sha;entry['announcementStationMentions']={s['name']:normalize(s['name']) in announcement for s in update['stations']}
-    if update.get('status')=='opened' and update.get('confirmationUrl') and update.get('confirmationExcerpt'):
-     body,sha=official_text(update['confirmationUrl']);excerpt=normalize(update['confirmationExcerpt']);verified=excerpt in body and bool(re.search(r'\b(opened|commenced|began|started)\b',excerpt)) and all(normalize(s['name']) in body for s in update['stations']);entry['confirmationSha256']=sha
+    if update.get('status')=='opened' and confirmations(update):
+     verified,hashes=confirmation_verified(update);entry['confirmationSha256']=hashes
    except Exception as error:entry['error']=str(error)
   entry['openingConfirmed']=eligible(update,args.as_of,verified);entry['mapDesignReviewed']=map_review_ready(update,catalog['officialMapUrl'],args.as_of);entry['eligible']=entry['openingConfirmed'] and entry['mapDesignReviewed'];entry['reason']='Public opening and official map redesign reviewed; effective date reached' if entry['eligible'] else 'Not activated: opening evidence/date or confirmed official map review is missing; future designs are subject to change'
   report['checks'].append(entry)
@@ -135,7 +150,7 @@ def main():
     if args.refresh_map:
      url=catalog['officialMapUrl']
      if urllib.parse.urlparse(url).scheme!='https' or urllib.parse.urlparse(url).hostname not in {'www.lta.gov.sg','lta.gov.sg'}:raise ValueError('Vector PDF must come from LTA')
-     (temp/'map.pdf').write_bytes(urllib.request.urlopen(url,timeout=60).read());subprocess.run(['python',str(ROOT/'scripts/import_lta_map.py'),str(temp/'map.pdf'),'--source-url',url,'--map-id',approved[-1]['mapReview']['revision'] if approved else 'SM-26-01-EN'],cwd=ROOT,check=True)
+     (temp/'map.pdf').write_bytes(urllib.request.urlopen(url,timeout=60).read());subprocess.run(['python',str(ROOT/'scripts/import_lta_map.py'),str(temp/'map.pdf'),'--source-url',url,'--map-id',approved[-1]['mapReview']['revision'] if approved else next((u['mapReview']['revision'] for u in catalog['announcements'] if (u.get('mapReview') or {}).get('officialMapUrl')==url),'SM-26-02-EN')],cwd=ROOT,check=True)
   if args.apply and approved or args.refresh_map or args.refresh_geodata:
    command=['node','scripts/validate-map.mjs']
    if args.apply and approved:command+=['--expected-map-sha',approved[-1]['mapReview']['sha256']]

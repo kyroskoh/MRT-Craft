@@ -1,8 +1,8 @@
 {
-  "version": "SG-2026-12-03",
+  "version": "SG-2026-12-26",
   "lines": {
     "NS": {
-      "name": "North–South",
+      "name": "North\u2013South",
       "color": "#e95460",
       "minutes": 2.6,
       "codes": [
@@ -37,7 +37,7 @@
       "names": "Jurong East|Bukit Batok|Bukit Gombak|Choa Chu Kang|Yew Tee|Kranji|Marsiling|Woodlands|Admiralty|Sembawang|Canberra|Yishun|Khatib|Yio Chu Kang|Ang Mo Kio|Bishan|Braddell|Toa Payoh|Novena|Newton|Orchard|Somerset|Dhoby Ghaut|City Hall|Raffles Place|Marina Bay|Marina South Pier"
     },
     "EW": {
-      "name": "East–West",
+      "name": "East\u2013West",
       "color": "#25a985",
       "minutes": 2.5,
       "start": 1,
@@ -131,10 +131,49 @@
       "color": "#5986ed",
       "minutes": 2.2,
       "start": 1,
-      "names": "Bukit Panjang|Cashew|Hillview|Hume|Beauty World|King Albert Park|Sixth Avenue|Tan Kah Kee|Botanic Gardens|Stevens|Newton|Little India|Rochor|Bugis|Promenade|Bayfront|Downtown|Telok Ayer|Chinatown|Fort Canning|Bencoolen|Jalan Besar|Bendemeer|Geylang Bahru|Mattar|MacPherson|Ubi|Kaki Bukit|Bedok North|Bedok Reservoir|Tampines West|Tampines|Tampines East|Upper Changi|Expo"
+      "names": "Bukit Panjang|Cashew|Hillview|Hume|Beauty World|King Albert Park|Sixth Avenue|Tan Kah Kee|Botanic Gardens|Stevens|Newton|Little India|Rochor|Bugis|Promenade|Bayfront|Downtown|Telok Ayer|Chinatown|Fort Canning|Bencoolen|Jalan Besar|Bendemeer|Geylang Bahru|Mattar|MacPherson|Ubi|Kaki Bukit|Bedok North|Bedok Reservoir|Tampines West|Tampines|Tampines East|Upper Changi|Expo|Xilin|Sungei Bedok",
+      "codes": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37
+      ]
     },
     "TE": {
-      "name": "Thomson–East Coast",
+      "name": "Thomson\u2013East Coast",
       "color": "#bb9278",
       "minutes": 2.5,
       "codes": [
@@ -164,9 +203,11 @@
         26,
         27,
         28,
-        29
+        29,
+        30,
+        31
       ],
-      "names": "Woodlands North|Woodlands|Woodlands South|Springleaf|Lentor|Mayflower|Bright Hill|Upper Thomson|Caldecott|Stevens|Napier|Orchard Boulevard|Orchard|Great World|Havelock|Outram Park|Maxwell|Shenton Way|Marina Bay|Gardens by the Bay|Tanjong Rhu|Katong Park|Tanjong Katong|Marine Parade|Marine Terrace|Siglap|Bayshore"
+      "names": "Woodlands North|Woodlands|Woodlands South|Springleaf|Lentor|Mayflower|Bright Hill|Upper Thomson|Caldecott|Stevens|Napier|Orchard Boulevard|Orchard|Great World|Havelock|Outram Park|Maxwell|Shenton Way|Marina Bay|Gardens by the Bay|Tanjong Rhu|Katong Park|Tanjong Katong|Marine Parade|Marine Terrace|Siglap|Bayshore|Bedok South|Sungei Bedok"
     },
     "BP": {
       "name": "Bukit Panjang LRT",

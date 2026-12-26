@@ -1,12 +1,22 @@
 # Changelog
 
-All notable changes are documented here, following Keep a Changelog and Semantic Versioning. The app/package version is v2.18.1; no GitHub tagged release has been published. Deployment tracks `main`.
+All notable changes are documented here, following Keep a Changelog and Semantic Versioning. The app/package version is v2.19.0; no GitHub tagged release has been published. Deployment tracks `main`.
 
 ## [Unreleased]
 
 ### Added
 - Source-verified TEL5/DTL3e preparation workflow scheduled for 26 December 2026 at 00:00 SGT, with an isolated build and validated artifact. Activation timing remains pending; production data stays unchanged.
 - Record official noon passenger-service time and the reviewed source map hash; preparation fails closed on missing official geodata.
+
+## [2.19.0] — 2026-12-26
+
+### Added
+- TE30 Bedok South, TE31/DT37 Sungei Bedok and DT36 Xilin, which opened for passenger service at 12:00 SGT on 26 December 2026 (TEL Stage 5 and the Downtown Line 3 Extension). Daily, Unlimited, Line run, Custom puzzles and the Journey planner now use the 187-station network (snapshot SG-2026-12-26); Sungei Bedok is the new TEL–DTL interchange and eastern terminus of both lines. Published daily puzzles are unchanged.
+- Official map SM-26-02-EN (LTA, 26 November 2026, TEL-DTL3e edition) replaces SM-26-01-EN for station positions, track geometry, labels and code badges. WGS84 locations for the new stations come from official URA station footprints on data.gov.sg (LTA's exits dataset does not list them yet).
+
+### Changed
+- Opening evidence can combine several official pages: `confirmations` lists each LTA page, its verbatim excerpt and the stations it names, and together they must cover every station. LTA's "completes … opening" wording is accepted alongside opened, commenced, began and started. The TEL5/DTL3e entry is confirmed by LTA's Downtown Line 2 and 3 Extensions and Thomson-East Coast Line pages.
+- The map and label importers read scaled-down LTA editions at the authored 5614.75 pt size, so SM-26-02-EN (published 13.85 times smaller) imports with unchanged thresholds; its anchors match SM-26-01-EN within 0.19 map units.
 
 ## [2.18.1] — 2026-12-13
 

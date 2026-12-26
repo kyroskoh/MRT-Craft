@@ -1,11 +1,20 @@
-"""Extract vector geometry from LTA SM-26-01-EN; no rasterization or invented georeferencing.
+"""Extract vector geometry from an official LTA system map (SM-26-01-EN or later); no rasterization or invented georeferencing.
 Usage: python scripts/import_lta_map.py /path/to/official.pdf
 Requires PyMuPDF. Download URL and third-party notice are in DATA_SOURCES.md.
 """
 import fitz,json,re,math,heapq,subprocess,sys,hashlib,argparse
 from pathlib import Path
 parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('pdf');parser.add_argument('--source-url',default='https://www.lta.gov.sg/content/dam/ltagov/getting_around/public_transport/rail_network/pdf/SM_EN_(Ver210726)_CCL6.pdf');parser.add_argument('--map-id',default='SM-26-01-EN');args=parser.parse_args()
-pdf=fitz.open(args.pdf);page=pdf[0];drawings=page.get_drawings();factor=.25
+# LTA publishes later system-map editions scaled down (SM-26-02-EN is 405.35 pt wide; SM-26-01-EN was the
+# 5614.75 pt authored size). Every threshold here is in authored units, so show a scaled-down page at the
+# authored size before reading it. The PDF file itself, and its SHA-256, are unchanged.
+AUTHORED_WIDTH=5614.75
+def authored_page(path):
+ source=fitz.open(path);page=source[0]
+ if abs(page.rect.width-AUTHORED_WIDTH)<1:return page
+ scale=AUTHORED_WIDTH/page.rect.width;design=fitz.open();target=design.new_page(width=page.rect.width*scale,height=page.rect.height*scale);target.show_pdf_page(target.rect,source,0)
+ authored_page.keep=(source,design);return target
+page=authored_page(args.pdf);drawings=page.get_drawings();factor=.25
 page_size=[round(page.rect.width*factor,3),round(page.rect.height*factor,3)]
 repo=Path(__file__).resolve().parents[1]
 network=json.loads(subprocess.check_output(['node','--input-type=module','-e',"import {stations,edges} from './dist/network.js';console.log(JSON.stringify({stations,edges}))"],cwd=repo,text=True))
