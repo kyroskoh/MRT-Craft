@@ -1,5 +1,5 @@
 import {allowsStation} from './transit-filter.js';
-import {stations,edges,solve} from './network.js?v=2.19.0';
+import {stations,edges,solve} from './network.js?v=2.20.0';
 
 // Core rules have no dependency on the DOM or storage. Inject tiny graphs in tests.
 export function createGuessEngine(network={stations,edges,solve}) {

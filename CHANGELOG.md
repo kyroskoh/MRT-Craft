@@ -1,12 +1,24 @@
 # Changelog
 
-All notable changes are documented here, following Keep a Changelog and Semantic Versioning. The app/package version is v2.19.0; no GitHub tagged release has been published. Deployment tracks `main`.
+All notable changes are documented here, following Keep a Changelog and Semantic Versioning. The app/package version is v2.20.0; no GitHub tagged release has been published. Deployment tracks `main`.
 
 ## [Unreleased]
 
 ### Added
 - Source-verified TEL5/DTL3e preparation workflow scheduled for 26 December 2026 at 00:00 SGT, with an isolated build and validated artifact. Activation timing remains pending; production data stays unchanged.
 - Record official noon passenger-service time and the reviewed source map hash; preparation fails closed on missing official geodata.
+
+## [2.20.0] — 2026-12-26
+
+### Added
+- Past daily puzzles are easier to reach: a **Past puzzles** button opens the calendar, and a day bar under the challenge shows the puzzle number and date with previous/next-day arrows. **Back to today's puzzle** appears whenever an earlier day is open. Future days stay locked until 00:00 SGT.
+
+### Changed
+- Future daily puzzles (27 December 2026 onwards) are regenerated so they no longer repeat. The old calendar cycled through only 12 start/destination pairs. Each new day now uses a pair never used on any other day (in either direction), keeps a station away from start or destination duty for at least 21 days, and only names stations open on that date (CCL6 from 12 July 2026; TEL5/DTL3e from 26 December 2026). Today's and earlier puzzles are unchanged, so saved progress and ✓ marks are kept.
+- The daily generator uses a better-mixed seeded random source (Mulberry32), so neighbouring dates no longer cluster on similar stations. `generate-daily-puzzles.mjs --rebuild-from DATE` regenerates unpublished dates from DATE onwards.
+
+### Fixed
+- Daily progress saved before a network update (such as the 26 December station opening) is found again, instead of looking unplayed.
 
 ## [2.19.0] — 2026-12-26
 

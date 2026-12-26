@@ -127,3 +127,16 @@ dialog .journey-stations{margin:14px 0 20px}dialog details>summary{min-height:44
 .mic-transcript{min-height:1.2em;font-family:var(--station-font);font-weight:600}
 .mic-actions{display:flex;flex-wrap:wrap;gap:8px}.mic-summary{margin-top:12px;font-weight:600}
 .inline-link{display:inline;padding:0;min-height:0;text-decoration:underline;font:inherit;color:var(--accent)}
+.daily-nav{display:grid;grid-template-columns:44px 1fr 44px;align-items:center;gap:8px;margin-top:12px;padding:6px;border:1px solid var(--border);border-radius:16px}
+.daily-nav>button{height:44px;padding:0;font-size:24px;line-height:1}
+.daily-nav>button:disabled{opacity:.3;cursor:default}
+.daily-nav .daily-nav-label{display:flex;flex-direction:column;align-items:center;gap:2px;border:0;background:transparent;height:auto;font-size:14px;padding:4px}
+.daily-nav .daily-nav-label small{font-size:10px;letter-spacing:1px;color:var(--muted)}
+.daily-nav .daily-nav-label strong{font:500 15px 'Space Grotesk',sans-serif}
+.daily-nav.past{border-color:var(--accent)}
+.daily-nav.past small{color:var(--accent)}
+.back-to-today{width:100%;margin-top:8px}
+.daily-nav.hidden,.back-to-today.hidden{display:none}
+.daily-nav,.back-to-today{grid-column:1/-1}
+.daily-nav .daily-nav-label strong,.daily-nav .daily-nav-label small{white-space:nowrap}
+.back-to-today{padding:10px 14px;font-size:13px}

@@ -15,4 +15,6 @@ export function untilSingaporeMidnight(now=Date.now()){return DAY_MS-((Number(no
 export function currentDailyDate(selected,now=Date.now(),followToday=true){return followToday?singaporeDate(now):selected;}
 
 export function dailyAttemptKey(date,objective,networkVersion,pair){return `guess-v2:daily:${date}:${objective}:${networkVersion}:${pair.from}:${pair.to}`;}
-export function dailyAttempt(games,date,objective,networkVersion,pair){const key=dailyAttemptKey(date,objective,networkVersion,pair),legacy=`guess-v2:daily:${date}:${objective}:${networkVersion}`,matches=g=>g&&g.from===pair.from&&g.to===pair.to&&g.objective===objective&&!g.excludeLRT;if(matches(games[key]))return {key,game:games[key]};if(matches(games[legacy]))return {key:legacy,game:games[legacy]};return {key,game:null};}
+export function dailyAttempt(games,date,objective,networkVersion,pair){const key=dailyAttemptKey(date,objective,networkVersion,pair),legacy=`guess-v2:daily:${date}:${objective}:${networkVersion}`,matches=g=>g&&g.from===pair.from&&g.to===pair.to&&g.objective===objective&&!g.excludeLRT;if(matches(games[key]))return {key,game:games[key]};if(matches(games[legacy]))return {key:legacy,game:games[legacy]};
+ // Progress saved under an earlier network snapshot (e.g. before new stations opened) still belongs to this day's puzzle.
+ const prefix=`guess-v2:daily:${date}:${objective}:`,earlier=Object.keys(games).filter(k=>k.startsWith(prefix)&&matches(games[k])).sort().pop();if(earlier)return {key:earlier,game:games[earlier]};return {key,game:null};}
