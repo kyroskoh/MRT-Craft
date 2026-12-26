@@ -1,12 +1,27 @@
 # Changelog
 
-All notable changes are documented here, following Keep a Changelog and Semantic Versioning. The app/package version is v2.19.0; no GitHub tagged release has been published. Deployment tracks `main`.
+All notable changes are documented here, following Keep a Changelog and Semantic Versioning. The app/package version is v2.20.0; no GitHub tagged release has been published. Deployment tracks `main`.
 
 ## [Unreleased]
 
 ### Added
 - Source-verified TEL5/DTL3e preparation workflow scheduled for 26 December 2026 at 00:00 SGT, with an isolated build and validated artifact. Activation timing remains pending; production data stays unchanged.
 - Record official noon passenger-service time and the reviewed source map hash; preparation fails closed on missing official geodata.
+
+## [2.20.0] — 2026-12-26
+
+### Added
+- Past daily puzzles are easier to reach: a **Past puzzles** button opens the calendar, and a day bar under the challenge shows the puzzle number and date with previous/next-day arrows. **Back to today's puzzle** appears whenever an earlier day is open. Future days stay locked until 00:00 SGT.
+- Daily difficulty levels driven by pseudo-random greyscale noise. A smooth 1-D value-noise curve over the calendar (a 5-day wave plus a 2-day ripple) gives each future day a value from light (0) to dark (1), which sets its level: **Easy** 4–8 stops with at most 1 change, **Medium** 9–13 stops with 1–2 changes, **Hard** 14–19 stops with 2+ changes, **Expert** 20–28 stops with 2+ changes. Difficulty drifts over the days rather than jumping, and the same level lasts at most 8 days. The day bar names the level, and the calendar shows each day's grey difficulty strip, including a forecast for locked future days.
+- Start and destination stations come from two noise fields over the island's map (3-D value noise across east–west, north–south and time). Stations in the darker regions are more likely to be picked, and the regions drift day by day, so the calendar has regional streaks instead of scattered picks.
+
+### Changed
+- Future daily puzzles (27 December 2026 onwards) are regenerated so they no longer repeat. The old calendar cycled through only 12 start/destination pairs. Each new day now uses a pair never used on any other day (in either direction), keeps a station away from start or destination duty for at least 21 days, and only names stations open on that date (CCL6 from 12 July 2026; TEL5/DTL3e from 26 December 2026). Today's and earlier puzzles are unchanged, so saved progress and ✓ marks are kept.
+- The daily generator uses a better-mixed seeded random source (Mulberry32), so neighbouring dates no longer cluster on similar stations. `generate-daily-puzzles.mjs --rebuild-from DATE` regenerates unpublished dates from DATE onwards.
+
+### Fixed
+- Daily progress saved before a network update (such as the 26 December station opening) is found again, instead of looking unplayed.
+- Dates use one format everywhere ("Sat, 26 Dec 2026"), whatever the device's language or region. This covers the day bar, the challenge date, the calendar's Jump to a date field (previously the browser's own format, e.g. 12/26/2026) and shared results, which now read "Daily #725 · Sat, 26 Dec 2026".
 
 ## [2.19.0] — 2026-12-26
 

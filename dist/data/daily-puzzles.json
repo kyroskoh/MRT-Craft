@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "networkVersion": "SG-2026-12-03",
+  "networkVersion": "SG-2026-12-26",
   "timeZone": "Asia/Singapore",
   "puzzles": [
     {
@@ -3630,1853 +3630,2223 @@
     },
     {
       "date": "2026-12-27",
-      "from": "jurongeast",
-      "to": "bendemeer"
+      "from": "jalanbesar",
+      "to": "layar",
+      "level": "hard"
     },
     {
       "date": "2026-12-28",
-      "from": "punggol",
-      "to": "buonavista"
+      "from": "dover",
+      "to": "stadium",
+      "level": "medium"
     },
     {
       "date": "2026-12-29",
-      "from": "woodlandssouth",
-      "to": "esplanade"
+      "from": "kingalbertpark",
+      "to": "clarkequay",
+      "level": "easy"
     },
     {
       "date": "2026-12-30",
-      "from": "punggolcoast",
-      "to": "harbourfront"
+      "from": "tampineseast",
+      "to": "serangoon",
+      "level": "medium"
     },
     {
       "date": "2026-12-31",
-      "from": "bayshore",
-      "to": "botanicgardens"
+      "from": "admiralty",
+      "to": "meridian",
+      "level": "hard"
     },
     {
       "date": "2027-01-01",
-      "from": "punggol",
-      "to": "buonavista"
+      "from": "nibong",
+      "to": "kallang",
+      "level": "hard"
     },
     {
       "date": "2027-01-02",
-      "from": "woodlandssouth",
-      "to": "esplanade"
+      "from": "downtown",
+      "to": "bakau",
+      "level": "hard"
     },
     {
       "date": "2027-01-03",
-      "from": "jurongeast",
-      "to": "changiairport"
+      "from": "punggolpoint",
+      "to": "brasbasah",
+      "level": "hard"
     },
     {
       "date": "2027-01-04",
-      "from": "punggolcoast",
-      "to": "harbourfront"
+      "from": "siglap",
+      "to": "macpherson",
+      "level": "medium"
     },
     {
       "date": "2027-01-05",
-      "from": "bukitpanjang",
-      "to": "expo"
+      "from": "compassvale",
+      "to": "kranji",
+      "level": "hard"
     },
     {
       "date": "2027-01-06",
-      "from": "tuaslink",
-      "to": "bendemeer"
+      "from": "rumbia",
+      "to": "bangkit",
+      "level": "expert"
     },
     {
       "date": "2027-01-07",
-      "from": "choachukang",
-      "to": "marineparade"
+      "from": "tampineswest",
+      "to": "sumang",
+      "level": "hard"
     },
     {
       "date": "2027-01-08",
-      "from": "jurongeast",
-      "to": "bendemeer"
+      "from": "tongkang",
+      "to": "somerset",
+      "level": "medium"
     },
     {
       "date": "2027-01-09",
-      "from": "punggol",
-      "to": "buonavista"
+      "from": "bendemeer",
+      "to": "caldecott",
+      "level": "medium"
     },
     {
       "date": "2027-01-10",
-      "from": "sengkang",
-      "to": "marinabay"
+      "from": "marinabay",
+      "to": "bedok",
+      "level": "medium"
     },
     {
       "date": "2027-01-11",
-      "from": "pasirris",
-      "to": "jookoon"
+      "from": "gulcircle",
+      "to": "lakeside",
+      "level": "easy"
     },
     {
       "date": "2027-01-12",
-      "from": "bayshore",
-      "to": "botanicgardens"
+      "from": "pasirpanjang",
+      "to": "bencoolen",
+      "level": "easy"
     },
     {
       "date": "2027-01-13",
-      "from": "tuaslink",
-      "to": "bendemeer"
+      "from": "sengkang",
+      "to": "angmokio",
+      "level": "easy"
     },
     {
       "date": "2027-01-14",
-      "from": "choachukang",
-      "to": "marineparade"
+      "from": "farmway",
+      "to": "dakota",
+      "level": "medium"
     },
     {
       "date": "2027-01-15",
-      "from": "punggolcoast",
-      "to": "harbourfront"
+      "from": "cashew",
+      "to": "potongpasir",
+      "level": "medium"
     },
     {
       "date": "2027-01-16",
-      "from": "bukitpanjang",
-      "to": "expo"
+      "from": "xilin",
+      "to": "braddell",
+      "level": "medium"
     },
     {
       "date": "2027-01-17",
-      "from": "woodlands",
-      "to": "beautyworld"
+      "from": "bartley",
+      "to": "thanggam",
+      "level": "medium"
     },
     {
       "date": "2027-01-18",
-      "from": "sengkang",
-      "to": "marinabay"
+      "from": "bedokreservoir",
+      "to": "yiochukang",
+      "level": "medium"
     },
     {
       "date": "2027-01-19",
-      "from": "pasirris",
-      "to": "jookoon"
+      "from": "novena",
+      "to": "woodleigh",
+      "level": "easy"
     },
     {
       "date": "2027-01-20",
-      "from": "woodlandssouth",
-      "to": "esplanade"
+      "from": "farrerpark",
+      "to": "commonwealth",
+      "level": "easy"
     },
     {
       "date": "2027-01-21",
-      "from": "jurongeast",
-      "to": "changiairport"
+      "from": "kakibukit",
+      "to": "layar",
+      "level": "medium"
     },
     {
       "date": "2027-01-22",
-      "from": "punggolcoast",
-      "to": "harbourfront"
+      "from": "tuaswestroad",
+      "to": "petir",
+      "level": "hard"
     },
     {
       "date": "2027-01-23",
-      "from": "bukitpanjang",
-      "to": "expo"
+      "from": "katongpark",
+      "to": "damai",
+      "level": "hard"
     },
     {
       "date": "2027-01-24",
-      "from": "woodlands",
-      "to": "beautyworld"
+      "from": "kingalbertpark",
+      "to": "samudera",
+      "level": "hard"
     },
     {
       "date": "2027-01-25",
-      "from": "choachukang",
-      "to": "marineparade"
+      "from": "kembangan",
+      "to": "jalanbesar",
+      "level": "easy"
     },
     {
       "date": "2027-01-26",
-      "from": "jurongeast",
-      "to": "bendemeer"
+      "from": "newton",
+      "to": "telokblangah",
+      "level": "easy"
     },
     {
       "date": "2027-01-27",
-      "from": "punggol",
-      "to": "buonavista"
+      "from": "redhill",
+      "to": "cantonment",
+      "level": "easy"
     },
     {
       "date": "2027-01-28",
-      "from": "woodlandssouth",
-      "to": "esplanade"
+      "from": "senja",
+      "to": "bukitgombak",
+      "level": "easy"
     },
     {
       "date": "2027-01-29",
-      "from": "jurongeast",
-      "to": "changiairport"
+      "from": "buangkok",
+      "to": "lavender",
+      "level": "medium"
     },
     {
       "date": "2027-01-30",
-      "from": "bayshore",
-      "to": "botanicgardens"
+      "from": "tongkang",
+      "to": "tampineseast",
+      "level": "hard"
     },
     {
       "date": "2027-01-31",
-      "from": "tuaslink",
-      "to": "bendemeer"
+      "from": "upperthomson",
+      "to": "fajar",
+      "level": "hard"
     },
     {
       "date": "2027-02-01",
-      "from": "jurongeast",
-      "to": "bendemeer"
+      "from": "tanjongpagar",
+      "to": "kadaloor",
+      "level": "hard"
     },
     {
       "date": "2027-02-02",
-      "from": "punggol",
-      "to": "buonavista"
+      "from": "hillview",
+      "to": "cityhall",
+      "level": "medium"
     },
     {
       "date": "2027-02-03",
-      "from": "woodlands",
-      "to": "beautyworld"
+      "from": "napier",
+      "to": "bishan",
+      "level": "easy"
     },
     {
       "date": "2027-02-04",
-      "from": "sengkang",
-      "to": "marinabay"
+      "from": "tanjongrhu",
+      "to": "mountbatten",
+      "level": "easy"
     },
     {
       "date": "2027-02-05",
-      "from": "pasirris",
-      "to": "jookoon"
+      "from": "lakeside",
+      "to": "clarkequay",
+      "level": "medium"
     },
     {
       "date": "2027-02-06",
-      "from": "bayshore",
-      "to": "botanicgardens"
+      "from": "cashew",
+      "to": "boonlay",
+      "level": "medium"
     },
     {
       "date": "2027-02-07",
-      "from": "tuaslink",
-      "to": "bendemeer"
+      "from": "bangkit",
+      "to": "chinesegarden",
+      "level": "medium"
     },
     {
       "date": "2027-02-08",
-      "from": "choachukang",
-      "to": "marineparade"
+      "from": "littleindia",
+      "to": "changiairport",
+      "level": "medium"
     },
     {
       "date": "2027-02-09",
-      "from": "punggolcoast",
-      "to": "harbourfront"
+      "from": "downtown",
+      "to": "rochor",
+      "level": "easy"
     },
     {
       "date": "2027-02-10",
-      "from": "woodlands",
-      "to": "beautyworld"
+      "from": "dhobyghaut",
+      "to": "bartley",
+      "level": "easy"
     },
     {
       "date": "2027-02-11",
-      "from": "sengkang",
-      "to": "marinabay"
+      "from": "havelock",
+      "to": "commonwealth",
+      "level": "easy"
     },
     {
       "date": "2027-02-12",
-      "from": "pasirris",
-      "to": "jookoon"
+      "from": "gardensbythebay",
+      "to": "bedoknorth",
+      "level": "medium"
     },
     {
       "date": "2027-02-13",
-      "from": "punggol",
-      "to": "buonavista"
+      "from": "tanahmerah",
+      "to": "fortcanning",
+      "level": "medium"
     },
     {
       "date": "2027-02-14",
-      "from": "woodlandssouth",
-      "to": "esplanade"
+      "from": "potongpasir",
+      "to": "bukitbatok",
+      "level": "medium"
     },
     {
       "date": "2027-02-15",
-      "from": "jurongeast",
-      "to": "changiairport"
+      "from": "katongpark",
+      "to": "mattar",
+      "level": "medium"
     },
     {
       "date": "2027-02-16",
-      "from": "punggolcoast",
-      "to": "harbourfront"
+      "from": "lorongchuan",
+      "to": "shentonway",
+      "level": "medium"
     },
     {
       "date": "2027-02-17",
-      "from": "bukitpanjang",
-      "to": "expo"
+      "from": "orchardboulevard",
+      "to": "bayfront",
+      "level": "easy"
     },
     {
       "date": "2027-02-18",
-      "from": "tuaslink",
-      "to": "bendemeer"
+      "from": "jalanbesar",
+      "to": "eunos",
+      "level": "easy"
     },
     {
       "date": "2027-02-19",
-      "from": "choachukang",
-      "to": "marineparade"
+      "from": "redhill",
+      "to": "marineparade",
+      "level": "medium"
     },
     {
       "date": "2027-02-20",
-      "from": "punggol",
-      "to": "buonavista"
+      "from": "pasirpanjang",
+      "to": "kovan",
+      "level": "medium"
     },
     {
       "date": "2027-02-21",
-      "from": "woodlandssouth",
-      "to": "esplanade"
+      "from": "petir",
+      "to": "farrerpark",
+      "level": "medium"
     },
     {
       "date": "2027-02-22",
-      "from": "sengkang",
-      "to": "marinabay"
+      "from": "teckwhye",
+      "to": "onenorth",
+      "level": "medium"
     },
     {
       "date": "2027-02-23",
-      "from": "pasirris",
-      "to": "jookoon"
+      "from": "woodlandssouth",
+      "to": "kentridge",
+      "level": "medium"
     },
     {
       "date": "2027-02-24",
-      "from": "bayshore",
-      "to": "botanicgardens"
+      "from": "stadium",
+      "to": "tanjongkatong",
+      "level": "easy"
     },
     {
       "date": "2027-02-25",
-      "from": "tuaslink",
-      "to": "bendemeer"
+      "from": "somerset",
+      "to": "princeedwardroad",
+      "level": "easy"
     },
     {
       "date": "2027-02-26",
-      "from": "choachukang",
-      "to": "marineparade"
+      "from": "tanjongpagar",
+      "to": "tankahkee",
+      "level": "easy"
     },
     {
       "date": "2027-02-27",
-      "from": "jurongeast",
-      "to": "bendemeer"
+      "from": "yiochukang",
+      "to": "greatworld",
+      "level": "easy"
     },
     {
       "date": "2027-02-28",
-      "from": "bukitpanjang",
-      "to": "expo"
+      "from": "hume",
+      "to": "jelapang",
+      "level": "easy"
     },
     {
       "date": "2027-03-01",
-      "from": "jurongeast",
-      "to": "changiairport"
+      "from": "marsiling",
+      "to": "segar",
+      "level": "medium"
     },
     {
       "date": "2027-03-02",
-      "from": "punggolcoast",
-      "to": "harbourfront"
+      "from": "bencoolen",
+      "to": "siglap",
+      "level": "medium"
     },
     {
       "date": "2027-03-03",
-      "from": "bukitpanjang",
-      "to": "expo"
+      "from": "tampineswest",
+      "to": "fernvale",
+      "level": "hard"
     },
     {
       "date": "2027-03-04",
-      "from": "woodlands",
-      "to": "beautyworld"
+      "from": "keathong",
+      "to": "thanggam",
+      "level": "expert"
     },
     {
       "date": "2027-03-05",
-      "from": "sengkang",
-      "to": "marinabay"
+      "from": "samudera",
+      "to": "pending",
+      "level": "expert"
     },
     {
       "date": "2027-03-06",
-      "from": "jurongeast",
-      "to": "bendemeer"
+      "from": "layar",
+      "to": "fajar",
+      "level": "expert"
     },
     {
       "date": "2027-03-07",
-      "from": "punggol",
-      "to": "buonavista"
+      "from": "samkee",
+      "to": "bangkit",
+      "level": "expert"
     },
     {
       "date": "2027-03-08",
-      "from": "woodlandssouth",
-      "to": "esplanade"
+      "from": "sooteck",
+      "to": "bukitpanjang",
+      "level": "hard"
     },
     {
       "date": "2027-03-09",
-      "from": "jurongeast",
-      "to": "changiairport"
+      "from": "dakota",
+      "to": "punggolcoast",
+      "level": "medium"
     },
     {
       "date": "2027-03-10",
-      "from": "bukitpanjang",
-      "to": "expo"
+      "from": "woodlands",
+      "to": "hillview",
+      "level": "medium"
     },
     {
       "date": "2027-03-11",
-      "from": "tuaslink",
-      "to": "bendemeer"
+      "from": "admiralty",
+      "to": "buangkok",
+      "level": "medium"
     },
     {
       "date": "2027-03-12",
-      "from": "choachukang",
-      "to": "marineparade"
+      "from": "rochor",
+      "to": "marinasouthpier",
+      "level": "easy"
     },
     {
       "date": "2027-03-13",
-      "from": "jurongeast",
-      "to": "bendemeer"
+      "from": "esplanade",
+      "to": "cantonment",
+      "level": "easy"
     },
     {
       "date": "2027-03-14",
-      "from": "punggol",
-      "to": "buonavista"
+      "from": "mayflower",
+      "to": "kovan",
+      "level": "easy"
     },
     {
       "date": "2027-03-15",
-      "from": "woodlandssouth",
-      "to": "esplanade"
+      "from": "boonlay",
+      "to": "dhobyghaut",
+      "level": "medium"
     },
     {
       "date": "2027-03-16",
-      "from": "sengkang",
-      "to": "marinabay"
+      "from": "kadaloor",
+      "to": "labradorpark",
+      "level": "expert"
     },
     {
       "date": "2027-03-17",
-      "from": "pasirris",
-      "to": "jookoon"
+      "from": "southview",
+      "to": "sumang",
+      "level": "expert"
     },
     {
       "date": "2027-03-18",
-      "from": "bayshore",
-      "to": "botanicgardens"
+      "from": "coraledge",
+      "to": "bayshore",
+      "level": "expert"
     },
     {
       "date": "2027-03-19",
-      "from": "tuaslink",
-      "to": "bendemeer"
+      "from": "tampineseast",
+      "to": "farmway",
+      "level": "hard"
     },
     {
       "date": "2027-03-20",
-      "from": "punggolcoast",
-      "to": "harbourfront"
+      "from": "rumbia",
+      "to": "keppel",
+      "level": "hard"
     },
     {
       "date": "2027-03-21",
-      "from": "bukitpanjang",
-      "to": "expo"
+      "from": "havelock",
+      "to": "damai",
+      "level": "hard"
     },
     {
       "date": "2027-03-22",
-      "from": "woodlands",
-      "to": "beautyworld"
+      "from": "meridian",
+      "to": "dover",
+      "level": "hard"
     },
     {
       "date": "2027-03-23",
-      "from": "sengkang",
-      "to": "marinabay"
+      "from": "marineterrace",
+      "to": "kupang",
+      "level": "expert"
     },
     {
       "date": "2027-03-24",
-      "from": "pasirris",
-      "to": "jookoon"
+      "from": "tanahmerah",
+      "to": "oasis",
+      "level": "hard"
     },
     {
       "date": "2027-03-25",
-      "from": "punggol",
-      "to": "buonavista"
+      "from": "farrerpark",
+      "to": "riviera",
+      "level": "medium"
     },
     {
       "date": "2027-03-26",
-      "from": "woodlandssouth",
-      "to": "esplanade"
+      "from": "fernvale",
+      "to": "payalebar",
+      "level": "medium"
     },
     {
       "date": "2027-03-27",
-      "from": "jurongeast",
-      "to": "changiairport"
+      "from": "stevens",
+      "to": "springleaf",
+      "level": "easy"
     },
     {
       "date": "2027-03-28",
-      "from": "punggolcoast",
-      "to": "harbourfront"
+      "from": "marineparade",
+      "to": "jalanbesar",
+      "level": "medium"
     },
     {
       "date": "2027-03-29",
-      "from": "bukitpanjang",
-      "to": "expo"
+      "from": "nibong",
+      "to": "newton",
+      "level": "hard"
     },
     {
       "date": "2027-03-30",
-      "from": "choachukang",
-      "to": "marineparade"
+      "from": "renjong",
+      "to": "bedoksouth",
+      "level": "hard"
     },
     {
       "date": "2027-03-31",
-      "from": "jurongeast",
-      "to": "bendemeer"
+      "from": "samkee",
+      "to": "bencoolen",
+      "level": "hard"
     },
     {
       "date": "2027-04-01",
-      "from": "woodlandssouth",
-      "to": "esplanade"
+      "from": "simei",
+      "to": "petir",
+      "level": "expert"
     },
     {
       "date": "2027-04-02",
-      "from": "jurongeast",
-      "to": "changiairport"
+      "from": "ranggung",
+      "to": "gulcircle",
+      "level": "expert"
     },
     {
       "date": "2027-04-03",
-      "from": "punggolcoast",
-      "to": "harbourfront"
+      "from": "pasirpanjang",
+      "to": "samudera",
+      "level": "expert"
     },
     {
       "date": "2027-04-04",
-      "from": "bayshore",
-      "to": "botanicgardens"
+      "from": "bedoknorth",
+      "to": "cove",
+      "level": "medium"
     },
     {
       "date": "2027-04-05",
-      "from": "tuaslink",
-      "to": "bendemeer"
+      "from": "sengkang",
+      "to": "promenade",
+      "level": "medium"
     },
     {
       "date": "2027-04-06",
-      "from": "choachukang",
-      "to": "marineparade"
+      "from": "layar",
+      "to": "bedokreservoir",
+      "level": "hard"
     },
     {
       "date": "2027-04-07",
-      "from": "jurongeast",
-      "to": "bendemeer"
+      "from": "canberra",
+      "to": "farrerroad",
+      "level": "medium"
     },
     {
       "date": "2027-04-08",
-      "from": "punggol",
-      "to": "buonavista"
+      "from": "tiongbahru",
+      "to": "choachukang",
+      "level": "medium"
     },
     {
       "date": "2027-04-09",
-      "from": "woodlands",
-      "to": "beautyworld"
+      "from": "coraledge",
+      "to": "woodleigh",
+      "level": "medium"
     },
     {
       "date": "2027-04-10",
-      "from": "pasirris",
-      "to": "jookoon"
+      "from": "queenstown",
+      "to": "beautyworld",
+      "level": "medium"
     },
     {
       "date": "2027-04-11",
-      "from": "bayshore",
-      "to": "botanicgardens"
+      "from": "keppel",
+      "to": "tanjongrhu",
+      "level": "easy"
     },
     {
       "date": "2027-04-12",
-      "from": "tuaslink",
-      "to": "bendemeer"
+      "from": "kadaloor",
+      "to": "tecklee",
+      "level": "easy"
     },
     {
       "date": "2027-04-13",
-      "from": "jurongeast",
-      "to": "changiairport"
+      "from": "stadium",
+      "to": "maxwell",
+      "level": "easy"
     },
     {
       "date": "2027-04-14",
-      "from": "punggolcoast",
-      "to": "harbourfront"
+      "from": "hawparvilla",
+      "to": "rafflesplace",
+      "level": "easy"
     },
     {
       "date": "2027-04-15",
-      "from": "bukitpanjang",
-      "to": "expo"
+      "from": "bartley",
+      "to": "novena",
+      "level": "easy"
     },
     {
       "date": "2027-04-16",
-      "from": "woodlands",
-      "to": "beautyworld"
+      "from": "hillview",
+      "to": "caldecott",
+      "level": "easy"
     },
     {
       "date": "2027-04-17",
-      "from": "sengkang",
-      "to": "marinabay"
+      "from": "farrerpark",
+      "to": "napier",
+      "level": "easy"
     },
     {
       "date": "2027-04-18",
-      "from": "jurongeast",
-      "to": "bendemeer"
+      "from": "bendemeer",
+      "to": "kovan",
+      "level": "easy"
     },
     {
       "date": "2027-04-19",
-      "from": "punggol",
-      "to": "buonavista"
+      "from": "bishan",
+      "to": "expo",
+      "level": "medium"
     },
     {
       "date": "2027-04-20",
-      "from": "jurongeast",
-      "to": "changiairport"
+      "from": "hume",
+      "to": "yishun",
+      "level": "medium"
     },
     {
       "date": "2027-04-21",
-      "from": "punggolcoast",
-      "to": "harbourfront"
+      "from": "phoenix",
+      "to": "tuascrescent",
+      "level": "hard"
     },
     {
       "date": "2027-04-22",
-      "from": "bukitpanjang",
-      "to": "expo"
+      "from": "bukitbatok",
+      "to": "changiairport",
+      "level": "expert"
     },
     {
       "date": "2027-04-23",
-      "from": "tuaslink",
-      "to": "bendemeer"
+      "from": "punggol",
+      "to": "bangkit",
+      "level": "expert"
     },
     {
       "date": "2027-04-24",
-      "from": "choachukang",
-      "to": "marineparade"
+      "from": "senja",
+      "to": "tuaswestroad",
+      "level": "hard"
     },
     {
       "date": "2027-04-25",
-      "from": "jurongeast",
-      "to": "bendemeer"
+      "from": "cashew",
+      "to": "lakeside",
+      "level": "medium"
     },
     {
       "date": "2027-04-26",
-      "from": "punggol",
-      "to": "buonavista"
+      "from": "nicollhighway",
+      "to": "tankahkee",
+      "level": "easy"
     },
     {
       "date": "2027-04-27",
-      "from": "woodlandssouth",
-      "to": "esplanade"
+      "from": "khatib",
+      "to": "tampineswest",
+      "level": "medium"
     },
     {
       "date": "2027-04-28",
-      "from": "sengkang",
-      "to": "marinabay"
+      "from": "bugis",
+      "to": "tongkang",
+      "level": "medium"
     },
     {
       "date": "2027-04-29",
-      "from": "pasirris",
-      "to": "jookoon"
+      "from": "telokblangah",
+      "to": "yiochukang",
+      "level": "medium"
     },
     {
       "date": "2027-04-30",
-      "from": "tuaslink",
-      "to": "bendemeer"
+      "from": "siglap",
+      "to": "tanahmerah",
+      "level": "easy"
     },
     {
       "date": "2027-05-01",
-      "from": "bukitpanjang",
-      "to": "expo"
+      "from": "shentonway",
+      "to": "lavender",
+      "level": "easy"
     },
     {
       "date": "2027-05-02",
-      "from": "woodlands",
-      "to": "beautyworld"
+      "from": "ubi",
+      "to": "pasirris",
+      "level": "easy"
     },
     {
       "date": "2027-05-03",
-      "from": "sengkang",
-      "to": "marinabay"
+      "from": "woodleigh",
+      "to": "cantonment",
+      "level": "medium"
     },
     {
       "date": "2027-05-04",
-      "from": "pasirris",
-      "to": "jookoon"
+      "from": "jurongeast",
+      "to": "kadaloor",
+      "level": "hard"
     },
     {
       "date": "2027-05-05",
-      "from": "bayshore",
-      "to": "botanicgardens"
+      "from": "pending",
+      "to": "rumbia",
+      "level": "expert"
     },
     {
       "date": "2027-05-06",
-      "from": "woodlandssouth",
-      "to": "esplanade"
+      "from": "segar",
+      "to": "chenglim",
+      "level": "expert"
     },
     {
       "date": "2027-05-07",
-      "from": "jurongeast",
-      "to": "changiairport"
+      "from": "fajar",
+      "to": "damai",
+      "level": "expert"
     },
     {
       "date": "2027-05-08",
-      "from": "punggolcoast",
-      "to": "harbourfront"
+      "from": "katongpark",
+      "to": "riviera",
+      "level": "expert"
     },
     {
       "date": "2027-05-09",
-      "from": "bukitpanjang",
-      "to": "expo"
+      "from": "tecklee",
+      "to": "esplanade",
+      "level": "hard"
     },
     {
       "date": "2027-05-10",
-      "from": "sengkang",
-      "to": "marinabay"
+      "from": "oasis",
+      "to": "canberra",
+      "level": "hard"
     },
     {
       "date": "2027-05-11",
-      "from": "jurongeast",
-      "to": "bendemeer"
+      "from": "fernvale",
+      "to": "promenade",
+      "level": "hard"
     },
     {
       "date": "2027-05-12",
-      "from": "punggol",
-      "to": "buonavista"
+      "from": "nibong",
+      "to": "boonlay",
+      "level": "expert"
     },
     {
       "date": "2027-05-13",
-      "from": "woodlandssouth",
-      "to": "esplanade"
+      "from": "thanggam",
+      "to": "marinasouthpier",
+      "level": "hard"
     },
     {
       "date": "2027-05-14",
-      "from": "jurongeast",
-      "to": "changiairport"
+      "from": "samkee",
+      "to": "botanicgardens",
+      "level": "medium"
     },
     {
       "date": "2027-05-15",
-      "from": "punggolcoast",
-      "to": "harbourfront"
+      "from": "novena",
+      "to": "mattar",
+      "level": "medium"
     },
     {
       "date": "2027-05-16",
-      "from": "bayshore",
-      "to": "botanicgardens"
+      "from": "marsiling",
+      "to": "orchardboulevard",
+      "level": "medium"
     },
     {
       "date": "2027-05-17",
-      "from": "tuaslink",
-      "to": "bendemeer"
+      "from": "bartley",
+      "to": "clarkequay",
+      "level": "easy"
     },
     {
       "date": "2027-05-18",
-      "from": "choachukang",
-      "to": "marineparade"
+      "from": "tanjongpagar",
+      "to": "jalanbesar",
+      "level": "easy"
     },
     {
       "date": "2027-05-19",
-      "from": "jurongeast",
-      "to": "bendemeer"
+      "from": "choachukang",
+      "to": "littleindia",
+      "level": "medium"
     },
     {
       "date": "2027-05-20",
-      "from": "woodlands",
-      "to": "beautyworld"
+      "from": "marineparade",
+      "to": "bakau",
+      "level": "expert"
     },
     {
       "date": "2027-05-21",
-      "from": "sengkang",
-      "to": "marinabay"
+      "from": "senja",
+      "to": "sumang",
+      "level": "expert"
     },
     {
       "date": "2027-05-22",
-      "from": "pasirris",
-      "to": "jookoon"
+      "from": "compassvale",
+      "to": "telokayer",
+      "level": "hard"
     },
     {
       "date": "2027-05-23",
-      "from": "bayshore",
-      "to": "botanicgardens"
+      "from": "bukitpanjang",
+      "to": "renjong",
+      "level": "hard"
     },
     {
       "date": "2027-05-24",
-      "from": "tuaslink",
-      "to": "bendemeer"
+      "from": "hougang",
+      "to": "bedok",
+      "level": "medium"
     },
     {
       "date": "2027-05-25",
-      "from": "jurongeast",
-      "to": "changiairport"
+      "from": "caldecott",
+      "to": "kupang",
+      "level": "medium"
     },
     {
       "date": "2027-05-26",
-      "from": "punggolcoast",
-      "to": "harbourfront"
+      "from": "serangoon",
+      "to": "yishun",
+      "level": "easy"
     },
     {
       "date": "2027-05-27",
-      "from": "bukitpanjang",
-      "to": "expo"
+      "from": "brighthill",
+      "to": "khatib",
+      "level": "easy"
     },
     {
       "date": "2027-05-28",
-      "from": "woodlands",
-      "to": "beautyworld"
+      "from": "sixthavenue",
+      "to": "cityhall",
+      "level": "easy"
     },
     {
       "date": "2027-05-29",
-      "from": "sengkang",
-      "to": "marinabay"
+      "from": "aljunied",
+      "to": "xilin",
+      "level": "easy"
     },
     {
       "date": "2027-05-30",
-      "from": "punggol",
-      "to": "buonavista"
+      "from": "kentridge",
+      "to": "lentor",
+      "level": "medium"
     },
     {
       "date": "2027-05-31",
-      "from": "woodlandssouth",
-      "to": "esplanade"
+      "from": "kadaloor",
+      "to": "woodleigh",
+      "level": "medium"
     },
     {
       "date": "2027-06-01",
-      "from": "punggolcoast",
-      "to": "harbourfront"
+      "from": "kangkar",
+      "to": "canberra",
+      "level": "medium"
     },
     {
       "date": "2027-06-02",
-      "from": "bukitpanjang",
-      "to": "expo"
+      "from": "bishan",
+      "to": "sungeibedok",
+      "level": "medium"
     },
     {
       "date": "2027-06-03",
-      "from": "woodlands",
-      "to": "beautyworld"
+      "from": "princeedwardroad",
+      "to": "dover",
+      "level": "medium"
     },
     {
       "date": "2027-06-04",
-      "from": "choachukang",
-      "to": "marineparade"
+      "from": "upperchangi",
+      "to": "marineterrace",
+      "level": "easy"
     },
     {
       "date": "2027-06-05",
-      "from": "jurongeast",
-      "to": "bendemeer"
+      "from": "kovan",
+      "to": "toapayoh",
+      "level": "easy"
     },
     {
       "date": "2027-06-06",
-      "from": "punggol",
-      "to": "buonavista"
+      "from": "yiochukang",
+      "to": "buangkok",
+      "level": "easy"
     },
     {
       "date": "2027-06-07",
-      "from": "woodlandssouth",
-      "to": "esplanade"
+      "from": "marymount",
+      "to": "clementi",
+      "level": "easy"
     },
     {
       "date": "2027-06-08",
-      "from": "jurongeast",
-      "to": "changiairport"
+      "from": "punggol",
+      "to": "layar",
+      "level": "easy"
     },
     {
       "date": "2027-06-09",
-      "from": "pasirris",
-      "to": "jookoon"
+      "from": "lavender",
+      "to": "changiairport",
+      "level": "medium"
     },
     {
       "date": "2027-06-10",
-      "from": "tuaslink",
-      "to": "bendemeer"
+      "from": "fernvale",
+      "to": "geylangbahru",
+      "level": "medium"
     },
     {
       "date": "2027-06-11",
-      "from": "choachukang",
-      "to": "marineparade"
+      "from": "rochor",
+      "to": "oasis",
+      "level": "medium"
     },
     {
       "date": "2027-06-12",
-      "from": "jurongeast",
-      "to": "bendemeer"
+      "from": "napier",
+      "to": "bangkit",
+      "level": "medium"
     },
     {
       "date": "2027-06-13",
-      "from": "bukitpanjang",
-      "to": "expo"
+      "from": "expo",
+      "to": "somerset",
+      "level": "medium"
     },
     {
       "date": "2027-06-14",
-      "from": "woodlands",
-      "to": "beautyworld"
+      "from": "samkee",
+      "to": "bedoksouth",
+      "level": "hard"
     },
     {
       "date": "2027-06-15",
-      "from": "sengkang",
-      "to": "marinabay"
+      "from": "fortcanning",
+      "to": "punggolpoint",
+      "level": "hard"
     },
     {
       "date": "2027-06-16",
-      "from": "pasirris",
-      "to": "jookoon"
+      "from": "compassvale",
+      "to": "marinasouthpier",
+      "level": "hard"
     },
     {
       "date": "2027-06-17",
-      "from": "bayshore",
-      "to": "botanicgardens"
+      "from": "eunos",
+      "to": "tankahkee",
+      "level": "medium"
     },
     {
       "date": "2027-06-18",
-      "from": "tuaslink",
-      "to": "bendemeer"
+      "from": "caldecott",
+      "to": "kembangan",
+      "level": "medium"
     },
     {
       "date": "2027-06-19",
-      "from": "jurongeast",
-      "to": "changiairport"
+      "from": "farrerpark",
+      "to": "upperthomson",
+      "level": "easy"
     },
     {
       "date": "2027-06-20",
-      "from": "bukitpanjang",
-      "to": "expo"
+      "from": "aljunied",
+      "to": "angmokio",
+      "level": "easy"
     },
     {
       "date": "2027-06-21",
-      "from": "woodlands",
-      "to": "beautyworld"
+      "from": "clarkequay",
+      "to": "tongkang",
+      "level": "medium"
     },
     {
       "date": "2027-06-22",
-      "from": "sengkang",
-      "to": "marinabay"
+      "from": "ubi",
+      "to": "braddell",
+      "level": "easy"
     },
     {
       "date": "2027-06-23",
-      "from": "jurongeast",
-      "to": "bendemeer"
+      "from": "shentonway",
+      "to": "orchardboulevard",
+      "level": "easy"
     },
     {
       "date": "2027-06-24",
-      "from": "punggol",
-      "to": "buonavista"
+      "from": "tampines",
+      "to": "macpherson",
+      "level": "easy"
     },
     {
       "date": "2027-06-25",
-      "from": "woodlandssouth",
-      "to": "esplanade"
+      "from": "harbourfront",
+      "to": "fajar",
+      "level": "hard"
     },
     {
       "date": "2027-06-26",
-      "from": "jurongeast",
-      "to": "changiairport"
+      "from": "brighthill",
+      "to": "bukitbatok",
+      "level": "medium"
     },
     {
       "date": "2027-06-27",
-      "from": "punggolcoast",
-      "to": "harbourfront"
+      "from": "woodlandssouth",
+      "to": "sixthavenue",
+      "level": "medium"
     },
     {
       "date": "2027-06-28",
-      "from": "bayshore",
-      "to": "botanicgardens"
+      "from": "punggolcoast",
+      "to": "mountbatten",
+      "level": "medium"
     },
     {
       "date": "2027-06-29",
-      "from": "tuaslink",
-      "to": "bendemeer"
+      "from": "gardensbythebay",
+      "to": "farmway",
+      "level": "hard"
     },
     {
       "date": "2027-06-30",
-      "from": "jurongeast",
-      "to": "bendemeer"
+      "from": "damai",
+      "to": "bayshore",
+      "level": "hard"
     },
     {
       "date": "2027-07-01",
-      "from": "jurongeast",
-      "to": "changiairport"
+      "from": "lentor",
+      "to": "hougang",
+      "level": "medium"
     },
     {
       "date": "2027-07-02",
-      "from": "pasirris",
-      "to": "jookoon"
+      "from": "kentridge",
+      "to": "fernvale",
+      "level": "hard"
     },
     {
       "date": "2027-07-03",
-      "from": "bayshore",
-      "to": "botanicgardens"
+      "from": "admiralty",
+      "to": "kadaloor",
+      "level": "hard"
     },
     {
       "date": "2027-07-04",
-      "from": "tuaslink",
-      "to": "bendemeer"
+      "from": "kangkar",
+      "to": "promenade",
+      "level": "hard"
     },
     {
       "date": "2027-07-05",
-      "from": "choachukang",
-      "to": "marineparade"
+      "from": "riviera",
+      "to": "pending",
+      "level": "expert"
     },
     {
       "date": "2027-07-06",
-      "from": "jurongeast",
-      "to": "bendemeer"
+      "from": "rumbia",
+      "to": "segar",
+      "level": "expert"
     },
     {
       "date": "2027-07-07",
-      "from": "bukitpanjang",
-      "to": "expo"
+      "from": "woodleigh",
+      "to": "phoenix",
+      "level": "hard"
     },
     {
       "date": "2027-07-08",
-      "from": "woodlands",
-      "to": "beautyworld"
+      "from": "bakau",
+      "to": "jurongeast",
+      "level": "hard"
     },
     {
       "date": "2027-07-09",
       "from": "sengkang",
-      "to": "marinabay"
+      "to": "kingalbertpark",
+      "level": "medium"
     },
     {
       "date": "2027-07-10",
-      "from": "bayshore",
-      "to": "botanicgardens"
+      "from": "kallang",
+      "to": "xilin",
+      "level": "easy"
     },
     {
       "date": "2027-07-11",
-      "from": "woodlandssouth",
-      "to": "esplanade"
+      "from": "hawparvilla",
+      "to": "chinesegarden",
+      "level": "easy"
     },
     {
       "date": "2027-07-12",
-      "from": "jurongeast",
-      "to": "changiairport"
+      "from": "havelock",
+      "to": "farrerroad",
+      "level": "easy"
     },
     {
       "date": "2027-07-13",
-      "from": "punggolcoast",
-      "to": "harbourfront"
+      "from": "beautyworld",
+      "to": "senja",
+      "level": "easy"
     },
     {
       "date": "2027-07-14",
-      "from": "bukitpanjang",
-      "to": "expo"
+      "from": "siglap",
+      "to": "expo",
+      "level": "easy"
     },
     {
       "date": "2027-07-15",
-      "from": "woodlands",
-      "to": "beautyworld"
+      "from": "brasbasah",
+      "to": "buonavista",
+      "level": "easy"
     },
     {
       "date": "2027-07-16",
-      "from": "choachukang",
-      "to": "marineparade"
+      "from": "outrampark",
+      "to": "napier",
+      "level": "easy"
     },
     {
       "date": "2027-07-17",
-      "from": "jurongeast",
-      "to": "bendemeer"
+      "from": "tampines",
+      "to": "ranggung",
+      "level": "hard"
     },
     {
       "date": "2027-07-18",
-      "from": "punggol",
-      "to": "buonavista"
+      "from": "bendemeer",
+      "to": "mayflower",
+      "level": "medium"
     },
     {
       "date": "2027-07-19",
-      "from": "woodlandssouth",
-      "to": "esplanade"
+      "from": "yiochukang",
+      "to": "renjong",
+      "level": "medium"
     },
     {
       "date": "2027-07-20",
-      "from": "punggolcoast",
-      "to": "harbourfront"
+      "from": "hume",
+      "to": "queenstown",
+      "level": "medium"
     },
     {
       "date": "2027-07-21",
-      "from": "bayshore",
-      "to": "botanicgardens"
+      "from": "tanjongrhu",
+      "to": "chenglim",
+      "level": "hard"
     },
     {
       "date": "2027-07-22",
-      "from": "tuaslink",
-      "to": "bendemeer"
+      "from": "commonwealth",
+      "to": "taiseng",
+      "level": "medium"
     },
     {
       "date": "2027-07-23",
-      "from": "choachukang",
-      "to": "marineparade"
+      "from": "yishun",
+      "to": "eunos",
+      "level": "medium"
     },
     {
       "date": "2027-07-24",
-      "from": "jurongeast",
-      "to": "bendemeer"
+      "from": "boonkeng",
+      "to": "macpherson",
+      "level": "easy"
     },
     {
       "date": "2027-07-25",
-      "from": "punggol",
-      "to": "buonavista"
+      "from": "mountbatten",
+      "to": "kovan",
+      "level": "easy"
     },
     {
       "date": "2027-07-26",
-      "from": "woodlands",
-      "to": "beautyworld"
+      "from": "marymount",
+      "to": "hillview",
+      "level": "easy"
     },
     {
       "date": "2027-07-27",
-      "from": "sengkang",
-      "to": "marinabay"
+      "from": "upperthomson",
+      "to": "marinabay",
+      "level": "easy"
     },
     {
       "date": "2027-07-28",
-      "from": "pasirris",
-      "to": "jookoon"
+      "from": "marsiling",
+      "to": "bukitbatok",
+      "level": "easy"
     },
     {
       "date": "2027-07-29",
-      "from": "bayshore",
-      "to": "botanicgardens"
+      "from": "orchardboulevard",
+      "to": "sembawang",
+      "level": "medium"
     },
     {
       "date": "2027-07-30",
-      "from": "jurongeast",
-      "to": "changiairport"
+      "from": "angmokio",
+      "to": "thanggam",
+      "level": "medium"
     },
     {
       "date": "2027-07-31",
-      "from": "punggolcoast",
-      "to": "harbourfront"
+      "from": "canberra",
+      "to": "farrerpark",
+      "level": "medium"
     },
     {
       "date": "2027-08-01",
-      "from": "woodlands",
-      "to": "beautyworld"
+      "from": "nicollhighway",
+      "to": "kadaloor",
+      "level": "hard"
     },
     {
       "date": "2027-08-02",
-      "from": "sengkang",
-      "to": "marinabay"
+      "from": "bukitpanjang",
+      "to": "coraledge",
+      "level": "expert"
     },
     {
       "date": "2027-08-03",
-      "from": "pasirris",
-      "to": "jookoon"
+      "from": "teckwhye",
+      "to": "sooteck",
+      "level": "expert"
     },
     {
       "date": "2027-08-04",
-      "from": "punggol",
-      "to": "buonavista"
+      "from": "boonlay",
+      "to": "samkee",
+      "level": "expert"
     },
     {
       "date": "2027-08-05",
-      "from": "woodlandssouth",
-      "to": "esplanade"
+      "from": "marineterrace",
+      "to": "fernvale",
+      "level": "expert"
     },
     {
       "date": "2027-08-06",
-      "from": "jurongeast",
-      "to": "changiairport"
+      "from": "keathong",
+      "to": "oasis",
+      "level": "expert"
     },
     {
       "date": "2027-08-07",
-      "from": "punggolcoast",
-      "to": "harbourfront"
+      "from": "aljunied",
+      "to": "keppel",
+      "level": "medium"
     },
     {
       "date": "2027-08-08",
-      "from": "bukitpanjang",
-      "to": "expo"
+      "from": "hollandvillage",
+      "to": "yewtee",
+      "level": "easy"
     },
     {
       "date": "2027-08-09",
-      "from": "tuaslink",
-      "to": "bendemeer"
+      "from": "tampines",
+      "to": "ubi",
+      "level": "easy"
     },
     {
       "date": "2027-08-10",
-      "from": "jurongeast",
-      "to": "bendemeer"
+      "from": "gardensbythebay",
+      "to": "payalebar",
+      "level": "easy"
     },
     {
       "date": "2027-08-11",
-      "from": "punggol",
-      "to": "buonavista"
+      "from": "rafflesplace",
+      "to": "toapayoh",
+      "level": "easy"
     },
     {
       "date": "2027-08-12",
-      "from": "woodlandssouth",
-      "to": "esplanade"
+      "from": "lakeside",
+      "to": "tuaswestroad",
+      "level": "easy"
     },
     {
       "date": "2027-08-13",
-      "from": "jurongeast",
-      "to": "changiairport"
+      "from": "farmway",
+      "to": "tanjongkatong",
+      "level": "hard"
     },
     {
       "date": "2027-08-14",
-      "from": "pasirris",
-      "to": "jookoon"
+      "from": "punggolpoint",
+      "to": "petir",
+      "level": "expert"
     },
     {
       "date": "2027-08-15",
-      "from": "bayshore",
-      "to": "botanicgardens"
+      "from": "southview",
+      "to": "tecklee",
+      "level": "expert"
     },
     {
       "date": "2027-08-16",
-      "from": "tuaslink",
-      "to": "bendemeer"
+      "from": "phoenix",
+      "to": "sumang",
+      "level": "expert"
     },
     {
       "date": "2027-08-17",
-      "from": "choachukang",
-      "to": "marineparade"
+      "from": "bencoolen",
+      "to": "layar",
+      "level": "hard"
     },
     {
       "date": "2027-08-18",
-      "from": "jurongeast",
-      "to": "bendemeer"
+      "from": "hillview",
+      "to": "clementi",
+      "level": "medium"
     },
     {
       "date": "2027-08-19",
-      "from": "bukitpanjang",
-      "to": "expo"
+      "from": "buonavista",
+      "to": "pioneer",
+      "level": "easy"
     },
     {
       "date": "2027-08-20",
-      "from": "sengkang",
-      "to": "marinabay"
+      "from": "brasbasah",
+      "to": "orchardboulevard",
+      "level": "easy"
     },
     {
       "date": "2027-08-21",
-      "from": "pasirris",
-      "to": "jookoon"
+      "from": "bugis",
+      "to": "upperthomson",
+      "level": "easy"
     },
     {
       "date": "2027-08-22",
-      "from": "bayshore",
-      "to": "botanicgardens"
+      "from": "cove",
+      "to": "cantonment",
+      "level": "hard"
     },
     {
       "date": "2027-08-23",
-      "from": "woodlandssouth",
-      "to": "esplanade"
+      "from": "novena",
+      "to": "pasirpanjang",
+      "level": "medium"
     },
     {
       "date": "2027-08-24",
-      "from": "jurongeast",
-      "to": "changiairport"
+      "from": "changiairport",
+      "to": "potongpasir",
+      "level": "medium"
     },
     {
       "date": "2027-08-25",
-      "from": "punggolcoast",
-      "to": "harbourfront"
+      "from": "kangkar",
+      "to": "macpherson",
+      "level": "medium"
     },
     {
       "date": "2027-08-26",
-      "from": "bukitpanjang",
-      "to": "expo"
+      "from": "tampineseast",
+      "to": "mountbatten",
+      "level": "medium"
     },
     {
       "date": "2027-08-27",
-      "from": "woodlands",
-      "to": "beautyworld"
+      "from": "upperchangi",
+      "to": "serangoon",
+      "level": "medium"
     },
     {
       "date": "2027-08-28",
-      "from": "choachukang",
-      "to": "marineparade"
+      "from": "kingalbertpark",
+      "to": "commonwealth",
+      "level": "easy"
     },
     {
       "date": "2027-08-29",
-      "from": "jurongeast",
-      "to": "bendemeer"
+      "from": "pasirris",
+      "to": "promenade",
+      "level": "medium"
     },
     {
       "date": "2027-08-30",
-      "from": "woodlandssouth",
-      "to": "esplanade"
+      "from": "bedok",
+      "to": "nibong",
+      "level": "hard"
     },
     {
       "date": "2027-08-31",
-      "from": "jurongeast",
-      "to": "changiairport"
+      "from": "tankahkee",
+      "to": "keathong",
+      "level": "medium"
     },
     {
       "date": "2027-09-01",
-      "from": "bukitpanjang",
-      "to": "expo"
+      "from": "tampineswest",
+      "to": "yiochukang",
+      "level": "medium"
     },
     {
       "date": "2027-09-02",
-      "from": "tuaslink",
-      "to": "bendemeer"
+      "from": "sixthavenue",
+      "to": "greatworld",
+      "level": "easy"
     },
     {
       "date": "2027-09-03",
-      "from": "choachukang",
-      "to": "marineparade"
+      "from": "kovan",
+      "to": "botanicgardens",
+      "level": "easy"
     },
     {
       "date": "2027-09-04",
-      "from": "jurongeast",
-      "to": "bendemeer"
+      "from": "bukitpanjang",
+      "to": "bukitbatok",
+      "level": "easy"
     },
     {
       "date": "2027-09-05",
-      "from": "punggol",
-      "to": "buonavista"
+      "from": "farrerroad",
+      "to": "choachukang",
+      "level": "easy"
     },
     {
       "date": "2027-09-06",
-      "from": "woodlandssouth",
-      "to": "esplanade"
+      "from": "siglap",
+      "to": "tanjongrhu",
+      "level": "easy"
     },
     {
       "date": "2027-09-07",
-      "from": "sengkang",
-      "to": "marinabay"
+      "from": "lakeside",
+      "to": "jelapang",
+      "level": "medium"
     },
     {
       "date": "2027-09-08",
-      "from": "pasirris",
-      "to": "jookoon"
+      "from": "somerset",
+      "to": "nicollhighway",
+      "level": "easy"
     },
     {
       "date": "2027-09-09",
-      "from": "bayshore",
-      "to": "botanicgardens"
+      "from": "dover",
+      "to": "telokblangah",
+      "level": "easy"
     },
     {
       "date": "2027-09-10",
-      "from": "choachukang",
-      "to": "marineparade"
+      "from": "telokayer",
+      "to": "kentridge",
+      "level": "easy"
     },
     {
       "date": "2027-09-11",
-      "from": "punggolcoast",
-      "to": "harbourfront"
+      "from": "bencoolen",
+      "to": "rochor",
+      "level": "easy"
     },
     {
       "date": "2027-09-12",
-      "from": "bukitpanjang",
-      "to": "expo"
+      "from": "fortcanning",
+      "to": "princeedwardroad",
+      "level": "easy"
     },
     {
       "date": "2027-09-13",
-      "from": "woodlands",
-      "to": "beautyworld"
+      "from": "phoenix",
+      "to": "woodlandsnorth",
+      "level": "medium"
     },
     {
       "date": "2027-09-14",
-      "from": "sengkang",
-      "to": "marinabay"
+      "from": "tanahmerah",
+      "to": "novena",
+      "level": "medium"
     },
     {
       "date": "2027-09-15",
-      "from": "pasirris",
-      "to": "jookoon"
+      "from": "lentor",
+      "to": "queenstown",
+      "level": "medium"
     },
     {
       "date": "2027-09-16",
-      "from": "punggol",
-      "to": "buonavista"
+      "from": "teckwhye",
+      "to": "boonkeng",
+      "level": "hard"
     },
     {
       "date": "2027-09-17",
-      "from": "woodlandssouth",
-      "to": "esplanade"
+      "from": "kembangan",
+      "to": "segar",
+      "level": "expert"
     },
     {
       "date": "2027-09-18",
-      "from": "jurongeast",
-      "to": "changiairport"
+      "from": "sumang",
+      "to": "bangkit",
+      "level": "expert"
     },
     {
       "date": "2027-09-19",
-      "from": "punggolcoast",
-      "to": "harbourfront"
+      "from": "havelock",
+      "to": "samudera",
+      "level": "hard"
     },
     {
       "date": "2027-09-20",
-      "from": "woodlands",
-      "to": "beautyworld"
+      "from": "sembawang",
+      "to": "punggolpoint",
+      "level": "hard"
     },
     {
       "date": "2027-09-21",
-      "from": "choachukang",
-      "to": "marineparade"
+      "from": "cove",
+      "to": "rafflesplace",
+      "level": "hard"
     },
     {
       "date": "2027-09-22",
-      "from": "jurongeast",
-      "to": "bendemeer"
+      "from": "southview",
+      "to": "redhill",
+      "level": "medium"
     },
     {
       "date": "2027-09-23",
-      "from": "punggol",
-      "to": "buonavista"
+      "from": "caldecott",
+      "to": "marinasouthpier",
+      "level": "easy"
     },
     {
       "date": "2027-09-24",
-      "from": "woodlandssouth",
-      "to": "esplanade"
+      "from": "napier",
+      "to": "stadium",
+      "level": "easy"
     },
     {
       "date": "2027-09-25",
-      "from": "jurongeast",
-      "to": "changiairport"
+      "from": "aljunied",
+      "to": "yiochukang",
+      "level": "medium"
     },
     {
       "date": "2027-09-26",
-      "from": "pasirris",
-      "to": "jookoon"
+      "from": "orchardboulevard",
+      "to": "bakau",
+      "level": "hard"
     },
     {
       "date": "2027-09-27",
-      "from": "bayshore",
-      "to": "botanicgardens"
+      "from": "tanjongkatong",
+      "to": "kupang",
+      "level": "expert"
     },
     {
       "date": "2027-09-28",
-      "from": "tuaslink",
-      "to": "bendemeer"
+      "from": "farmway",
+      "to": "fajar",
+      "level": "expert"
     },
     {
       "date": "2027-09-29",
-      "from": "choachukang",
-      "to": "marineparade"
+      "from": "petir",
+      "to": "tecklee",
+      "level": "expert"
     },
     {
       "date": "2027-09-30",
-      "from": "bukitpanjang",
-      "to": "expo"
+      "from": "coraledge",
+      "to": "marineterrace",
+      "level": "expert"
     },
     {
       "date": "2027-10-01",
-      "from": "jurongeast",
-      "to": "changiairport"
+      "from": "boonlay",
+      "to": "layar",
+      "level": "expert"
     },
     {
       "date": "2027-10-02",
-      "from": "punggolcoast",
-      "to": "harbourfront"
+      "from": "choachukang",
+      "to": "changiairport",
+      "level": "expert"
     },
     {
       "date": "2027-10-03",
-      "from": "bukitpanjang",
-      "to": "expo"
+      "from": "kadaloor",
+      "to": "chinesegarden",
+      "level": "expert"
     },
     {
       "date": "2027-10-04",
-      "from": "woodlands",
-      "to": "beautyworld"
+      "from": "senja",
+      "to": "sooteck",
+      "level": "expert"
     },
     {
       "date": "2027-10-05",
-      "from": "choachukang",
-      "to": "marineparade"
+      "from": "pending",
+      "to": "hawparvilla",
+      "level": "hard"
     },
     {
       "date": "2027-10-06",
-      "from": "jurongeast",
-      "to": "bendemeer"
+      "from": "tanjongpagar",
+      "to": "keathong",
+      "level": "hard"
     },
     {
       "date": "2027-10-07",
-      "from": "punggol",
-      "to": "buonavista"
+      "from": "ubi",
+      "to": "punggolcoast",
+      "level": "medium"
     },
     {
       "date": "2027-10-08",
-      "from": "woodlandssouth",
-      "to": "esplanade"
+      "from": "bendemeer",
+      "to": "payalebar",
+      "level": "easy"
     },
     {
       "date": "2027-10-09",
-      "from": "jurongeast",
-      "to": "changiairport"
+      "from": "littleindia",
+      "to": "katongpark",
+      "level": "easy"
     },
     {
       "date": "2027-10-10",
-      "from": "bayshore",
-      "to": "botanicgardens"
+      "from": "downtown",
+      "to": "dhobyghaut",
+      "level": "easy"
     },
     {
       "date": "2027-10-11",
-      "from": "tuaslink",
-      "to": "bendemeer"
+      "from": "woodleigh",
+      "to": "bugis",
+      "level": "easy"
     },
     {
       "date": "2027-10-12",
-      "from": "choachukang",
-      "to": "marineparade"
+      "from": "kembangan",
+      "to": "samudera",
+      "level": "hard"
     },
     {
       "date": "2027-10-13",
-      "from": "jurongeast",
-      "to": "bendemeer"
+      "from": "tongkang",
+      "to": "bangkit",
+      "level": "expert"
     },
     {
       "date": "2027-10-14",
-      "from": "bukitpanjang",
-      "to": "expo"
+      "from": "rumbia",
+      "to": "jookoon",
+      "level": "expert"
     },
     {
       "date": "2027-10-15",
-      "from": "woodlands",
-      "to": "beautyworld"
+      "from": "gardensbythebay",
+      "to": "sumang",
+      "level": "hard"
     },
     {
       "date": "2027-10-16",
-      "from": "sengkang",
-      "to": "marinabay"
+      "from": "southview",
+      "to": "brasbasah",
+      "level": "hard"
     },
     {
       "date": "2027-10-17",
-      "from": "pasirris",
-      "to": "jookoon"
+      "from": "springleaf",
+      "to": "chenglim",
+      "level": "hard"
     },
     {
       "date": "2027-10-18",
-      "from": "bayshore",
-      "to": "botanicgardens"
+      "from": "oasis",
+      "to": "sembawang",
+      "level": "hard"
     },
     {
       "date": "2027-10-19",
-      "from": "woodlandssouth",
-      "to": "esplanade"
+      "from": "bedok",
+      "to": "jelapang",
+      "level": "expert"
     },
     {
       "date": "2027-10-20",
-      "from": "punggolcoast",
-      "to": "harbourfront"
+      "from": "tuaswestroad",
+      "to": "bukitbatok",
+      "level": "medium"
     },
     {
       "date": "2027-10-21",
-      "from": "bukitpanjang",
-      "to": "expo"
+      "from": "tankahkee",
+      "to": "cityhall",
+      "level": "easy"
     },
     {
       "date": "2027-10-22",
-      "from": "woodlands",
-      "to": "beautyworld"
+      "from": "aljunied",
+      "to": "pasirris",
+      "level": "easy"
     },
     {
       "date": "2027-10-23",
-      "from": "sengkang",
-      "to": "marinabay"
+      "from": "farrerpark",
+      "to": "bencoolen",
+      "level": "easy"
     },
     {
       "date": "2027-10-24",
-      "from": "jurongeast",
-      "to": "bendemeer"
+      "from": "commonwealth",
+      "to": "shentonway",
+      "level": "easy"
     },
     {
       "date": "2027-10-25",
-      "from": "punggol",
-      "to": "buonavista"
+      "from": "pasirpanjang",
+      "to": "marinabay",
+      "level": "easy"
     },
     {
       "date": "2027-10-26",
-      "from": "woodlandssouth",
-      "to": "esplanade"
+      "from": "khatib",
+      "to": "farrerroad",
+      "level": "easy"
     },
     {
       "date": "2027-10-27",
-      "from": "jurongeast",
-      "to": "changiairport"
+      "from": "damai",
+      "to": "eunos",
+      "level": "medium"
     },
     {
       "date": "2027-10-28",
-      "from": "punggolcoast",
-      "to": "harbourfront"
+      "from": "punggolpoint",
+      "to": "boonkeng",
+      "level": "medium"
     },
     {
       "date": "2027-10-29",
-      "from": "bayshore",
-      "to": "botanicgardens"
+      "from": "yiochukang",
+      "to": "tanjongpagar",
+      "level": "medium"
     },
     {
       "date": "2027-10-30",
-      "from": "choachukang",
-      "to": "marineparade"
+      "from": "kupang",
+      "to": "bayfront",
+      "level": "hard"
     },
     {
       "date": "2027-10-31",
-      "from": "jurongeast",
-      "to": "bendemeer"
+      "from": "kangkar",
+      "to": "nicollhighway",
+      "level": "hard"
     },
     {
       "date": "2027-11-01",
-      "from": "woodlandssouth",
-      "to": "esplanade"
+      "from": "ranggung",
+      "to": "pioneer",
+      "level": "expert"
     },
     {
       "date": "2027-11-02",
-      "from": "sengkang",
-      "to": "marinabay"
+      "from": "renjong",
+      "to": "teckwhye",
+      "level": "expert"
     },
     {
       "date": "2027-11-03",
-      "from": "pasirris",
-      "to": "jookoon"
+      "from": "pending",
+      "to": "bakau",
+      "level": "expert"
     },
     {
       "date": "2027-11-04",
-      "from": "bayshore",
-      "to": "botanicgardens"
+      "from": "buonavista",
+      "to": "nibong",
+      "level": "hard"
     },
     {
       "date": "2027-11-05",
-      "from": "tuaslink",
-      "to": "bendemeer"
+      "from": "lakeside",
+      "to": "rumbia",
+      "level": "hard"
     },
     {
       "date": "2027-11-06",
-      "from": "choachukang",
-      "to": "marineparade"
+      "from": "sumang",
+      "to": "havelock",
+      "level": "hard"
     },
     {
       "date": "2027-11-07",
-      "from": "punggolcoast",
-      "to": "harbourfront"
+      "from": "marymount",
+      "to": "boonlay",
+      "level": "medium"
     },
     {
       "date": "2027-11-08",
-      "from": "bukitpanjang",
-      "to": "expo"
+      "from": "sixthavenue",
+      "to": "dover",
+      "level": "easy"
     },
     {
       "date": "2027-11-09",
-      "from": "woodlands",
-      "to": "beautyworld"
+      "from": "mountbatten",
+      "to": "esplanade",
+      "level": "easy"
     },
     {
       "date": "2027-11-10",
-      "from": "pasirris",
-      "to": "jookoon"
+      "from": "beautyworld",
+      "to": "hollandvillage",
+      "level": "easy"
     },
     {
       "date": "2027-11-11",
-      "from": "bayshore",
-      "to": "botanicgardens"
+      "from": "choachukang",
+      "to": "keppel",
+      "level": "medium"
     },
     {
       "date": "2027-11-12",
-      "from": "woodlandssouth",
-      "to": "esplanade"
+      "from": "upperchangi",
+      "to": "braddell",
+      "level": "medium"
     },
     {
       "date": "2027-11-13",
-      "from": "jurongeast",
-      "to": "changiairport"
+      "from": "jelapang",
+      "to": "kovan",
+      "level": "hard"
     },
     {
       "date": "2027-11-14",
-      "from": "punggolcoast",
-      "to": "harbourfront"
+      "from": "punggol",
+      "to": "kakibukit",
+      "level": "medium"
     },
     {
       "date": "2027-11-15",
-      "from": "bukitpanjang",
-      "to": "expo"
+      "from": "segar",
+      "to": "redhill",
+      "level": "hard"
     },
     {
       "date": "2027-11-16",
-      "from": "woodlands",
-      "to": "beautyworld"
+      "from": "cove",
+      "to": "phoenix",
+      "level": "expert"
     },
     {
       "date": "2027-11-17",
-      "from": "choachukang",
-      "to": "marineparade"
+      "from": "sembawang",
+      "to": "tecklee",
+      "level": "hard"
     },
     {
       "date": "2027-11-18",
-      "from": "jurongeast",
-      "to": "bendemeer"
+      "from": "jookoon",
+      "to": "senja",
+      "level": "hard"
     },
     {
       "date": "2027-11-19",
-      "from": "punggol",
-      "to": "buonavista"
+      "from": "samkee",
+      "to": "dakota",
+      "level": "medium"
     },
     {
       "date": "2027-11-20",
-      "from": "jurongeast",
-      "to": "changiairport"
+      "from": "farrerpark",
+      "to": "orchardboulevard",
+      "level": "easy"
     },
     {
       "date": "2027-11-21",
-      "from": "pasirris",
-      "to": "jookoon"
+      "from": "orchard",
+      "to": "lentor",
+      "level": "easy"
     },
     {
       "date": "2027-11-22",
-      "from": "bayshore",
-      "to": "botanicgardens"
+      "from": "telokayer",
+      "to": "katongpark",
+      "level": "easy"
     },
     {
       "date": "2027-11-23",
-      "from": "tuaslink",
-      "to": "bendemeer"
+      "from": "simei",
+      "to": "lorongchuan",
+      "level": "medium"
     },
     {
       "date": "2027-11-24",
-      "from": "choachukang",
-      "to": "marineparade"
+      "from": "changiairport",
+      "to": "greatworld",
+      "level": "hard"
     },
     {
       "date": "2027-11-25",
-      "from": "jurongeast",
-      "to": "bendemeer"
+      "from": "damai",
+      "to": "rafflesplace",
+      "level": "hard"
     },
     {
       "date": "2027-11-26",
-      "from": "bukitpanjang",
-      "to": "expo"
+      "from": "tongkang",
+      "to": "cantonment",
+      "level": "hard"
     },
     {
       "date": "2027-11-27",
-      "from": "woodlands",
-      "to": "beautyworld"
+      "from": "layar",
+      "to": "tanjongkatong",
+      "level": "expert"
     },
     {
       "date": "2027-11-28",
-      "from": "sengkang",
-      "to": "marinabay"
+      "from": "riviera",
+      "to": "onenorth",
+      "level": "hard"
     },
     {
       "date": "2027-11-29",
-      "from": "pasirris",
-      "to": "jookoon"
+      "from": "punggolpoint",
+      "to": "pasirpanjang",
+      "level": "expert"
     },
     {
       "date": "2027-11-30",
-      "from": "tuaslink",
-      "to": "bendemeer"
+      "from": "meridian",
+      "to": "bayshore",
+      "level": "expert"
     },
     {
       "date": "2027-12-01",
-      "from": "bukitpanjang",
-      "to": "expo"
+      "from": "ranggung",
+      "to": "bangkit",
+      "level": "expert"
     },
     {
       "date": "2027-12-02",
-      "from": "woodlands",
-      "to": "beautyworld"
+      "from": "petir",
+      "to": "clarkequay",
+      "level": "hard"
     },
     {
       "date": "2027-12-03",
-      "from": "sengkang",
-      "to": "marinabay"
+      "from": "bakau",
+      "to": "telokblangah",
+      "level": "hard"
     },
     {
       "date": "2027-12-04",
-      "from": "pasirris",
-      "to": "jookoon"
+      "from": "samudera",
+      "to": "stadium",
+      "level": "hard"
     },
     {
       "date": "2027-12-05",
-      "from": "punggol",
-      "to": "buonavista"
+      "from": "renjong",
+      "to": "tiongbahru",
+      "level": "hard"
     },
     {
       "date": "2027-12-06",
-      "from": "woodlandssouth",
-      "to": "esplanade"
+      "from": "kupang",
+      "to": "princeedwardroad",
+      "level": "hard"
     },
     {
       "date": "2027-12-07",
-      "from": "jurongeast",
-      "to": "changiairport"
+      "from": "farmway",
+      "to": "bencoolen",
+      "level": "hard"
     },
     {
       "date": "2027-12-08",
-      "from": "punggolcoast",
-      "to": "harbourfront"
+      "from": "thanggam",
+      "to": "bedoknorth",
+      "level": "hard"
     },
     {
       "date": "2027-12-09",
-      "from": "bukitpanjang",
-      "to": "expo"
+      "from": "cove",
+      "to": "mattar",
+      "level": "medium"
     },
     {
       "date": "2027-12-10",
-      "from": "choachukang",
-      "to": "marineparade"
+      "from": "brighthill",
+      "to": "admiralty",
+      "level": "easy"
     },
     {
       "date": "2027-12-11",
-      "from": "jurongeast",
-      "to": "bendemeer"
+      "from": "redhill",
+      "to": "kovan",
+      "level": "medium"
     },
     {
       "date": "2027-12-12",
-      "from": "punggol",
-      "to": "buonavista"
+      "from": "stevens",
+      "to": "gulcircle",
+      "level": "medium"
     },
     {
       "date": "2027-12-13",
-      "from": "woodlandssouth",
-      "to": "esplanade"
+      "from": "marineterrace",
+      "to": "bugis",
+      "level": "medium"
     },
     {
       "date": "2027-12-14",
-      "from": "sengkang",
-      "to": "marinabay"
+      "from": "jookoon",
+      "to": "pending",
+      "level": "hard"
     },
     {
       "date": "2027-12-15",
-      "from": "pasirris",
-      "to": "jookoon"
+      "from": "sungeibedok",
+      "to": "kangkar",
+      "level": "hard"
     },
     {
       "date": "2027-12-16",
-      "from": "bayshore",
-      "to": "botanicgardens"
+      "from": "punggol",
+      "to": "segar",
+      "level": "expert"
     },
     {
       "date": "2027-12-17",
-      "from": "tuaslink",
-      "to": "bendemeer"
+      "from": "gardensbythebay",
+      "to": "teckwhye",
+      "level": "hard"
     },
     {
       "date": "2027-12-18",
-      "from": "choachukang",
-      "to": "marineparade"
+      "from": "cantonment",
+      "to": "potongpasir",
+      "level": "medium"
     },
     {
       "date": "2027-12-19",
-      "from": "jurongeast",
-      "to": "bendemeer"
+      "from": "chenglim",
+      "to": "simei",
+      "level": "hard"
     },
     {
       "date": "2027-12-20",
-      "from": "woodlands",
-      "to": "beautyworld"
+      "from": "punggolcoast",
+      "to": "phoenix",
+      "level": "expert"
     },
     {
       "date": "2027-12-21",
-      "from": "sengkang",
-      "to": "marinabay"
+      "from": "katongpark",
+      "to": "fajar",
+      "level": "expert"
     },
     {
       "date": "2027-12-22",
-      "from": "pasirris",
-      "to": "jookoon"
+      "from": "punggolpoint",
+      "to": "southview",
+      "level": "expert"
     },
     {
       "date": "2027-12-23",
-      "from": "bayshore",
-      "to": "botanicgardens"
+      "from": "bangkit",
+      "to": "kadaloor",
+      "level": "expert"
     },
     {
       "date": "2027-12-24",
-      "from": "woodlandssouth",
-      "to": "esplanade"
+      "from": "jelapang",
+      "to": "nibong",
+      "level": "expert"
     },
     {
       "date": "2027-12-25",
-      "from": "jurongeast",
-      "to": "changiairport"
+      "from": "siglap",
+      "to": "oasis",
+      "level": "expert"
     },
     {
       "date": "2027-12-26",
-      "from": "punggolcoast",
-      "to": "harbourfront"
+      "from": "tanjongkatong",
+      "to": "keathong",
+      "level": "expert"
     },
     {
       "date": "2027-12-27",
-      "from": "bukitpanjang",
-      "to": "expo"
+      "from": "sumang",
+      "to": "petir",
+      "level": "expert"
     },
     {
       "date": "2027-12-28",
-      "from": "woodlands",
-      "to": "beautyworld"
+      "from": "tongkang",
+      "to": "bayfront",
+      "level": "hard"
     },
     {
       "date": "2027-12-29",
-      "from": "choachukang",
-      "to": "marineparade"
+      "from": "commonwealth",
+      "to": "riviera",
+      "level": "hard"
     },
     {
       "date": "2027-12-30",
-      "from": "punggol",
-      "to": "buonavista"
+      "from": "damai",
+      "to": "boonkeng",
+      "level": "medium"
     },
     {
       "date": "2027-12-31",
-      "from": "woodlandssouth",
-      "to": "esplanade"
+      "from": "hawparvilla",
+      "to": "hillview",
+      "level": "medium"
     }
   ]
 }

@@ -127,3 +127,28 @@ dialog .journey-stations{margin:14px 0 20px}dialog details>summary{min-height:44
 .mic-transcript{min-height:1.2em;font-family:var(--station-font);font-weight:600}
 .mic-actions{display:flex;flex-wrap:wrap;gap:8px}.mic-summary{margin-top:12px;font-weight:600}
 .inline-link{display:inline;padding:0;min-height:0;text-decoration:underline;font:inherit;color:var(--accent)}
+.daily-nav{display:grid;grid-template-columns:44px 1fr 44px;align-items:center;gap:8px;margin-top:12px;padding:6px;border:1px solid var(--border);border-radius:16px}
+.daily-nav>button{height:44px;padding:0;font-size:24px;line-height:1}
+.daily-nav>button:disabled{opacity:.3;cursor:default}
+.daily-nav .daily-nav-label{display:flex;flex-direction:column;align-items:center;gap:2px;border:0;background:transparent;height:auto;font-size:14px;padding:4px}
+.daily-nav .daily-nav-label small{font-size:10px;letter-spacing:1px;color:var(--muted)}
+.daily-nav .daily-nav-label strong{font:500 15px 'Space Grotesk',sans-serif}
+.daily-nav.past{border-color:var(--accent)}
+.daily-nav.past small{color:var(--accent)}
+.back-to-today{width:100%;margin-top:8px}
+.daily-nav.hidden,.back-to-today.hidden{display:none}
+.daily-nav,.back-to-today{grid-column:1/-1}
+.daily-nav .daily-nav-label strong,.daily-nav .daily-nav-label small{white-space:nowrap}
+.back-to-today{padding:10px 14px;font-size:13px}
+.calendar-day{position:relative}
+.calendar-level{display:block;position:absolute;left:22%;right:22%;bottom:5px;height:4px;border-radius:2px;background:var(--level)}
+.level-legend .calendar-level{position:static;display:inline-block;width:14px;margin:0 4px 0 6px;vertical-align:middle}
+.level-easy{--level:#e6e6e6}.level-medium{--level:#a6a6a6}.level-hard{--level:#666}.level-expert{--level:#262626;box-shadow:0 0 0 1px #8a8a8a}
+body.light .level-easy{--level:#d9d9d9;box-shadow:0 0 0 1px #bbb}body.light .level-expert{box-shadow:none}
+.level-legend{display:inline-block;margin-top:6px;font-size:11px}
+.calendar-day:disabled{opacity:1;color:color-mix(in srgb,var(--muted) 45%,transparent);border-color:color-mix(in srgb,var(--border) 45%,transparent)}
+.date-picker{position:relative;display:flex;align-items:center;justify-content:space-between;margin-top:8px;background:var(--bg);color:var(--text);border:1px solid var(--border);border-radius:7px;padding:12px;font-size:14px}
+.date-picker:focus-within{border-color:var(--accent)}
+/* The native picker stays the tap target, invisibly stretched over the formatted text. */
+.date-picker input{position:absolute;inset:0;width:100%;height:100%;margin:0;padding:0;border:0;opacity:0;cursor:pointer;display:block}
+.date-picker input::-webkit-calendar-picker-indicator{position:absolute;inset:0;width:100%;height:100%;cursor:pointer}
